@@ -1,0 +1,94 @@
+name: HelpfulFlow CI
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STORYBOOK_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run release:check
+      - run: npm audit --omit=dev --audit-level=high
+      - run: git diff --exit-code examples/generated
+      - run: npm pack
+      - run: npm publish ./helpful-flow-*.tgz --dry-run --access public
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helpful-flow-npm
+          path: helpful-flow-*.tgz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helpful-flow-demos
+          path: preview/*.html
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helpful-flow-docs
+          path: docs-dist/
+          if-no-files-found: error
+
+  consumer:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - react: "18.2.0"
+            types: "18"
+          - react: "19"
+            types: "19"
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@v4
+        with:
+          name: helpful-flow-npm
+      - name: Install the actual tarball in an empty project
+        run: |
+          npm init -y
+          npm pkg set type=module
+          npm install ./helpful-flow-*.tgz react@${{ matrix.react }} react-dom@${{ matrix.react }}
+          npm install -D typescript@5.9.3 @types/react@${{ matrix.types }} @types/react-dom@${{ matrix.types }}
+          npx --no-install helpful-flow compile node_modules/helpful-flow/examples/dsl/creation.flow.json -o flow.mjs
+          cat > consumer.tsx <<'TSX'
+          import { renderToString } from "react-dom/server";
+          import { InlineHelpfulFlow, HelpfulFlow } from "helpful-flow";
+          import { RemoteHelpfulFlow } from "helpful-flow/remote";
+          import flow from "./flow.mjs";
+
+          function checkRender(currentId: string | undefined) {
+            const embedded = renderToString(<InlineHelpfulFlow {...flow} currentId={currentId} />);
+            if (!embedded.includes("write:draft")) throw new Error("Missing inline steps");
+            const local = renderToString(<HelpfulFlow {...flow} />);
+            const remote = renderToString(<RemoteHelpfulFlow src="/flow.json" />);
+            for (const markup of [local, remote]) {
+              if (!markup.includes("helpful-flow-trigger") || markup.includes("helpful-flow-panel")) {
+                throw new Error("Expected a closed HelpfulFlow dialog");
+              }
+            }
+          }
+          checkRender(flow.currentId);
+          TSX
+          echo 'import "helpful-flow/styles.css";' > styles.ts
+          npx --no-install tsc --strict --exactOptionalPropertyTypes --noUncheckedSideEffectImports \
+            --jsx react-jsx --module nodenext --target es2022 consumer.tsx styles.ts
+          node consumer.js
+          node --input-type=module -e 'console.log(import.meta.resolve("helpful-flow/styles.css"))'
