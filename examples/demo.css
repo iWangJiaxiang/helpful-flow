@@ -273,3 +273,28 @@ body {
     font-size: 15px;
   }
 }
+
+.helpful-flow-footer .demo-language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--helpful-flow-muted);
+  background: none;
+  border: none;
+  gap: 6px;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  min-height: 28px;
+  padding: 2px 7px;
+}
+.helpful-flow-footer .demo-language:hover {
+  color: var(--helpful-flow-accent);
+  background: var(--helpful-flow-accent-soft);
+}
+@media (max-width: 600px) {
+  .helpful-flow-footer:has(.demo-language) {
+    min-height: 40px;
+    padding-block: 5px;
+  }
+}

@@ -75,6 +75,8 @@ npm 接收版本后，公开元数据和下载地址可能需要几分钟才能�
 
 [文档首页](https://helpful-flow.jiaxiang.wang/)由 Markdown 静态生成。站内提供[在线工作台](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html)和[业务演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)，也可分别下载为独立 HTML。站点不依赖后端渲染。
 
+站点为每篇文档生成 `/en/` 和 `/zh/` 路径。无语言前缀的旧链接保留英文静态正文，并自动选择匹配的翻译。`?lang=en`、`?lang=zh` 可指定本次语言，`?lang=auto` 可按浏览器首选语言打开。语言按钮会在浏览器允许的情况下记住偏好。新语言需在 `examples/languages.json` 登记，补齐导航、Markdown、界面词条和示例。搜索索引按语言独立构建。
+
 1. 在仓库根目录运行 `npm run build:docs` 和 `npm run preview:docs`。新增文章时在 `website/pages.mjs` 注册分组和地址。生成器校验页面、资源和锚点，站内路径支持域名根目录和项目子目录。
 2. 在 [Settings → Pages](https://github.com/iWangJiaxiang/helpful-flow/settings/pages) 中选择 **GitHub Actions** 作为发布来源。自定义域名由 Pages 设置管理，证书就绪后启用 **Enforce HTTPS**。
 3. 推送到 `master` 时，[Deploy HelpfulFlow to GitHub Pages](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/pages.yml) 构建并上传 `docs-dist/`。只有部署任务拥有 Pages 写权限。需要重部署时在该工作流选择 `master` 手动运行。

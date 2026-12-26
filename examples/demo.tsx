@@ -4,15 +4,16 @@ import { createRoot } from "react-dom/client";
 import { version } from "../package.json";
 import { type EdgeStyle, type FlowLayout, HelpfulFlow } from "../src/index.js";
 import { exampleFlow, scenarios } from "./flows.js";
+import { useLanguage } from "./useLanguage.js";
 import "../styles.css";
 import "./demo.css";
 
 const colors = [
-  { name: "Blue", light: "#2658cf", dark: "#95b6ff" },
-  { name: "Violet", light: "#7540ce", dark: "#c6a1ff" },
-  { name: "Teal", light: "#047565", dark: "#65e1c6" },
-  { name: "Rose", light: "#ba315d", dark: "#ffa5c4" },
-  { name: "Amber", light: "#a55607", dark: "#ffb662" },
+  { name: "Blue", chinese: "蓝色", light: "#2658cf", dark: "#95b6ff" },
+  { name: "Violet", chinese: "紫色", light: "#7540ce", dark: "#c6a1ff" },
+  { name: "Teal", chinese: "青色", light: "#047565", dark: "#65e1c6" },
+  { name: "Rose", chinese: "玫红", light: "#ba315d", dark: "#ffa5c4" },
+  { name: "Amber", chinese: "琥珀色", light: "#a55607", dark: "#ffb662" },
 ];
 
 function readLocation() {
@@ -23,9 +24,11 @@ function readLocation() {
 
 export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
   const [route, setRoute] = useState(readLocation);
-  const [english, setEnglish] = useState(
-    () => new URLSearchParams(location.search).get("lang") === "en",
-  );
+  const { language, locale, switchLanguage } = useLanguage({
+    en: "HelpfulFlow · Workflow demo",
+    zh: "HelpfulFlow · 业务流程导航演示",
+  });
+  const english = language === "en";
   const [dark, setDark] = useState(false);
   const [color, setColor] = useState(colors[0]);
   const [layout, setLayout] = useState<FlowLayout>("auto");
@@ -40,16 +43,22 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
   const accent = dark ? color?.dark : color?.light;
 
   useEffect(() => {
-    document.documentElement.lang = english ? "en" : "zh-CN";
-    document.title = english ? "HelpfulFlow · Workflow demo" : "HelpfulFlow · 业务流程导航演示";
-  }, [english]);
-
-  useEffect(() => {
     const update = () => setRoute(readLocation());
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
 
+  const languageButton = (
+    <button
+      type="button"
+      className="demo-language"
+      lang={english ? "zh-CN" : "en"}
+      onClick={() => switchLanguage(english ? "zh" : "en")}
+    >
+      <Languages size={17} />
+      {english ? "中文" : "English"}
+    </button>
+  );
   if (!current) return null;
   return (
     <main className="demo" data-dark={dark} style={{ "--brand": accent } as React.CSSProperties}>
@@ -58,10 +67,7 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
           <div className="demo-logo" aria-hidden="true" />
           <strong>HelpfulFlow</strong>
           <span className="demo-version">v{version}</span>
-          <button type="button" className="demo-language" onClick={() => setEnglish(!english)}>
-            <Languages size={17} />
-            {english ? "中文" : "English"}
-          </button>
+          {languageButton}
           <button
             type="button"
             aria-label={english ? "Toggle dark theme" : "切换深浅色"}
@@ -96,7 +102,13 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
             layout={layout}
             theme={dark ? "dark" : "light"}
             density={compact ? "compact" : "comfortable"}
-            locale={english ? "en" : "zh-CN"}
+            locale={locale}
+            renderFooter={({ defaultContent }) => (
+              <>
+                {defaultContent}
+                {languageButton}
+              </>
+            )}
             edgeStyle={edgeStyle}
             openOnHover={hover}
             tokens={{ accent, "node-radius": `${radius}px`, radius: `${radius + 7}px` }}
@@ -143,7 +155,7 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
                   <button
                     type="button"
                     key={swatch.name}
-                    aria-label={swatch.name}
+                    aria-label={english ? swatch.name : swatch.chinese}
                     aria-pressed={swatch === color}
                     style={{ background: dark ? swatch.dark : swatch.light }}
                     onClick={() => setColor(swatch)}

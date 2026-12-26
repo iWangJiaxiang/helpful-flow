@@ -41,7 +41,7 @@ async function renderDemo(entry, filename, title) {
   const javascript = bundle.outputFiles.find((file) => file.path.endsWith(".js")).text;
   const output = `preview/${filename}.html`;
   const html = `<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml;base64,${icon}"><title>${title}</title><style>${css}</style></head>
 <body><div id="demo"></div><script>${javascript.replace(/<\/script/gi, "<\\/script")}</script>
 <script type="text/plain" id="open-source-notices">${notices.join("\n\n").replace(/<\/script/gi, "<\\/script")}</script>
@@ -51,5 +51,9 @@ async function renderDemo(entry, filename, title) {
   console.log(`Built ${output} with ${packages.size} third-party notices.`);
 }
 
-await renderDemo("examples/demo.tsx", "HelpfulFlow", "HelpfulFlow · 业务流程导航演示");
-await renderDemo("examples/workbench.tsx", "HelpfulFlow-Studio", "HelpfulFlow Studio · 流程工作台");
+await renderDemo("examples/demo.tsx", "HelpfulFlow", "HelpfulFlow · Workflow demo");
+await renderDemo(
+  "examples/workbench.tsx",
+  "HelpfulFlow-Studio",
+  "HelpfulFlow Studio · Workflow editor",
+);

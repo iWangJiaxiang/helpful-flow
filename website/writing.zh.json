@@ -1,0 +1,8 @@
+{
+  "locale": "zh-CN",
+  "title": "文章发布流程",
+  "draft": "生成初稿",
+  "edit": "手动编辑",
+  "polish": "AI 润色",
+  "publish": "发布文章"
+}

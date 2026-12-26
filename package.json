@@ -59,6 +59,7 @@
     "dist",
     "styles.css",
     "docs/*.md",
+    "docs/en/*.md",
     "docs/assets/overview.png",
     "docs/assets/editor.png",
     "GUIDE.zh-CN.md",

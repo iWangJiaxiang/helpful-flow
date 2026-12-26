@@ -2,33 +2,7 @@ import { Check, Download, Monitor, Moon, RotateCcw, Sun } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { FlowAppearance, FlowLayout } from "../../src/index.js";
 import { download } from "./files.js";
-
-const colors = [
-  ["橙色", "#ed602c"],
-  ["蓝色", "#3878ed"],
-  ["紫色", "#8754e6"],
-  ["玫红", "#e84f88"],
-  ["绿色", "#14986e"],
-  ["石墨", "#343840"],
-] as const;
-
-const themes = [
-  { id: "light", name: "浅色", Icon: Sun },
-  { id: "dark", name: "深色", Icon: Moon },
-  { id: "system", name: "系统", Icon: Monitor },
-] as const;
-
-const skins = [
-  { id: "soft", name: "柔和" },
-  { id: "minimal", name: "极简" },
-  { id: "bold", name: "描边" },
-] as const;
-
-const connectors = [
-  { id: "curve", name: "曲线", path: "M3 15C12 15 8 3 17 3" },
-  { id: "step", name: "折线", path: "M3 15H10V3H17" },
-  { id: "straight", name: "直线", path: "M3 15L17 3" },
-] as const;
+import { useStudioLabels } from "./messages.js";
 
 interface AppearanceEditorProps {
   appearance: FlowAppearance;
@@ -90,6 +64,34 @@ export function AppearanceEditor({
   onStyle,
   onReset,
 }: AppearanceEditorProps) {
+  const labels = useStudioLabels();
+  const colors = [
+    [labels.orange, "#ed602c"],
+    [labels.blue, "#3878ed"],
+    [labels.violet, "#8754e6"],
+    [labels.rose, "#e84f88"],
+    [labels.green, "#14986e"],
+    [labels.graphite, "#343840"],
+  ] as const;
+
+  const themes = [
+    { id: "light", name: labels.light, Icon: Sun },
+    { id: "dark", name: labels.dark, Icon: Moon },
+    { id: "system", name: labels.system, Icon: Monitor },
+  ] as const;
+
+  const skins = [
+    { id: "soft", name: labels.soft },
+    { id: "minimal", name: labels.minimal },
+    { id: "bold", name: labels.bold },
+  ] as const;
+
+  const connectors = [
+    { id: "curve", name: labels.curve, path: "M3 15C12 15 8 3 17 3" },
+    { id: "step", name: labels.stepped, path: "M3 15H10V3H17" },
+    { id: "straight", name: labels.straight, path: "M3 15L17 3" },
+  ] as const;
+
   const {
     skin,
     theme = "system",
@@ -111,7 +113,7 @@ export function AppearanceEditor({
       <div className="studio-fields">
         <section>
           <div className="studio-field">
-            <h3>主题风格</h3>
+            <h3>{labels.skin}</h3>
             <div className="studio-skins">
               {skins.map(({ id, name }) => (
                 <button
@@ -127,7 +129,7 @@ export function AppearanceEditor({
             </div>
           </div>
           <div className="studio-field">
-            <h3>强调色</h3>
+            <h3>{labels.accent}</h3>
             <div className="studio-swatches">
               {colors.map(([name, value]) => (
                 <button
@@ -144,11 +146,11 @@ export function AppearanceEditor({
               ))}
               <label
                 className="studio-color"
-                title="自定义颜色"
+                title={labels.customColor}
                 style={{ "--swatch": custom ? accent : undefined } as CSSProperties}
               >
                 <input
-                  aria-label="自定义颜色"
+                  aria-label={labels.customColor}
                   type="color"
                   value={accent ?? "#2658cf"}
                   onChange={(event) => update({ accent: event.target.value })}
@@ -157,7 +159,7 @@ export function AppearanceEditor({
             </div>
           </div>
           <div className="studio-field">
-            <h3>明暗模式</h3>
+            <h3>{labels.mode}</h3>
             <div className="studio-segment">
               {themes.map(({ id, name, Icon }) => (
                 <button
@@ -175,16 +177,16 @@ export function AppearanceEditor({
         </section>
         <section>
           <label className="studio-setting">
-            布局方向
+            {labels.layout}
             <select value={layout} onChange={(event) => onLayout(event.target.value as FlowLayout)}>
-              <option value="auto">自动适配</option>
-              <option value="horizontal">横向</option>
-              <option value="vertical">纵向</option>
-              <option value="list">列表</option>
+              <option value="auto">{labels.auto}</option>
+              <option value="horizontal">{labels.horizontal}</option>
+              <option value="vertical">{labels.vertical}</option>
+              <option value="list">{labels.list}</option>
             </select>
           </label>
           <label className="studio-setting studio-range">
-            节点圆角
+            {labels.radius}
             <input
               type="range"
               min="0"
@@ -196,7 +198,7 @@ export function AppearanceEditor({
             <output>{radius} px</output>
           </label>
           <div className="studio-field">
-            <h3>连线样式</h3>
+            <h3>{labels.connectors}</h3>
             <div className="studio-segment">
               {connectors.map(({ id, name, path }) => (
                 <button
@@ -218,13 +220,13 @@ export function AppearanceEditor({
         </section>
         <section>
           <Toggle
-            label="连线动效"
+            label={labels.animate}
             checked={animateEdges}
             onToggle={() => update({ animateEdges: !animateEdges })}
           />
-          <Toggle label="显示网格" checked={grid} onToggle={() => update({ grid: !grid })} />
+          <Toggle label={labels.grid} checked={grid} onToggle={() => update({ grid: !grid })} />
           <Toggle
-            label="紧凑布局"
+            label={labels.compact}
             checked={density === "compact"}
             onToggle={() => update({ density: density === "compact" ? "comfortable" : "compact" })}
           />
@@ -233,14 +235,14 @@ export function AppearanceEditor({
       <footer className="studio-actions">
         <button type="button" onClick={onReset}>
           <RotateCcw size={15} />
-          重置样式
+          {labels.resetStyle}
         </button>
         <button
           type="button"
           onClick={() => download("workflow.appearance.json", JSON.stringify(appearance, null, 2))}
         >
           <Download size={15} />
-          保存样式
+          {labels.saveStyle}
         </button>
       </footer>
     </>

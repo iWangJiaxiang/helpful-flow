@@ -1,5 +1,6 @@
 import type { CompiledFlow, FlowStep } from "../../src/dsl.js";
 import type { Source } from "./files.js";
+import { useStudioLabels } from "./messages.js";
 import { editGraph } from "./structure.js";
 
 interface AddStepProps {
@@ -11,12 +12,13 @@ interface AddStepProps {
 }
 
 export function AddStep({ flow, source, from, onSave, onSelect }: AddStepProps) {
-  if (flow.nodes.length >= 64) return <small>已达到 64 个步骤上限。</small>;
+  const labels = useStudioLabels();
+  if (flow.nodes.length >= 64) return <small>{labels.stepLimit}</small>;
   const moduleId =
     from?.id.split(":")[0] ?? ("modules" in source ? source.modules[0]?.id : undefined) ?? "main";
   return (
     <details className="studio-add" open={!from}>
-      <summary>添加步骤</summary>
+      <summary>{labels.addStep}</summary>
       <form
         className="studio-form"
         onSubmit={(event) => {
@@ -36,26 +38,26 @@ export function AddStep({ flow, source, from, onSave, onSelect }: AddStepProps) 
         }}
       >
         <label>
-          步骤名称
+          {labels.stepLabel}
           <input
             name="stepLabel"
             required
             pattern=".*\S.*"
             maxLength={80}
-            placeholder="例如，提交审核"
+            placeholder={labels.stepExample}
           />
         </label>
         <div className={"modules" in source ? "studio-pair" : undefined}>
           {"modules" in source && (
             <label>
-              模块 ID
+              {labels.moduleId}
               <input
                 name="group"
                 required
                 list="studio-groups"
                 defaultValue={moduleId}
                 pattern="[^:\s]+"
-                title="选择已有模块或输入新模块 ID，不含冒号和空格"
+                title={labels.moduleHelp}
                 maxLength={62}
               />
               <datalist id="studio-groups">
@@ -66,29 +68,27 @@ export function AddStep({ flow, source, from, onSave, onSelect }: AddStepProps) 
             </label>
           )}
           <label>
-            步骤 ID
+            {labels.stepId}
             <input name="stepId" required pattern=".*\S.*" maxLength={64} placeholder="review" />
           </label>
         </div>
-        {"modules" in source && (
-          <small>选择已有模块或输入新的模块 ID。步骤 ID 在模块内唯一。</small>
-        )}
+        {"modules" in source && <small>{labels.moduleTip}</small>}
         {from && (
           <>
             <label className="studio-setting">
-              从「{from.label}」连入
+              {labels.connectFrom(from.label)}
               <input name="connect" type="checkbox" defaultChecked />
             </label>
             <input
               name="branch"
-              aria-label="新步骤的分支条件"
-              placeholder="分支条件（可选）"
+              aria-label={labels.branch}
+              placeholder={labels.optional}
               maxLength={64}
             />
           </>
         )}
         <button type="submit" className="studio-solid">
-          确认添加
+          {labels.confirmStep}
         </button>
       </form>
     </details>

@@ -1,0 +1,40 @@
+# Changelog
+
+## 0.3.2
+
+[npm](https://www.npmjs.com/package/helpful-flow) and [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/pkgs/npm/helpful-flow) now display the English README by default. The Chinese guide remains linked below the title and ships as `GUIDE.zh-CN.md` for offline use. Component, CLI and workflow behavior is unchanged.
+
+## 0.3.1
+
+The English and Chinese guides now include a working React example and a [coding assistant prompt](AI.md). Try the [demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html), type `stock` and press Enter to reach Receive goods. Install `helpful-flow` from npm or `@iwangjiaxiang/helpful-flow` from GitHub Packages. The CLI emits type imports for the installed package name. GitHub Releases include the standalone demos and complete static documentation.
+
+## 0.3.0
+
+- Introduced the Markdown documentation site, standalone demos, GitHub Actions publishing and the HelpfulFlow name.
+- Added `InlineHelpfulFlow` with shared search, keyboard behavior, measurements and a server-rendered list.
+- Added modules, explicit bridges, built-in symbols, tones and reusable styles while preserving flat DSL v1 sources.
+- Studio supports new workflows, branch editing, reusable imports and validated module replacement in a separate draft.
+- Improved TypeScript optional property handling, protected CLI files and added independent install checks.
+
+### Migrating to HelpfulFlow
+
+Update package and API identifiers while keeping your business data, v1 steps, paths, IDs and callbacks.
+
+| Earlier name | Current name |
+| --- | --- |
+| `flowmap-palette` | `helpful-flow`. Preserve CSS, DSL, remote and schema subpaths |
+| `FlowMapPalette`, `FlowMapPaletteProps` | `HelpfulFlow`, `HelpfulFlowProps` |
+| `FlowMap`, `FlowMapProps` | `InlineHelpfulFlow`, `InlineHelpfulFlowProps` |
+| `RemoteFlowMapPalette` and its props | `RemoteHelpfulFlow`, `RemoteHelpfulFlowProps` from `helpful-flow/remote` |
+| `flowmap check`, `flowmap compile` | `helpful-flow check`, `helpful-flow compile` |
+| `data-fmp`, `.fmp`, `.fmp-*`, `--fmp-*` | `data-helpful-flow`, `.helpful-flow`, `.helpful-flow-*`, `--helpful-flow-*` |
+
+Update imports and scripts. A temporary alias such as `import { HelpfulFlow as FlowMapPalette } from "helpful-flow"` can simplify large migrations. Existing tokens, classNames and styles keep their keys. Re-export Studio examples and recompile static sources and declarations. Upgrade all readers before using new DSL fields. See [modules](modules.md).
+
+## 0.2.0
+
+Introduced DSL v1, JSON Schema, runtime and remote entry points, the check and compile commands, TS, ESM and JSON output, an offline editor and expanded Storybook coverage.
+
+## 0.1.0
+
+Initial standalone source delivery with a compact trigger, optional hover and keyboard activation, controlled dialogs, searchable diagrams and lists, branching routes, native links, disabled reasons, theme overrides, English and Chinese labels and TypeScript declarations.

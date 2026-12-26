@@ -229,6 +229,13 @@
     color: var(--text);
   }
   .language {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-inline: 7px;
+    font-size: 0.86rem;
+    font-weight: 550;
+    width: auto;
     margin-left: 6px;
   }
   .mobile-nav,
@@ -899,11 +906,31 @@
   }
 }
 @media (max-width: 365px) {
-  .language,
+  .language span,
   .example-caption a svg {
     display: none;
   }
   .example-bar button[aria-pressed] svg {
     display: none;
+  }
+}
+
+@media (max-width: 1050px) {
+  .topbar nav {
+    margin-left: 16px;
+    gap: 18px;
+  }
+  .language span {
+    display: none;
+  }
+}
+@media (max-width: 860px) and (min-width: 420px) {
+  .language span {
+    display: inline;
+  }
+}
+@media (max-width: 550px) {
+  .example-caption {
+    flex-wrap: wrap;
   }
 }

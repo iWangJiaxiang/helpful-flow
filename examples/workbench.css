@@ -1027,3 +1027,20 @@
     transition: background 140ms ease;
   }
 }
+@media (max-width: 750px) {
+  .studio-top .studio-language span {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .studio-top {
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .studio-top nav {
+    gap: 3px;
+  }
+  .studio-actions {
+    padding-inline: 12px;
+  }
+}

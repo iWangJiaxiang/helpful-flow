@@ -23,7 +23,7 @@
 
 使用 Node 24 和 npm 11。运行 `npm ci` 后用 `npm run dev` 开发工作台，`npm run storybook` 检查组件。复用原有实现，用能解释业务的变量名和清晰分支。避免不必要的间接层和测试脚手架。不要手改 dist、静态站点或生成的示例。
 
-文档正文由 Markdown 维护，站点生成器和界面在 `website/`。用 `npm run build:docs` 同步生成文档与两份离线演示，`npm run preview:docs` 查看产物。新增文档时加入导航并检查搜索及相对链接。`master` 推送后由 `pages.yml` 将 `docs-dist/` 部署到 GitHub Pages。保留工作台和业务演示，不上传 PDF 或打印版文档。
+文档正文由 Markdown 维护，站点生成器和界面在 `website/`。用 `npm run build:docs` 同步生成文档与两份离线演示，`npm run preview:docs` 查看产物。新增文档时同步维护英文与中文 Markdown、导航和搜索索引。站点、演示和工作台共用 `examples/language.ts` 识别语言，缺少翻译时显示英文。保留手动切换和原有深层链接，切换语言时不能损坏用户草稿。`master` 推送后由 `pages.yml` 将 `docs-dist/` 部署到 GitHub Pages。保留工作台和业务演示，不上传 PDF 或打印版文档。
 
 1. 修改公开行为时更新 [API](docs/API.md)、示例和变更记录。流程或主题的例子要能导入、编辑、试走、导出，再由同一套编译器读回源文件。
 2. 执行 `npm run check`。界面变更用 320、390、1024、1440 像素检查分支、长文本、深色和键盘路径，核对搜索、禁用、取消和焦点恢复。

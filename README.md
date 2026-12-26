@@ -9,7 +9,7 @@
 
 **Give users a searchable flowchart inside your React app.** New users can follow a branching workflow from the current step. Returning users can type a familiar term and press Enter to open the right page.
 
-**[Try the live demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)** · [Build a flow in Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [Developer guide](https://helpful-flow.jiaxiang.wang/en/) · [Offline demos](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
+**[Try the live demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)** · [Build a flow in Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en) · [Developer guide](https://helpful-flow.jiaxiang.wang/en/) · [Offline demos](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
 
 [![A purchase starts with a request. Review is the current step. Direct orders and contract orders both lead to Receive goods. Open the interactive demo.](https://helpful-flow.jiaxiang.wang/docs/assets/workflow-en.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)
 
@@ -76,18 +76,18 @@ Use `@iwangjiaxiang/helpful-flow` for the components and `@iwangjiaxiang/helpful
 | Your users need to… | Start with | Example |
 | --- | --- | --- |
 | Find a destination without leaving a form | `HelpfulFlow` beside the page title | [Purchasing and approvals](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en) |
-| Keep a guide visible while they work | `InlineHelpfulFlow` on a help or onboarding page | [Writing with AI](https://helpful-flow.jiaxiang.wang/) |
+| Keep a guide visible while they work | `InlineHelpfulFlow` on a help or onboarding page | [Writing with AI](https://helpful-flow.jiaxiang.wang/en/) |
 | See steps maintained in a separate JSON file | `RemoteHelpfulFlow` from `helpful-flow/remote` | [Load a flow on first open](https://helpful-flow.jiaxiang.wang/en/#workflow-dsl-v1) |
 
 By default, steps connect in order. Pass `edges` to show decisions and joins, or `edges={[]}` for independent destinations. On narrow screens, the map can switch to a vertical layout or a list with the same connections.
 
 ## Build a flow once and reuse it
 
-Open [HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) and choose a branch in the writing example. Edit a step under **内容** (Content), change the theme under **样式** (Style), then open **获取代码** (Get code) to copy a React component. Studio runs in your browser. Save your draft before refreshing.
+Open [HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en) and choose a branch in the writing example. Edit a step under **Content**, change the theme under **Style**, then open **Get code** to copy a React component. Studio runs in your browser. Save your draft before refreshing.
 
-- **Share a workflow** with a [`.flow.json` file](https://helpful-flow.jiaxiang.wang/examples/dsl/creation.flow.json). Keep the editable source alongside your code.
-- **Reuse a group of steps** by importing a [`.module.json` file](https://helpful-flow.jiaxiang.wang/examples/dsl/archive.module.json) into another flow.
-- **Apply the same brand** with a [`.appearance.json` file](https://helpful-flow.jiaxiang.wang/examples/dsl/forest.appearance.json). The steps and routes stay intact.
+- **Share a workflow** with a [`.flow.json` file](https://helpful-flow.jiaxiang.wang/en/examples/dsl/creation.flow.json). Keep the editable source alongside your code.
+- **Reuse a group of steps** by importing a [`.module.json` file](https://helpful-flow.jiaxiang.wang/en/examples/dsl/archive.module.json) into another flow.
+- **Apply the same brand** with a [`.appearance.json` file](https://helpful-flow.jiaxiang.wang/en/examples/dsl/forest.appearance.json). The steps and routes stay intact.
 
 Save the workflow as `article.flow.json` and validate it before shipping. The CLI can also generate typed props at build time.
 
@@ -110,7 +110,7 @@ Show branches where users have a choice. Add search terms they would actually ty
 Verify keyboard navigation, Back, permissions and draft recovery.
 ```
 
-[English guide](https://helpful-flow.jiaxiang.wang/en/) · [API reference (中文)](https://helpful-flow.jiaxiang.wang/api/) · [TypeScript definitions](https://github.com/iWangJiaxiang/helpful-flow/blob/master/src/types.ts) · [Changelog](https://helpful-flow.jiaxiang.wang/changelog/)
+[English guide](https://helpful-flow.jiaxiang.wang/en/) · [API reference](https://helpful-flow.jiaxiang.wang/en/api/) · [TypeScript definitions](https://github.com/iWangJiaxiang/helpful-flow/blob/master/src/types.ts) · [Changelog](https://helpful-flow.jiaxiang.wang/en/changelog/)
 
 ## Contribute
 

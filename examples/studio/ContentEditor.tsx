@@ -4,6 +4,7 @@ import type { CompiledFlow, FlowStep } from "../../src/dsl.js";
 import { flowSymbols, flowTones, prepareFlow } from "../../src/index.js";
 import { AddStep } from "./AddStep.js";
 import { download, formatSource, maxSourceBytes, type Source } from "./files.js";
+import { useStudioLabels } from "./messages.js";
 import { asModularFlow, editGraph, removeStep } from "./structure.js";
 
 interface ContentEditorProps {
@@ -38,6 +39,7 @@ export function ContentEditor({
   onSave,
   onCreate,
 }: ContentEditorProps) {
+  const labels = useStudioLabels();
   const [saved, setSaved] = useState(false);
   const { nodes, edges } = prepareFlow(flow.nodes, flow.edges);
   const step = nodes.find((item) => item.id === currentId) ?? nodes[0];
@@ -47,19 +49,14 @@ export function ContentEditor({
   const groups = asModularFlow(source, flow).modules;
   const modules = groups.length > 0 && (
     <section>
-      <h3>内容模块</h3>
+      <h3>{labels.modules}</h3>
       {groups.map((group) => {
         if (group.steps.some((node) => node.id.length > 62)) {
-          return (
-            <small key={group.id}>
-              模块前缀至少需要两个字符。请先在 JSON 中把步骤 ID 缩短至 62
-              个字符以内，并同步更新引用。
-            </small>
-          );
+          return <small key={group.id}>{labels.prefixLimit}</small>;
         }
         const contents = formatSource(group);
         if (new TextEncoder().encode(contents).length > maxSourceBytes) {
-          return <small key={group.id}>模块 {group.id} 超过 256 KiB，请先拆分内容。</small>;
+          return <small key={group.id}>{labels.splitModule(group.id)}</small>;
         }
         return (
           <button
@@ -69,21 +66,22 @@ export function ContentEditor({
             onClick={() => download(`${group.id}.module.json`, contents)}
           >
             <Download size={15} />
-            {group.id} · {group.steps.length} 个步骤
+            {group.id} · {group.steps.length}{" "}
+            {group.steps.length === 1 ? labels.step : labels.steps}
           </button>
         );
       })}
-      <small>在另一张图中导入模块，在「下一步」连接两个模块。组合会另存为新草稿。</small>
+      <small>{labels.moduleReuse}</small>
     </section>
   );
   if (!step) {
     return (
       <div className="studio-fields">
         <section>
-          <h3>{flow.nodes.length ? "所有步骤均已隐藏" : "创建第一个步骤"}</h3>
+          <h3>{flow.nodes.length ? labels.hidden : labels.firstStep}</h3>
           {addStep}
           <button className="studio-outline" type="button" onClick={onCreate}>
-            新建流程
+            {labels.newFlow}
           </button>
         </section>
         {modules}
@@ -98,10 +96,10 @@ export function ContentEditor({
     <div className="studio-fields">
       <section>
         <div className="studio-setting">
-          <h3>流程步骤</h3>
+          <h3>{labels.workflowSteps}</h3>
           <button type="button" onClick={onCreate}>
             <Plus size={15} />
-            新建流程
+            {labels.newFlow}
           </button>
         </div>
         <div className="studio-steps">
@@ -118,9 +116,9 @@ export function ContentEditor({
               <span>{String(index + 1).padStart(2, "0")}</span>
               <strong>{node.label}</strong>
               {node.disabled ? (
-                <small>禁用</small>
+                <small>{labels.disabled}</small>
               ) : (
-                flow.currentId === node.id && <small>默认</small>
+                flow.currentId === node.id && <small>{labels.defaultLabel}</small>
               )}
             </button>
           ))}
@@ -157,10 +155,10 @@ export function ContentEditor({
           }}
         >
           <h3>
-            编辑步骤 <code>{step.id}</code>
+            {labels.editStep} <code>{step.id}</code>
           </h3>
           <label>
-            名称
+            {labels.name}
             <input
               name="label"
               required
@@ -170,60 +168,64 @@ export function ContentEditor({
             />
           </label>
           <label>
-            说明
+            {labels.description}
             <textarea name="description" rows={2} maxLength={300} defaultValue={step.description} />
           </label>
           <label>
-            站内地址
+            {labels.path}
             <input
               name="href"
-              placeholder="/path、?query 或 #fragment"
+              placeholder={labels.pathExample}
               maxLength={1024}
               defaultValue={step.href}
             />
           </label>
           <label>
-            搜索别名
+            {labels.keywords}
             <textarea
               name="keywords"
               rows={2}
-              placeholder="每行一个，最多 16 个"
+              placeholder={labels.aliases}
               defaultValue={step.keywords?.join("\n")}
             />
           </label>
           <div className="studio-pair">
             <label>
-              图标
+              {labels.icon}
               <select name="symbol" defaultValue={step.symbol ?? ""}>
-                <option value="">序号</option>
+                <option value="">{labels.number}</option>
                 {flowSymbols.map((symbol) => (
-                  <option key={symbol}>{symbol}</option>
+                  <option key={symbol} value={symbol}>
+                    {labels.symbols[symbol]}
+                  </option>
                 ))}
               </select>
             </label>
             <label>
-              颜色
+              {labels.color}
               <select name="tone" defaultValue={step.tone ?? ""}>
-                <option value="">默认</option>
+                <option value="">{labels.defaultLabel}</option>
                 {flowTones.map((tone) => (
-                  <option key={tone}>{tone}</option>
+                  <option key={tone} value={tone}>
+                    {labels.tones[tone]}
+                  </option>
                 ))}
               </select>
             </label>
           </div>
           <label className="studio-setting">
-            默认当前步骤
+            {labels.initial}
             <input type="checkbox" name="current" defaultChecked={flow.currentId === step.id} />
           </label>
           <button type="submit" className="studio-solid">
             {saved && <Check size={16} />}
-            {saved ? "已应用" : "应用修改"}
+            {saved ? labels.applied : labels.apply}
           </button>
         </form>
       </section>
       <section>
-        <h3>下一步</h3>
-        {next.length === 0 && <small>此步骤没有后续连线。</small>}
+        <h3>{labels.nextSteps}</h3>
+        {next.length === 0 && <small>{labels.noLinks}</small>}
         {next.map((edge) => {
           const target = nodes.find((node) => node.id === edge.target);
           return (
@@ -234,8 +236,8 @@ export function ContentEditor({
               </button>
               <button
                 type="button"
-                aria-label={`移除连线至 ${target?.label}`}
-                title="移除这条连线"
+                aria-label={`${labels.removeLinkTo} ${target?.label}`}
+                title={labels.removeLink}
                 onClick={() => {
                   const remaining = flow.edges.filter(
                     (item) => item.source !== edge.source || item.target !== edge.target,
@@ -262,7 +264,7 @@ export function ContentEditor({
             }}
           >
             <label>
-              连接到已有步骤
+              {labels.connectTo}
               <select name="target" required>
                 {destinations.map((node) => (
                   <option key={node.id} value={node.id}>
@@ -273,18 +275,18 @@ export function ContentEditor({
             </label>
             <input
               name="condition"
-              aria-label="分支条件"
-              placeholder="分支条件（可选）"
+              aria-label={labels.condition}
+              placeholder={labels.optional}
               maxLength={64}
             />
             <button className="studio-outline" type="submit">
-              添加连线
+              {labels.addLink}
             </button>
           </form>
         )}
         <details className="studio-remove">
-          <summary>移除当前步骤</summary>
-          <p>将同时移除「{step.label}」的所有连线，前后步骤不会自动连接。</p>
+          <summary>{labels.removeStep}</summary>
+          <p>{labels.deleteWarning(step.label)}</p>
           <button
             type="button"
             className="studio-outline"
@@ -293,7 +295,7 @@ export function ContentEditor({
               if (onSave(removeStep(source, flow, step.id))) onSelect(remaining?.id);
             }}
           >
-            确认移除
+            {labels.confirmRemove}
           </button>
         </details>
       </section>

@@ -4,9 +4,9 @@
 
 **让用户看懂下一步，点一下就能到。** HelpfulFlow 是一个 React 流程导航组件。它把分散在不同页面的操作放进一张可搜索的流程图，标出当前位置，让用户沿着分支找入口，也能输入熟悉的业务词直接跳转。
 
-**[打开交互演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)** · [在线画流程](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [开发文档](https://helpful-flow.jiaxiang.wang/) · [npm](https://www.npmjs.com/package/helpful-flow) · [下载离线演示](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
+**[打开交互演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=zh)** · [在线画流程](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=zh) · [开发文档](https://helpful-flow.jiaxiang.wang/zh/) · [npm](https://www.npmjs.com/package/helpful-flow) · [下载离线演示](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
 
-[![采购审批是当前步骤。小额订单可以直接采购，需要签约的订单走合同采购，两条路径都通往收货入库。点击打开演示。](https://helpful-flow.jiaxiang.wang/docs/assets/overview.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)
+[![采购审批是当前步骤。小额订单可以直接采购，需要签约的订单走合同采购，两条路径都通往收货入库。点击打开演示。](https://helpful-flow.jiaxiang.wang/docs/assets/overview.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=zh)
 
 第一次采购，可以从「采购审批」看清两条路线。货已经到了，只想找验收入口？在演示的搜索框输入 **验收**，按回车即可进入 **收货入库**。再按 **Ctrl K** 或 **⌘ K**，看看「当前」移到了哪里。
 
@@ -70,22 +70,22 @@ npm install @iwangjiaxiang/helpful-flow
 | 用户需要什么 | 组件 | 适合放在哪里 |
 | --- | --- | --- |
 | 正在填表，随时查看后续分支 | `HelpfulFlow` | 页面标题旁的「业务流程」按钮 |
-| 第一次使用，边看说明边操作 | `InlineHelpfulFlow` | [新手引导或帮助页](https://helpful-flow.jiaxiang.wang/) |
+| 第一次使用，边看说明边操作 | `InlineHelpfulFlow` | [新手引导或帮助页](https://helpful-flow.jiaxiang.wang/zh/) |
 | 只在需要时加载外部流程配置 | `helpful-flow/remote` 的 `RemoteHelpfulFlow` | 首次打开时加载远程 JSON |
 
 省略 `edges` 默认按顺序连接。传入 `[]` 显示并列入口，用 `source` 与 `target` 描述分支和汇合。窄屏会根据可用空间调整为纵向图或关系清单。从旧版源码升级时，查看[迁移对照表](CHANGELOG.md#迁移到-helpfulflow)。
 
 ## 在工作台画一张自己的图
 
-[打开 HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html)，从「AI 内容创作」示例开始。选中「手动编辑」或「AI 润色」，观察两条路径如何回到「发布文章」。
+[打开 HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=zh)，从「AI 内容创作」示例开始。选中「手动编辑」或「AI 润色」，观察两条路径如何回到「发布文章」。
 
-[![在 HelpfulFlow Studio 中编辑 AI 内容创作流程，预览分支和主题。点击打开工作台。](https://helpful-flow.jiaxiang.wang/docs/assets/editor.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html)
+[![在 HelpfulFlow Studio 中编辑 AI 内容创作流程，预览分支和主题。点击打开工作台。](https://helpful-flow.jiaxiang.wang/docs/assets/editor.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=zh)
 
 1. **改内容。** 在「内容」修改步骤、添加分支。下载 `.module.json`，就能把同一套编辑步骤放进另一张图。
 2. **换样式。** 在「样式」调整主题、品牌色和连线。保存为 `.appearance.json`，跨项目复用时保留各自的业务入口。
 3. **接进产品。** 在「获取代码」复制 React 组件。想以后继续编辑，刷新前下载完整的 `.flow.json`。
 
-[模块与样式复用指南](https://helpful-flow.jiaxiang.wang/modules/) · [示例流程](https://helpful-flow.jiaxiang.wang/examples/dsl/creation.flow.json) · [示例模块](https://helpful-flow.jiaxiang.wang/examples/dsl/archive.module.json) · [示例样式](https://helpful-flow.jiaxiang.wang/examples/dsl/forest.appearance.json)
+[模块与样式复用指南](https://helpful-flow.jiaxiang.wang/zh/modules/) · [示例流程](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/creation.flow.json) · [示例模块](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/archive.module.json) · [示例样式](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/forest.appearance.json)
 
 ## 让 AI 为现有项目补上流程导航
 
@@ -101,7 +101,7 @@ npm install @iwangjiaxiang/helpful-flow
 验证键盘跳转、浏览器返回、权限限制和草稿恢复。
 ```
 
-[完整 AI 接入指南](https://helpful-flow.jiaxiang.wang/ai/)包含配置规范、权限边界和验收方法。
+[完整 AI 接入指南](https://helpful-flow.jiaxiang.wang/zh/ai/)包含配置规范、权限边界和验收方法。
 
 ## 在帮助页常驻展示
 

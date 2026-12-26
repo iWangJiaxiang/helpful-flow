@@ -10,19 +10,20 @@ import creation from "../dsl/creation.flow.json";
 import publishing from "../dsl/publishing.flow.json";
 import purchase from "../dsl/purchase.flow.json";
 
+import type { Language } from "../language.js";
+import { sampleText } from "../samples.js";
+
 export type Source = FlowDefinition | ModularFlowDefinition;
 
-function exampleText(example: typeof creation | typeof purchase | typeof publishing) {
-  // The relative editor schema in the repository does not travel with downloaded files.
-  const { $schema, ...source } = example;
-  return JSON.stringify(source, null, 2);
+export function examplesFor(language: Language) {
+  return Object.entries({ creation, purchase, publishing }).map(([id, example]) => {
+    // The repository schema URL is not portable in exported files.
+    const { $schema, ...data } = example;
+    const source = sampleText(data, language);
+    const name: string = JSON.parse(source).title;
+    return { id, name, source, original: source, customContent: false };
+  });
 }
-
-export const examples = [
-  { id: "creation", name: "AI 内容创作", source: exampleText(creation) },
-  { id: "purchase", name: "采购入库流程", source: exampleText(purchase) },
-  { id: "publishing", name: "内容发布流程", source: exampleText(publishing) },
-];
 
 export const maxSourceBytes = 256 * 1024;
 
@@ -60,7 +61,7 @@ export function withStyle(source: Source, appearance: FlowAppearance): Source {
   return next;
 }
 
-export function reactExample(flow: CompiledFlow, inline: boolean) {
+export function reactExample(flow: CompiledFlow, inline: boolean, locale: string) {
   const component = inline ? "InlineHelpfulFlow" : "HelpfulFlow";
   const data = serializeFlow(flow, "ts").replace(/^.*\nexport default /, "");
   return `"use client";
@@ -76,6 +77,7 @@ export function Workflow() {
   return (
     <${component}
       {...flow}
+      locale="${locale}"
       currentId={currentId}
       onSelect={(node) => setCurrentId(node.id)}
     />

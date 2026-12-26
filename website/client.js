@@ -1,4 +1,22 @@
 const root = document.documentElement;
+const chinese = root.lang.startsWith("zh");
+const messages = chinese
+  ? {
+      copied: "代码已复制",
+      selected: "已选中代码，请手动复制",
+      close: "关闭放大示例",
+      empty: "没有找到相关内容，请换一个关键词。",
+      loading: "正在加载文档…",
+      failed: "索引暂时不可用，请使用左侧目录。",
+    }
+  : {
+      copied: "Code copied",
+      selected: "Code selected. Copy it with your keyboard.",
+      close: "Close expanded example",
+      empty: "No results. Try a different keyword.",
+      loading: "Loading docs…",
+      failed: "Search is unavailable. Browse the navigation instead.",
+    };
 const menu = document.querySelector(".mobile-nav");
 const curtain = document.querySelector(".scrim");
 const navigation = document.querySelector("#navigation");
@@ -61,7 +79,7 @@ for (const button of document.querySelectorAll(".copy")) {
     try {
       await navigator.clipboard.writeText(code.textContent);
       button.classList.add("copied");
-      notify("代码已复制");
+      notify(messages.copied);
       window.setTimeout(() => button.classList.remove("copied"), 1800);
     } catch {
       const range = document.createRange();
@@ -69,7 +87,7 @@ for (const button of document.querySelectorAll(".copy")) {
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      notify("已选中代码，请手动复制");
+      notify(messages.selected);
     }
   });
 }
@@ -88,7 +106,7 @@ if (example) {
       reset.hidden = option.dataset.view !== "demo";
     });
   }
-  const closeLabel = "关闭放大示例";
+  const originalLabel = expand.title;
   expand.addEventListener("click", () => {
     if (expanded.open) {
       expanded.close();
@@ -96,13 +114,13 @@ if (example) {
     }
     expanded.append(example);
     expanded.showModal();
-    expand.title = closeLabel;
-    expand.setAttribute("aria-label", closeLabel);
+    expand.title = messages.close;
+    expand.setAttribute("aria-label", messages.close);
     expand.focus();
   });
   expanded.addEventListener("close", () => {
     expanded.before(example);
-    expand.title = "放大示例";
+    expand.title = originalLabel;
     expand.setAttribute("aria-label", expand.title);
     expand.focus();
   });
@@ -110,6 +128,31 @@ if (example) {
 
 const tocLinks = Array.from(document.querySelectorAll("aside nav a"));
 const headings = Array.from(document.querySelectorAll("article h2"));
+const sections = Array.from(document.querySelectorAll("article h2, article h3"));
+function syncLanguageLinks() {
+  let id = location.hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // Ignore malformed fragments in shared URLs.
+  }
+  const current = document.getElementById(id);
+  for (const link of document.querySelectorAll("[data-language]")) {
+    const translated = link.dataset.sections.split(" ");
+    const index = sections.indexOf(current);
+    // The quick starts and READMEs are independently written.
+    if (root.dataset.page === "") {
+      link.hash = current?.id === "install" ? "安装" : current?.id === "安装" ? "install" : "";
+    } else if (translated.length === sections.length && index >= 0) {
+      link.hash = translated[index];
+    } else {
+      link.hash = "";
+    }
+  }
+}
+syncLanguageLinks();
+window.addEventListener("hashchange", syncLanguageLinks);
+
 function updateOutline() {
   let current = 0;
   for (const [index, heading] of headings.entries()) {
@@ -156,7 +199,7 @@ function showResults() {
     link.addEventListener("click", () => search.close());
     results.append(link);
   }
-  if (!matches.length) results.textContent = "没有找到相关内容，请换一个关键词。";
+  if (!matches.length) results.textContent = messages.empty;
   activeResult = 0;
   results.firstElementChild?.classList.add("active");
   results.scrollTop = 0;
@@ -168,13 +211,13 @@ async function openSearch() {
   searchInput.value = "";
   searchInput.focus();
   if (!index) {
-    results.textContent = "正在加载文档…";
+    results.textContent = messages.loading;
     try {
       const response = await fetch(`${document.body.dataset.root}search.json`);
       if (!response.ok) throw new Error("Missing index");
       index = await response.json();
     } catch {
-      results.textContent = "索引暂时不可用，请使用左侧目录。";
+      results.textContent = messages.failed;
       return;
     }
   }
@@ -184,7 +227,13 @@ document.querySelector(".find").addEventListener("click", openSearch);
 search.querySelector("button").addEventListener("click", () => search.close());
 searchInput.addEventListener("input", showResults);
 searchInput.addEventListener("keydown", (event) => {
-  if (event.isComposing || !results.children.length) return;
+  if (event.isComposing) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    search.close();
+    return;
+  }
+  if (!results.children.length) return;
   if (event.key === "Enter") {
     event.preventDefault();
     results.children[activeResult].click();
