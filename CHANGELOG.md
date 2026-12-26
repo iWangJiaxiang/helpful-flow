@@ -1,0 +1,43 @@
+# 更新记录
+
+## 0.3.0
+
+- 增加从 Markdown 生成的静态文档站，包含站内搜索、可操作的流程示例和两份独立 HTML 演示。npm 通过 GitHub Actions 发布。
+- 新增常驻的 InlineHelpfulFlow，复用弹层的搜索、键盘、导航和测量。SSR 可先输出关系清单。
+- DSL v1 增加模块、跨模块路径、图标与色调。现有 steps、paths 和直接传入节点的用法保持可用。
+- 新增 FlowAppearance、三套皮肤、独立的基础样式和皮肤入口。工作台支持从空白图新建流程、增删步骤和分支、试走、复用模块与样式、导出 React 代码和 TS。
+- 加入严格 publint、干净构建、Vite 工作台、19 个 Storybook 场景和双 React 版本的归档消费检查。
+- 在宿主表单中搜索时，即使没有可用结果，回车也不会提交外层表单。通过快捷键或悬停打开时，关闭后优先回到原控件。切换远程来源时清空旧搜索与列表状态。
+- 支持同名模块另存与更新，更新前检查原图引用。模块导出包含顶层声明的模块内连线。修正长标题导致工作台横向溢出的问题，增强深色和极端品牌色下文字与焦点的对比度。
+- 修复 exactOptionalPropertyTypes 下导出组件的 currentId 类型。CLI 写入前核对输入与两个输出的文件身份，避免文件链接指回源配置。归档消费检查同时验证严格类型和服务端渲染结果。
+
+### 迁移到 HelpfulFlow
+
+0.3.0 是首次以 HelpfulFlow 命名的版本。导入名、命令和 CSS 前缀有变化。旧版 DSL v1 的 `steps`、`paths`、节点 ID、链接和回调语义保持兼容。只修改包路径和标识符，业务数据里的同名词不要全局替换。
+
+| 旧版或开发预览版 | 0.3.0 |
+| --- | --- |
+| `flowmap-palette` | `helpful-flow`，样式和 `/dsl`、`/remote`、`/schema.json` 等子路径不变 |
+| `FlowMapPalette`、`FlowMapPaletteProps` | `HelpfulFlow`、`HelpfulFlowProps` |
+| `FlowMap`、`FlowMapProps` | `InlineHelpfulFlow`、`InlineHelpfulFlowProps` |
+| `RemoteFlowMapPalette`、`RemoteFlowMapPaletteProps` | `RemoteHelpfulFlow`、`RemoteHelpfulFlowProps`，从 `helpful-flow/remote` 导入 |
+| `flowmap check`、`flowmap compile` | `helpful-flow check`、`helpful-flow compile`，参数不变 |
+| `data-fmp`、`.fmp`、`.fmp-*`、`--fmp-*` | `data-helpful-flow`、`.helpful-flow`、`.helpful-flow-*`、`--helpful-flow-*` |
+
+先安装新包并更新导入和构建脚本。已有 JSX 较多时，可以先用 `import { HelpfulFlow as FlowMapPalette } from "helpful-flow"` 过渡。原有 `tokens`、`classNames` 和 `styles` 的键不变。请重新导出工作台示例、重新编译静态模块和声明，最后移除旧依赖。采用新增 DSL 字段前，先升级编译器及所有读取端。详见[复用指南](docs/modules.md)。
+
+## 0.2.0
+
+- 新增 DSL v1 和 JSON Schema，支持线性、并列、分支和汇合，提供结构与引用错误定位。
+- 新增 `flowmap-palette/dsl`、`flowmap-palette/remote` 和 `flowmap check / compile` 命令。支持按需加载、预加载和构建期 TS、ESM、JSON 三种输出。
+- 新增可离线使用的 DSL 工作台，支持导入、即时校验、预览和导出。Storybook 增至 17 个场景。
+- 原有 `FlowMapPalette` 属性兼容 0.1.0，无需迁移。没有增加运行时依赖。
+
+## 0.1.0
+
+首个独立源码交付版本。是否已在注册表发布，以维护者实际发布记录为准。
+
+- 新增 `FlowMapPalette`，支持标题旁点击、延时悬停、可选全局快捷键和受控入口。
+- 支持可搜索图、清单、线性步骤、分支与汇合，保留原生链接、键盘路径和禁用说明。
+- 提供明暗及系统主题、实例变量、部位样式、自定义节点与底栏。
+- 提供中英文词条、Storybook 示例、单文件离线演示和 TypeScript 声明。

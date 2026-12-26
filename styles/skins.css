@@ -1,0 +1,192 @@
+/* Scoped presets. The base theme applies when no skin is set. */
+.helpful-flow[data-skin] {
+  --helpful-flow-accent: light-dark(#dc501c, #ff9363);
+  --helpful-flow-background: light-dark(#fafaf9, #191a1d);
+  --helpful-flow-surface: light-dark(#fff, #252629);
+  --helpful-flow-text: light-dark(#202123, #fafafa);
+  --helpful-flow-muted: light-dark(#696b70, #bfc1c6);
+  --helpful-flow-border: light-dark(#e2e2e0, #434449);
+  --helpful-flow-edge: light-dark(#969da7, #949aa3);
+  --helpful-flow-grid: light-dark(#dbdcde, #393b40);
+  --helpful-flow-node-radius: 16px;
+  --helpful-flow-edge-width: 1.8px;
+  --helpful-flow-accent-soft: color-mix(
+    in srgb,
+    var(--helpful-flow-accent) 7%,
+    var(--helpful-flow-surface)
+  );
+}
+.helpful-flow[data-skin] .helpful-flow-viewport[data-view="diagram"] {
+  background-size: 20px 20px;
+}
+.helpful-flow[data-skin] .helpful-flow-node {
+  --helpful-flow-tone: var(--helpful-flow-accent);
+}
+.helpful-flow .helpful-flow-node[data-tone="blue"] {
+  --helpful-flow-tone: light-dark(#3977d9, #88b7ff);
+}
+.helpful-flow .helpful-flow-node[data-tone="violet"] {
+  --helpful-flow-tone: light-dark(#8450dc, #be9af8);
+}
+.helpful-flow .helpful-flow-node[data-tone="green"] {
+  --helpful-flow-tone: light-dark(#159266, #52d5a5);
+}
+.helpful-flow .helpful-flow-node[data-tone="rose"] {
+  --helpful-flow-tone: light-dark(#d64e86, #ff99c0);
+}
+.helpful-flow .helpful-flow-node[data-tone="amber"] {
+  --helpful-flow-tone: light-dark(#bb7004, #ffc078);
+}
+.helpful-flow .helpful-flow-node[data-tone] .helpful-flow-icon,
+.helpful-flow[data-skin] .helpful-flow-node .helpful-flow-icon {
+  color: var(--helpful-flow-tone, var(--helpful-flow-accent));
+  background: color-mix(in srgb, currentColor 11%, var(--helpful-flow-surface));
+}
+.helpful-flow[data-skin] .helpful-flow-node[data-status="done"] {
+  --helpful-flow-tone: var(--helpful-flow-success);
+}
+.helpful-flow[data-skin] .helpful-flow-node[data-status="warning"] {
+  --helpful-flow-tone: var(--helpful-flow-warning);
+}
+.helpful-flow[data-skin] .helpful-flow-node[data-status="lock"] {
+  --helpful-flow-tone: var(--helpful-flow-muted);
+}
+.helpful-flow[data-skin] .helpful-flow-viewport[data-view="diagram"] .helpful-flow-node {
+  box-shadow:
+    0 3px 7px -3px rgb(26 27 30 / 8%),
+    0 1px 2px rgb(26 27 30 / 5%);
+}
+.helpful-flow[data-skin] .helpful-flow-node[data-current="true"] .helpful-flow-icon {
+  background: var(--helpful-flow-accent-line);
+  color: var(--helpful-flow-surface);
+}
+/* Small step numbers need stronger contrast than decorative line icons. */
+.helpful-flow[data-skin]
+  .helpful-flow-viewport
+  .helpful-flow-node
+  .helpful-flow-icon[data-numbered] {
+  color: color-mix(in srgb, var(--helpful-flow-tone) 33%, var(--helpful-flow-text));
+  background: color-mix(in srgb, var(--helpful-flow-tone) 11%, var(--helpful-flow-surface));
+}
+.helpful-flow[data-skin]
+  .helpful-flow-viewport
+  .helpful-flow-node[data-current="true"]
+  .helpful-flow-icon[data-numbered] {
+  color: var(--helpful-flow-surface);
+  background: var(--helpful-flow-accent-ink);
+}
+.helpful-flow[data-skin] .helpful-flow-current {
+  background: color-mix(in srgb, var(--helpful-flow-accent) 12%, var(--helpful-flow-surface));
+  color: var(--helpful-flow-accent-ink);
+  border-radius: 99px;
+  padding: 3px 9px;
+  font-size: 11px;
+}
+.helpful-flow[data-skin] .helpful-flow-current::before {
+  width: 5px;
+  height: 5px;
+}
+.helpful-flow[data-skin] .helpful-flow-node[data-active="true"] {
+  border-color: var(--helpful-flow-accent-line);
+}
+.helpful-flow[data-skin] .helpful-flow-viewport .helpful-flow-node[data-current="true"] {
+  border-color: var(--helpful-flow-accent-line);
+  background: var(--helpful-flow-accent-soft);
+  box-shadow:
+    0 0 0 1px var(--helpful-flow-accent-line),
+    0 0 0 5px color-mix(in srgb, var(--helpful-flow-accent) 10%, transparent);
+}
+.helpful-flow[data-skin]
+  .helpful-flow-node[data-status="open"]:not([data-current="true"])
+  .helpful-flow-indicator {
+  color: color-mix(in srgb, var(--helpful-flow-muted) 70%, var(--helpful-flow-surface));
+}
+.helpful-flow[data-skin] .helpful-flow-edge-label text {
+  font-size: 12px;
+  font-weight: 550;
+}
+.helpful-flow[data-skin] .helpful-flow-edge-label rect {
+  rx: 10px;
+}
+.helpful-flow[data-skin] .helpful-flow-edge-label[data-active="true"] text {
+  fill: var(--helpful-flow-accent-ink);
+}
+.helpful-flow[data-skin] .helpful-flow-edge-label[data-active="true"] rect {
+  stroke: color-mix(in srgb, var(--helpful-flow-accent) 38%, var(--helpful-flow-surface));
+  fill: var(--helpful-flow-accent-soft);
+}
+.helpful-flow[data-skin].helpful-flow-trigger,
+.helpful-flow[data-skin] .helpful-flow-retry {
+  color: var(--helpful-flow-accent-ink);
+}
+@container helpful-flow (min-width: 600px) and (max-width: 839px) {
+  .helpful-flow[data-skin] .helpful-flow-viewport[data-view="diagram"] .helpful-flow-node {
+    padding: 11px;
+  }
+}
+@container helpful-flow (min-width: 840px) {
+  .helpful-flow[data-skin][data-density="comfortable"]
+    .helpful-flow-viewport[data-view="diagram"]
+    .helpful-flow-node {
+    padding: 18px;
+    gap: 16px 6px;
+  }
+  .helpful-flow[data-skin][data-density="comfortable"] .helpful-flow-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: min(12px, var(--helpful-flow-node-radius));
+  }
+  .helpful-flow[data-skin] .helpful-flow-label {
+    font-size: 17px;
+    font-weight: 650;
+  }
+  .helpful-flow[data-skin] .helpful-flow-description {
+    margin-top: 5px;
+  }
+}
+.helpful-flow[data-skin="minimal"] {
+  --helpful-flow-node-radius: 8px;
+  --helpful-flow-edge-width: 1.3px;
+}
+.helpful-flow[data-skin="minimal"] .helpful-flow-viewport[data-view="diagram"] .helpful-flow-node {
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--helpful-flow-text) 26%, var(--helpful-flow-surface));
+}
+.helpful-flow[data-skin="minimal"] .helpful-flow-viewport .helpful-flow-node[data-active="true"],
+.helpful-flow[data-skin="minimal"] .helpful-flow-viewport .helpful-flow-node[data-current="true"] {
+  border-color: var(--helpful-flow-accent-line);
+  box-shadow: inset 3px 0 var(--helpful-flow-accent-line);
+  background: var(--helpful-flow-surface);
+}
+.helpful-flow[data-skin="minimal"]
+  .helpful-flow-node:not([data-current="true"])
+  .helpful-flow-icon {
+  color: var(--helpful-flow-text);
+  border: 1px solid var(--helpful-flow-border);
+  background: transparent;
+}
+.helpful-flow[data-skin="bold"] {
+  --helpful-flow-node-radius: 10px;
+  --helpful-flow-edge: var(--helpful-flow-text);
+  --helpful-flow-edge-width: 2.25px;
+}
+.helpful-flow[data-skin="bold"] .helpful-flow-viewport[data-view="diagram"] .helpful-flow-node {
+  border: 2px solid var(--helpful-flow-text);
+  box-shadow: 3px 4px var(--helpful-flow-text);
+}
+.helpful-flow[data-skin="bold"]
+  .helpful-flow-viewport[data-view="diagram"]
+  .helpful-flow-node[data-active="true"] {
+  box-shadow: 3px 4px var(--helpful-flow-accent-line);
+}
+@media (forced-colors: active) {
+  .helpful-flow[data-skin] .helpful-flow-edge {
+    stroke: CanvasText;
+  }
+}
+.helpful-flow[data-skin] .helpful-flow-description {
+  text-wrap: pretty;
+}
+.helpful-flow[data-skin="minimal"]:not([data-grid="true"]) .helpful-flow-viewport {
+  background-image: none;
+}

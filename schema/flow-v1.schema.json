@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HelpfulFlow DSL v1",
+  "description": "业务流程导航配置。请使用 helpful-flow check 检查引用和连线语义。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "title"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 1024,
+      "description": "仅供编辑器使用，运行时不请求此地址。"
+    },
+    "version": {
+      "const": 1,
+      "description": "DSL 主版本。"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 120,
+      "description": "面板名称，例如采购入库流程。"
+    },
+    "currentId": {
+      "$ref": "#/$defs/id",
+      "description": "当前步骤，宿主页面可覆盖。"
+    },
+    "layout": {
+      "enum": ["auto", "horizontal", "vertical", "list"]
+    },
+    "theme": {
+      "enum": ["light", "dark", "system"]
+    },
+    "edgeStyle": {
+      "enum": ["curve", "straight", "step"]
+    },
+    "density": {
+      "enum": ["compact", "comfortable"]
+    },
+    "steps": {
+      "type": "array",
+      "description": "按键盘遍历顺序列出步骤。",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "paths": {
+      "type": "array",
+      "description": "省略时顺序相连。空数组表示并列。可混合使用路径字符串与带条件的单条连线。",
+      "maxItems": 128,
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "maxLength": 4096,
+            "pattern": "^\\s*[A-Za-z0-9_\\u3400-\\u9fff][A-Za-z0-9_.:\\u3400-\\u9fff-]{0,63}(?:\\s*->\\s*[A-Za-z0-9_\\u3400-\\u9fff][A-Za-z0-9_.:\\u3400-\\u9fff-]{0,63})+\\s*$",
+            "examples": ["request -> review -> receive"]
+          },
+          {
+            "$ref": "#/$defs/link"
+          }
+        ]
+      }
+    },
+    "modules": {
+      "type": "array",
+      "maxItems": 64,
+      "description": "Each module scopes step IDs as moduleId:stepId. Declare bridges in the top-level paths array.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "steps"],
+        "properties": {
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/id"
+              },
+              {
+                "not": {
+                  "type": "string",
+                  "pattern": ":"
+                }
+              }
+            ]
+          },
+          "steps": {
+            "$ref": "#/properties/steps"
+          },
+          "paths": {
+            "$ref": "#/properties/paths"
+          }
+        }
+      }
+    },
+    "appearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skin": {
+          "enum": ["soft", "minimal", "bold"]
+        },
+        "theme": {
+          "enum": ["light", "dark", "system"]
+        },
+        "density": {
+          "enum": ["compact", "comfortable"]
+        },
+        "edgeStyle": {
+          "enum": ["curve", "straight", "step"]
+        },
+        "animateEdges": {
+          "type": "boolean"
+        },
+        "grid": {
+          "type": "boolean"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "nodeRadius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 28
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_\\u3400-\\u9fff][A-Za-z0-9_.:\\u3400-\\u9fff-]{0,63}$",
+      "description": "稳定且唯一的步骤 ID，区分大小写。"
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 80,
+          "description": "显示名称，例如创建申请。"
+        },
+        "description": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 300
+        },
+        "keywords": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 64
+          }
+        },
+        "href": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(?:/(?!/)|[?#])[^\\\\\\s\\u0000-\\u001f\\u007f-\\u009f]*$",
+          "description": "站内 /路径、?查询 或 #片段。省略时由宿主 onSelect 处理。"
+        },
+        "status": {
+          "enum": ["done", "warning"]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "disabledReason": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 200
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "symbol": {
+          "enum": [
+            "file",
+            "sparkles",
+            "pen",
+            "wand",
+            "send",
+            "check",
+            "box",
+            "cart",
+            "users",
+            "upload",
+            "search"
+          ]
+        },
+        "tone": {
+          "enum": ["blue", "violet", "green", "rose", "amber", "accent"]
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 64,
+          "description": "显示分支条件，不执行表达式。"
+        },
+        "dashed": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "required": ["steps"]
+    },
+    {
+      "required": ["modules"]
+    }
+  ]
+}

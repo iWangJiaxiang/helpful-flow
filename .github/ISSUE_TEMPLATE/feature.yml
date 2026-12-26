@@ -1,0 +1,15 @@
+name: 能力建议
+description: 说明一个需要更好支持的业务场景
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 用户在什么页面需要完成哪件事
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: 现有配置的局限和期望的交互
+    validations:
+      required: true

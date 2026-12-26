@@ -1,0 +1,9 @@
+{
+  "skin": "minimal",
+  "theme": "system",
+  "accent": "#14986e",
+  "nodeRadius": 8,
+  "grid": false,
+  "density": "compact",
+  "edgeStyle": "step"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "archive",
+  "steps": [
+    { "id": "collect", "label": "整理素材", "symbol": "box", "tone": "amber", "href": "/library" },
+    { "id": "find", "label": "搜索归档", "symbol": "search", "tone": "blue", "href": "/archive" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "files": {
+    "includes": [
+      "src/**",
+      "styles/**",
+      "vite.config.ts",
+      "stories/**",
+      "website/**",
+      "examples/**",
+      ".storybook/**",
+      "scripts/**",
+      "bin/**",
+      "schema/**",
+      "!examples/generated",
+      "*.css",
+      "*.json"
+    ]
+  },
+  "formatter": { "enabled": true, "indentStyle": "space", "lineWidth": 100 },
+  "linter": { "enabled": true },
+  "css": { "formatter": { "enabled": true } }
+}

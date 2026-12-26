@@ -1,0 +1,65 @@
+.story-page {
+  font:
+    14px / 1.6 system-ui,
+    sans-serif;
+  box-sizing: border-box;
+  color: #182339;
+  background: #f7f9fc;
+  min-height: 100vh;
+  padding: clamp(20px, 6vw, 80px);
+}
+.story-page h1 {
+  font-size: 25px;
+  margin: 0;
+}
+.story-page p {
+  color: #516078;
+}
+.story-page header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.story-page small {
+  display: block;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #506079;
+}
+.story-page .story-launch {
+  color: white;
+  background: #2856be;
+  border: 0;
+  padding: 9px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.story-forest .helpful-flow-header {
+  background: #e6f5ec;
+}
+.story-forest .helpful-flow-viewport {
+  background-image: none;
+}
+.story-forest .helpful-flow-icon {
+  border-radius: 50%;
+}
+.story-custom-copy {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 5px;
+}
+.story-custom-copy small {
+  font-size: 12px;
+  color: var(--helpful-flow-muted);
+}
+.story-custom-copy strong {
+  font-size: 16px;
+}
+.story-custom-copy span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--helpful-flow-accent);
+  font-size: 12px;
+}

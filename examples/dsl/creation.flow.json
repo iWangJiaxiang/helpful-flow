@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/flow-v1.schema.json",
+  "version": 1,
+  "title": "AI 内容创作",
+  "currentId": "write:draft",
+  "modules": [
+    {
+      "id": "write",
+      "steps": [
+        {
+          "id": "brief",
+          "label": "输入主题",
+          "description": "填写选题与读者",
+          "symbol": "file",
+          "tone": "blue",
+          "href": "/brief",
+          "keywords": ["需求", "选题", "brief"]
+        },
+        {
+          "id": "draft",
+          "label": "生成初稿",
+          "description": "AI 起草文章大纲",
+          "symbol": "sparkles",
+          "tone": "accent",
+          "href": "/draft",
+          "keywords": ["撰写", "draft"]
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "steps": [
+        {
+          "id": "polish",
+          "label": "AI 润色",
+          "description": "优化语气与表达",
+          "symbol": "wand",
+          "tone": "violet",
+          "href": "/polish",
+          "keywords": ["改写", "智能"]
+        },
+        {
+          "id": "manual",
+          "label": "手动编辑",
+          "description": "调整正文与配图",
+          "symbol": "pen",
+          "tone": "rose",
+          "href": "/edit",
+          "keywords": ["人工", "修改"]
+        },
+        {
+          "id": "publish",
+          "label": "发布文章",
+          "description": "选择渠道并发布",
+          "symbol": "send",
+          "tone": "green",
+          "href": "/publish",
+          "keywords": ["分享", "渠道", "publish"]
+        }
+      ],
+      "paths": ["polish -> publish", "manual -> publish"]
+    }
+  ],
+  "paths": [
+    { "from": "write:draft", "to": "edit:polish", "label": "智能" },
+    { "from": "write:draft", "to": "edit:manual", "label": "手动" }
+  ],
+  "appearance": {
+    "skin": "soft",
+    "theme": "light",
+    "accent": "#ed602c",
+    "nodeRadius": 16,
+    "edgeStyle": "curve",
+    "grid": true
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "name": "helpful-flow",
+  "version": "0.3.0",
+  "description": "Help users find their next step with accessible, searchable React flowcharts, reusable JSON workflows and themes.",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "onboarding",
+    "product-tour",
+    "workflow",
+    "flowchart",
+    "navigation",
+    "a11y",
+    "dsl"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": {
+      "types": "./styles/css.d.ts",
+      "default": "./styles.css"
+    },
+    "./package.json": "./package.json",
+    "./dsl": {
+      "types": "./dist/dsl.d.ts",
+      "import": "./dist/dsl.js",
+      "default": "./dist/dsl.js"
+    },
+    "./remote": {
+      "types": "./dist/RemoteHelpfulFlow.d.ts",
+      "import": "./dist/RemoteHelpfulFlow.js",
+      "default": "./dist/RemoteHelpfulFlow.js"
+    },
+    "./schema.json": "./schema/flow-v1.schema.json",
+    "./styles/base.css": {
+      "types": "./styles/css.d.ts",
+      "default": "./styles/base.css"
+    },
+    "./styles/skins.css": {
+      "types": "./styles/css.d.ts",
+      "default": "./styles/skins.css"
+    }
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "docs/*.md",
+    "docs/assets/overview.png",
+    "docs/assets/editor.png",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "bin",
+    "schema",
+    "examples/dsl/*.json",
+    "styles",
+    "Agent.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build",
+    "demo": "node scripts/build-demo.mjs",
+    "check": "npm run compile:example && npm run lint && npm run typecheck && node bin/helpful-flow.mjs check examples/dsl/purchase.flow.json examples/dsl/publishing.flow.json examples/dsl/creation.flow.json examples/dsl/forest.appearance.json examples/dsl/archive.module.json && publint --strict",
+    "prepack": "npm run build",
+    "compile:example": "npm run build && node bin/helpful-flow.mjs compile examples/dsl/purchase.flow.json -o examples/generated/purchase.ts",
+    "prestorybook": "npm run compile:example",
+    "prebuild-storybook": "npm run compile:example",
+    "dev": "vite",
+    "build:studio": "vite build --outDir studio-dist --base ./",
+    "preview": "vite preview --outDir studio-dist",
+    "release:check": "npm run check && npm run build:studio && npm run build:docs && npm run build-storybook && npm pack --dry-run",
+    "prepublishOnly": "npm run check",
+    "build:docs": "npm run demo && node website/build.mjs",
+    "preview:docs": "vite preview --outDir docs-dist --base ./"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
+    "@radix-ui/react-dialog": "^1.3.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@storybook/addon-a11y": "11.1.0",
+    "@storybook/addon-docs": "11.1.0",
+    "@storybook/react-vite": "11.1.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.13.0",
+    "lucide-react": "^1.96.0",
+    "marked": "^18.4.4",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "11.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6"
+  },
+  "bin": {
+    "helpful-flow": "bin/helpful-flow.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iWangJiaxiang/helpful-flow.git"
+  },
+  "homepage": "https://github.com/iWangJiaxiang/helpful-flow#readme",
+  "bugs": {
+    "url": "https://github.com/iWangJiaxiang/helpful-flow/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "packageManager": "npm@11.19.1",
+  "author": "Jiaxiang Wang 王嘉祥"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schema/flow-v1.schema.json",
+  "version": 1,
+  "title": "内容发布流程",
+  "currentId": "proof",
+  "steps": [
+    { "id": "draft", "label": "起草稿件", "href": "/drafts" },
+    { "id": "proof", "label": "编辑校对", "href": "/proof" },
+    { "id": "publish", "label": "发布记录", "href": "/history", "keywords": ["渠道"] }
+  ]
+}

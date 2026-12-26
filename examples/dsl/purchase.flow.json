@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schema/flow-v1.schema.json",
+  "version": 1,
+  "title": "采购入库流程",
+  "currentId": "review",
+  "steps": [
+    { "id": "request", "label": "创建申请", "href": "/requests/new", "status": "done" },
+    { "id": "review", "label": "采购审批", "href": "/reviews", "description": "核对预算" },
+    { "id": "direct", "label": "直接采购", "href": "/orders/new" },
+    { "id": "contract", "label": "合同采购", "href": "/contracts/new" },
+    { "id": "receive", "label": "收货入库", "href": "/stock", "keywords": ["验收", "stock"] }
+  ],
+  "paths": [
+    "request -> review",
+    { "from": "review", "to": "direct", "label": "小额" },
+    { "from": "review", "to": "contract", "label": "大额", "dashed": true },
+    "direct -> receive",
+    "contract -> receive"
+  ]
+}
