@@ -6,6 +6,8 @@ Use `HelpfulFlow` for a dialog, `InlineHelpfulFlow` for a persistent guide and `
 
 ## Try it
 
+[Open HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) to edit a diagram, or [try the purchasing demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html) to see navigation inside an application.
+
 Open `preview/HelpfulFlow.html` in the downloaded distribution and choose English. For the source project use Node 24, run `npm ci` and then `npm run storybook`. The first story provides live controls for layouts, colors and behavior.
 
 Install with `npm install helpful-flow`. For a local build, run `npm pack` in the repository, then run `npm install ../helpful-flow/helpful-flow-0.3.0.tgz` in a React 18.2 or 19 app. Adjust the path to your archive.

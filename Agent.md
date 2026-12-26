@@ -23,8 +23,8 @@
 
 使用 Node 24 和 npm 11。运行 `npm ci` 后用 `npm run dev` 开发工作台，`npm run storybook` 检查组件。复用原有实现，用能解释业务的变量名和清晰分支。避免不必要的间接层和测试脚手架。不要手改 dist、静态站点或生成的示例。
 
-文档正文由 Markdown 维护，站点生成器和界面在 `website/`。用 `npm run build:docs` 同步生成文档与两份离线演示，`npm run preview:docs` 查看产物。新增文档时加入导航并检查搜索及相对链接。
+文档正文由 Markdown 维护，站点生成器和界面在 `website/`。用 `npm run build:docs` 同步生成文档与两份离线演示，`npm run preview:docs` 查看产物。新增文档时加入导航并检查搜索及相对链接。`master` 推送后由 `pages.yml` 将 `docs-dist/` 部署到 GitHub Pages。保留工作台和业务演示，不上传 PDF 或打印版文档。
 
 1. 修改公开行为时更新 [API](docs/API.md)、示例和变更记录。流程或主题的例子要能导入、编辑、试走、导出，再由同一套编译器读回源文件。
 2. 执行 `npm run check`。界面变更用 320、390、1024、1440 像素检查分支、长文本、深色和键盘路径，核对搜索、禁用、取消和焦点恢复。
-3. 发行前执行 `npm run release:check`，并将实际 tgz 安装进独立应用，验证组件、CSS、声明、CLI、Schema 和远程路径。检查同名模块更新、长标题和 TypeScript 的 exactOptionalPropertyTypes。详见 [发布清单](docs/release.md)。npm 发布只能由 GitHub Actions 的 `publish.yml` 执行。不要在本地登录或直接发布。
+3. 发行前执行 `npm run release:check`，并将实际 tgz 安装进独立应用，验证组件、CSS、声明、CLI、Schema 和远程路径。检查同名模块更新、长标题和 TypeScript 的 exactOptionalPropertyTypes。详见 [发布清单](docs/release.md)。npm 仅由 GitHub Actions 的 `publish.yml` 通过 Trusted Publishing（OIDC）发布。不要配置 npm 访问令牌、在本地发布或移动已有发布标签。

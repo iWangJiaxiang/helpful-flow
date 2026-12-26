@@ -31,28 +31,39 @@ npm publish ./helpful-flow-0.3.0.tgz --access public --dry-run
 2. 对照 [需求](requirements.md) 检查 320、390、1024、1440 像素和短屏、深色、减少动态效果、键盘与输入法、禁用和草稿恢复。用一份配置在工作台和 CLI 各导出 TS 并比较。使用应用的真实授权方式验证角色差异。
 3. 查看 `npm ls --omit=dev`、`npm audit` 和 `npm pack --dry-run`。归档只包含库、样式、声明、CLI、Schema、虚构配置、选定文档和许可。检查版本库未包含凭据、生产数据、旧 dist 或下载归档。
 4. 在空目录初始化应用并安装 tgz 和匹配版本的 React、React DOM。用 `npx --no-install helpful-flow --help` 检查可执行入口，导入根组件、/dsl、/remote、/schema.json 和 CSS。分别在 React 18.2 和 19 检查类型、SSR、交互和样式。弹层 SSR 只生成入口，内嵌图输出清单。
-5. 仓库的 HelpfulFlow CI 工作流对 PR、main 和 master 的推送执行构建，保留同一份包和离线演示用于验收。消费端任务下载构建好的 tgz，在两个 React 版本运行 CLI、TypeScript 严格检查和 SSR。使用 `exactOptionalPropertyTypes` 核对当前步骤类型，检查 CSS 导入、内嵌节点和关闭状态的弹层标记。工作流只执行发布演练，使用只读仓库权限。
+5. 仓库的 HelpfulFlow CI 工作流对 PR、main 和 master 的推送执行构建，保留同一份包和离线演示用于验收。消费端任务下载构建好的 tgz，在两个 React 版本运行 CLI、TypeScript 严格检查和 SSR。使用 `exactOptionalPropertyTypes` 核对当前步骤类型，检查 CSS 导入、内嵌节点和关闭状态的弹层标记。常规 CI 使用只读仓库权限，只检查和打包，发布演练由发布工作流执行。
 
 ## 通过 GitHub Actions 发布
 
-npm 发布只在 `.github/workflows/publish.yml` 中执行。日常提交、拉取请求和本地命令负责检查。正式发版使用已合入默认分支的提交，推送与包版本一致的稳定版标签，如 `v0.3.0`。标签一旦推送即触发公开发版。
+正式发布只走 [Publish HelpfulFlow to npm](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/publish.yml)。GitHub 托管的发布任务申请短期 OIDC 身份，npm 按 Trusted Publisher 配置核验。仓库不需要 npm 访问令牌。推送到 `master` 会更新网站并运行检查，不会发布 npm 包。
 
-1. 确认工作区干净、常规 CI 全绿，核对更新记录、包名和版本。首发前先按下文完成 npm 授权。
-2. 为默认分支上已经通过审核的提交创建 `v主版本.次版本.修订号` 标签，只推送这个标签。工作流会核对默认分支历史、标签和清单，拒绝分支引用及不匹配的版本。
-3. 发布任务复用 `check.yml`。它先生成文档站、离线演示和 tgz，在独立 React 18.2 和 19 项目中安装验证同一份 tgz。发布任务下载并核对这份归档，全程不重新构建。
-4. 查看 Actions 的 **Publish HelpfulFlow to npm** 运行结果。发布后会比对 npm 返回的 SHA-512 完整性摘要。若只在校验时失败，先查询 `npm view helpful-flow@0.3.0 dist.integrity`。已发布的版本无法覆盖。
-5. 若凭据缺失导致首发失败，修正授权并重新运行失败的任务。也可在 Actions 手动选择原标签运行，无需移动标签。
+### 一次性绑定 npm Trusted Publisher
 
-### 首次授权
+维护者先在 npm 完成包名登记，确认有 `helpful-flow` 的写权限并开启双重认证。npm 要求[目标包已存在](https://docs.npmjs.com/cli/v12/commands/npm-trust/#prerequisites)。登记时为正式版保留 `0.3.0`。在包的 **Settings → Trusted publishing** 中选择 **GitHub Actions**，按下表填写。详见 [npm 官方说明](https://docs.npmjs.com/trusted-publishers/)。
 
-新包还没有 npm 包设置页。维护者在 npm 创建短期 Granular Access Token，允许发布、启用 Bypass 2FA，使用创建该包所需的最小权限。将令牌保存到仓库的 Actions Secret `NPM_TOKEN`，不要写进项目文件。只有实际发布步骤使用该 Secret。
+| npm 设置 | 填写内容 |
+| --- | --- |
+| Organization or user | `iWangJiaxiang`，保留大小写 |
+| Repository | `helpful-flow` |
+| Workflow filename | `publish.yml`，只填文件名 |
+| Environment name | 留空。网站的 `github-pages` 环境只用于部署网站 |
+| Allowed actions | 允许 `npm publish` 直接发布，无需额外管理 dist-tags 的权限 |
 
-### 后续授权
+新绑定需在两天内首次成功发布。超时请按 npm 指引重新绑定。建议在包的发布权限设置中同时禁止使用传统访问令牌发布。保留 `package.json` 中与源仓库完全一致的 `repository.url`，公开仓库的公开包由 npm 自动生成来源证明。
 
-首发成功后在 npm 撤销首发令牌并删除对应的 GitHub Secret。为下次发布在 npm 包设置中添加 [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/)，选择 GitHub Actions。用户填写 `iWangJiaxiang`，仓库填写 `helpful-flow`，工作流文件名为 `publish.yml`，环境名留空，允许直接发布。新绑定需在 npm 指定的有效期内完成首次发布，适合在下次发版前设置。私有仓库不启用公开来源证明。
+### 演练与正式发布
+
+1. 合入默认分支前核对版本、锁文件与更新记录。确认常规 CI 通过后，在上述工作流选择 **Run workflow**，分支选 `master`，填写不带 `v` 的版本号。默认不勾选 **Publish to npm**，只执行演练。演练可以检查产物与 GitHub OIDC 环境，无法证明 npm 已经授权。
+2. 首个正式版本 `0.3.0` 从 `master` 手动运行，版本填 `0.3.0` 并勾选 **Publish to npm**。旧标签 `v0.3.0` 指向绑定方式变更前的提交，保留原标签，不重跑旧工作流。手动运行校验默认分支最新提交与版本，其他分支或版本不符会停止。
+3. 后续发版也可以为已合入默认分支的提交推送新的稳定版标签 `v主版本.次版本.修订号`。匹配清单的标签会自动触发正式发布。每次发版选择一种触发方式。
+4. `publish.yml` 复用 `check.yml`，将同一份 tgz 分别安装到 React 18.2 和 19 的空项目。全部检查通过后，发布任务下载这份归档并核验包名、版本与源仓库。发布时不重新构建、不执行包内脚本。
+5. 发布后自动比对本地归档与 npm 注册表的 SHA-512 摘要。若校验失败，先用 `npm view helpful-flow@0.3.0 dist.integrity` 查询实际版本。已发布的版本无法覆盖。若出现身份验证错误，检查绑定有效期、仓库大小写、工作流文件名和直接发布权限。
 
 ## 静态文档站
 
-在仓库根目录运行 `npm run build:docs`，然后用 `npm run preview:docs` 验收。部署时上传 `docs-dist/` 的内容，服务器应支持目录下的 `index.html`。工作台与业务演示可直接在线使用，也可单独下载。正文来自 Markdown，站点不依赖运行时 Markdown 服务。
+[文档首页](https://helpful-flow.jiaxiang.wang/)由 Markdown 静态生成。站内提供[在线工作台](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html)和[业务演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)，也可分别下载为独立 HTML。站点不依赖后端渲染。
 
-修改正文后重新构建。新增文章需在 `website/pages.mjs` 注册分组和地址。生成器会检查站内链接，缺少页面、资源或锚点时构建失败。CI 中的 `helpful-flow-docs` 归档可直接交给静态托管服务。
+1. 在仓库根目录运行 `npm run build:docs` 和 `npm run preview:docs`。新增文章时在 `website/pages.mjs` 注册分组和地址。生成器校验页面、资源和锚点，站内路径支持域名根目录和项目子目录。
+2. 在 [Settings → Pages](https://github.com/iWangJiaxiang/helpful-flow/settings/pages) 中选择 **GitHub Actions** 作为发布来源。自定义域名由 Pages 设置管理，证书就绪后启用 **Enforce HTTPS**。
+3. 推送到 `master` 时，[Deploy HelpfulFlow to GitHub Pages](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/pages.yml) 构建并上传 `docs-dist/`。只有部署任务拥有 Pages 写权限。需要重部署时在该工作流选择 `master` 手动运行。
+4. 部署完成后核对首页、站内搜索、深层链接、工作台和业务演示。常规 CI 还会保存 `helpful-flow-docs` 归档用于离线验收。站点只包含静态页面、示例和必要资源，不包含 PDF、打印版手册或 npm 安装包。

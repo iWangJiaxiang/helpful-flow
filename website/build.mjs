@@ -41,6 +41,13 @@ function renderMarkdown(page, markdown, root) {
   const ids = new Set(["content"]);
   anchors.set(page.path, ids);
   function resolveLink(url) {
+    // Keep public README links portable in local previews and project subdirectories.
+    if (url.startsWith(manifest.homepage)) {
+      const sitePath = url.slice(manifest.homepage.length);
+      const [destination, anchor] = sitePath.split("#");
+      references.push({ from: page.source, destination, anchor });
+      return root + sitePath;
+    }
     if (/^https?:\/\//.test(url) || url.startsWith("mailto:")) return url;
     const [file, anchor] = url.split("#");
     const source = file ? posix.join(dirname(page.source), file) : page.source;

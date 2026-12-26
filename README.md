@@ -2,9 +2,11 @@
 
 在 React 应用里用一张可操作的小图回答三个问题。**我在哪里？下一步能做什么？从哪儿进去？** 新用户看说明和分支，熟练用户搜索别名、按回车直达。标题旁的按钮适合表单和工作区，内嵌图适合新手引导和帮助页。
 
-**0.3.0 · React 18.2 / 19 · TypeScript · ESM · MIT**　[English](docs/quickstart.en.md) · [AI 接入指南](docs/AI.md) · [API](docs/API.md)
+**0.3.0 · React 18.2 / 19 · TypeScript · ESM · MIT**
 
-![AI 内容创作工作台。生成初稿后可手动编辑或由 AI 润色，两条路线都能到达发布文章](docs/assets/editor.png)
+[文档](https://helpful-flow.jiaxiang.wang/) · [在线工作台](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [业务演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html) · [AI 接入指南](https://helpful-flow.jiaxiang.wang/ai/) · [API](https://helpful-flow.jiaxiang.wang/api/) · [English](https://helpful-flow.jiaxiang.wang/en/)
+
+![AI 内容创作工作台。生成初稿后可手动编辑或由 AI 润色，两条路线都能到达发布文章](https://helpful-flow.jiaxiang.wang/docs/assets/editor.png)
 
 ## 选择接入方式
 
@@ -62,7 +64,7 @@ export function ReviewHeading() {
 
 省略 `edges` 时按输入顺序连接，传空数组显示并列入口。分支和汇合使用 `source` 与 `target` 显式描述。相对链接和 HTTP(S) 由浏览器打开。使用前端路由时传入 `navigate`，也可通过 `onSelect` 处理无链接节点或阻止本次跳转。
 
-![采购审批弹层，保留宿主页面和输入草稿](docs/assets/overview.png)
+![采购审批弹层，保留宿主页面和输入草稿](https://helpful-flow.jiaxiang.wang/docs/assets/overview.png)
 
 ### 在帮助页常驻展示
 
