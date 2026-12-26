@@ -1,5 +1,7 @@
 # HelpfulFlow
 
+**English** · [简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md)
+
 [![npm version](https://img.shields.io/npm/v/helpful-flow?color=cb3837)](https://www.npmjs.com/package/helpful-flow)
 [![React 18.2 and 19](https://img.shields.io/badge/React-18.2%20%7C%2019-087ea4)](https://helpful-flow.jiaxiang.wang/en/)
 [![HelpfulFlow CI](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/check.yml/badge.svg?branch=master)](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/check.yml)
@@ -7,7 +9,7 @@
 
 **Give users a searchable flowchart inside your React app.** New users can follow a branching workflow from the current step. Returning users can type a familiar term and press Enter to open the right page.
 
-**[Try the live demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)** · [Build a flow in Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [Developer guide](https://helpful-flow.jiaxiang.wang/en/) · [Offline demos](https://github.com/iWangJiaxiang/helpful-flow/releases/latest) · [简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md)
+**[Try the live demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)** · [Build a flow in Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [Developer guide](https://helpful-flow.jiaxiang.wang/en/) · [Offline demos](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
 
 [![A purchase starts with a request. Review is the current step. Direct orders and contract orders both lead to Receive goods. Open the interactive demo.](https://helpful-flow.jiaxiang.wang/docs/assets/workflow-en.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)
 

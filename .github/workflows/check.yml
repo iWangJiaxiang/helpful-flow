@@ -25,14 +25,25 @@ jobs:
       - run: npm run release:check
       - run: npm audit --omit=dev --audit-level=high
       - run: git diff --exit-code examples/generated
-      - run: npm pack
-      - name: Prepare the scoped GitHub package from the npm archive
+      - name: Pack both registries with the English README
         run: |
-          mkdir -p "$RUNNER_TEMP/github-package"
-          tar -xzf helpful-flow-*.tgz -C "$RUNNER_TEMP/github-package"
-          cd "$RUNNER_TEMP/github-package/package"
+          npm pack --pack-destination "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP"/helpful-flow-*.tgz -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/package"
+
+          # npm automatically includes README.* even when the files list excludes it.
+          mv README.zh-CN.md GUIDE.zh-CN.md
+          npm pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE"
           npm pkg set name="@iwangjiaxiang/helpful-flow" publishConfig.registry="https://npm.pkg.github.com/"
           npm pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE"
+      - name: Verify the default README and Chinese guide in both archives
+        run: |
+          grep -Fq '[简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md)' README.md
+          for archive in helpful-flow-*.tgz iwangjiaxiang-helpful-flow-*.tgz; do
+            test "$(tar -tzf "$archive" | grep -Ei '^package/readme(\.[^/]*)?$')" = 'package/README.md'
+            tar -xOf "$archive" package/README.md | cmp - README.md
+            tar -xOf "$archive" package/GUIDE.zh-CN.md | cmp - README.zh-CN.md
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: helpful-flow-npm

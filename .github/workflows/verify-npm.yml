@@ -33,16 +33,22 @@ jobs:
           version=$(tar -xOf "$archive" package/package.json | jq -er 'select(.name == "helpful-flow") | .version')
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$archive" == "helpful-flow-$version.tgz" ]]
           expected="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+          tar -xOf "$archive" package/README.md > README.md
           registry=https://registry.npmjs.org/helpful-flow
 
           # npm may accept a release several minutes before the registry serves it.
           deadline=$((SECONDS + 900))
           while (( SECONDS < deadline )); do
-            if curl --fail --silent --max-time 15 "$registry/$version" -o metadata.json; then
-              integrity=$(jq -r '.dist.integrity // empty' metadata.json)
+            if curl --fail --silent --max-time 15 "$registry" -o metadata.json &&
+               integrity=$(jq -er --arg version "$version" '.versions[$version].dist.integrity' metadata.json); then
               if [[ "$integrity" != "$expected" ]]; then
                 echo "::error::The published SHA-512 digest differs from the tested archive."
                 exit 1
+              fi
+              # The registry only serves a package-level README for the current latest version.
+              if [[ "$(jq -r '.["dist-tags"].latest' metadata.json)" == "$version" ]]; then
+                jq -ej 'select(.readmeFilename == "README.md") | .readme' metadata.json | cmp - README.md
+                echo "Verified the default English README on npm."
               fi
               if curl --fail --silent --max-time 30 "$registry/-/$archive" -o registry.tgz; then
                 cmp "$archive" registry.tgz

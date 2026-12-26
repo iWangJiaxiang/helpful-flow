@@ -8,11 +8,10 @@
 npm ci
 npm run release:check
 npm audit
-npm pack
-npm publish ./helpful-flow-0.3.1.tgz --access public --dry-run
+npm pack --dry-run
 ```
 
-最后两步针对同一份归档。以上操作不会公开发布。按实际版本调整文件名。构建流程如下。
+以上命令只在本地检查。验收正式归档时，从 [HelpfulFlow CI](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/check.yml) 下载同次构建的 `helpful-flow-npm` 和 `helpful-flow-github`，解压后分别安装其中的 tgz。
 
 | 命令 | 产物与判断依据 |
 | --- | --- |
@@ -24,6 +23,12 @@ npm publish ./helpful-flow-0.3.1.tgz --access public --dry-run
 | `npm run build-storybook` | 输出 storybook-static 和供动态加载的示例文件。通过 HTTP 访问 |
 | `npm run release:check` | 依次执行检查、工作台、文档站和离线演示、静态 Storybook 和预打包 |
 | `npm pack` | prepack 再构建库，按 files 白名单打包。目录发布时 prepublishOnly 还会执行 check |
+
+## 中英文 README
+
+仓库的英文首页是 `README.md`，标题下方的[简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md)指向 `README.zh-CN.md`。中文原文件同时生成[项目概览](https://helpful-flow.jiaxiang.wang/overview/)。
+
+npm 会自动收录根目录的 `README.*`。本地直接运行 `npm pack` 会得到两份候选文件。CI 只在临时打包目录内将中文版改名为 `GUIDE.zh-CN.md`，保留原有相对链接。两个包都要通过英文首页唯一性、中英文内容和切换链接检查。发布后，CI 还会将 npm 的 `latest` 首页与归档中的英文原文逐字节比较。核验历史版本时只比较对应版本的归档。
 
 ## 发布前检查
 
@@ -53,10 +58,10 @@ npm publish ./helpful-flow-0.3.1.tgz --access public --dry-run
 
 ### 演练与正式发布
 
-1. 核对包版本、锁文件和更新记录。每个稳定版本在 `CHANGELOG.md` 中使用形如 `## 0.3.1` 的二级标题。GitHub Release 直接读取这一节。
+1. 核对包版本、锁文件和更新记录。每个稳定版本在 `CHANGELOG.md` 中使用形如 `## 0.3.2` 的二级标题。GitHub Release 直接读取这一节。
 2. 将提交合入 `master`，确认常规 CI 通过。在 [发布工作流](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/publish.yml) 选择 **Run workflow**，分支选 `master`，填写不带 `v` 的版本号。保持 **Publish to npm** 未勾选即可演练，演练不上传包。
-3. 完整发版时，为已合入默认分支的目标提交推送新的稳定版标签，如 `v0.3.1`。工作流会核对标签、提交历史和包版本。标签触发 npm、GitHub Packages 和 GitHub Release。手动勾选发布仅更新两个包仓库，同一版本只选一种触发方式。
-4. `check.yml` 从 npm 归档生成带作用域的 GitHub 包，在独立的 React 18.2 和 19 项目中分别安装两份归档，检查 TypeScript、SSR、CSS 和 CLI。发布任务不再编译源代码。
+3. 完整发版时，为已合入默认分支的目标提交推送新的稳定版标签，如 `v0.3.2`。工作流会核对标签、提交历史和包版本。标签触发 npm、GitHub Packages 和 GitHub Release。手动勾选发布仅更新两个包仓库，同一版本只选一种触发方式。
+4. `check.yml` 从同一份构建产物生成 npm 包和带作用域的 GitHub 包，在独立的 React 18.2 和 19 项目中分别安装两份归档，检查 TypeScript、SSR、CSS 和 CLI。发布任务不再编译源代码。
 5. npm 主包为 `helpful-flow`，只通过 Trusted Publishing 上传。GitHub Packages 使用 `@iwangjiaxiang/helpful-flow`，由单独任务使用 GitHub 临时颁发的 `GITHUB_TOKEN` 上传并回读。GitHub 包有独立的可见性设置，安装须有相应的读取权限。
 6. npm 校验通过后生成 [GitHub Release](https://github.com/iWangJiaxiang/helpful-flow/releases)，提供主包、静态文档压缩包、工作台和业务演示 HTML 以及 `SHA256SUMS`。将下载文件放在同一个目录，可用 `sha256sum -c SHA256SUMS` 校验。
 

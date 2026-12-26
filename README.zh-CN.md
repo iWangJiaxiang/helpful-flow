@@ -1,8 +1,10 @@
 # HelpfulFlow
 
+**简体中文** · [English](https://github.com/iWangJiaxiang/helpful-flow#readme)
+
 **让用户看懂下一步，点一下就能到。** HelpfulFlow 是一个 React 流程导航组件。它把分散在不同页面的操作放进一张可搜索的流程图，标出当前位置，让用户沿着分支找入口，也能输入熟悉的业务词直接跳转。
 
-**[打开交互演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)** · [在线画流程](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [开发文档](https://helpful-flow.jiaxiang.wang/) · [npm](https://www.npmjs.com/package/helpful-flow) · [下载离线演示](https://github.com/iWangJiaxiang/helpful-flow/releases/latest) · [English](https://github.com/iWangJiaxiang/helpful-flow#readme)
+**[打开交互演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)** · [在线画流程](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [开发文档](https://helpful-flow.jiaxiang.wang/) · [npm](https://www.npmjs.com/package/helpful-flow) · [下载离线演示](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
 
 [![采购审批是当前步骤。小额订单可以直接采购，需要签约的订单走合同采购，两条路径都通往收货入库。点击打开演示。](https://helpful-flow.jiaxiang.wang/docs/assets/overview.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)
 

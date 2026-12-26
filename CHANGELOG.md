@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.3.2
+
+The [npm package](https://www.npmjs.com/package/helpful-flow) and [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/pkgs/npm/helpful-flow) now open in English. Choose [简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md) below the title, or open `GUIDE.zh-CN.md` in either package to read offline.
+
+npm 和 GitHub Packages 默认展示英文 README。标题下方可切换到[简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md)，安装包也保留了完整中文版。组件、CLI 和流程配置均无变化。
+
 ## 0.3.1
 
 Try the [interactive demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en). Type `stock` and press Enter to jump straight to **Receive goods**.

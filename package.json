@@ -1,6 +1,6 @@
 {
   "name": "helpful-flow",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Searchable React flowcharts for user onboarding and in-app navigation. Show users where they are and let them click or search for the next step.",
   "license": "MIT",
   "keywords": [
@@ -61,6 +61,7 @@
     "docs/*.md",
     "docs/assets/overview.png",
     "docs/assets/editor.png",
+    "GUIDE.zh-CN.md",
     "CONTRIBUTING.md",
     "SECURITY.md",
     "CHANGELOG.md",
