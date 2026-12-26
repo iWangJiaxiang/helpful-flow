@@ -2,7 +2,7 @@
 
 ## 1. Start from the current page
 
-Build a small map for one task. Derive the current step from the page or record you already have. The same data can power a button in a title bar and a persistent help section.
+Start with one task, such as receiving a purchase. Here the map links the request, review and stock pages. Use the current page to set `currentId` and call your router’s `push` function with the URL.
 
 ```tsx
 import { HelpfulFlow, type FlowNode, type FlowEdge } from "helpful-flow";
@@ -24,12 +24,12 @@ export function ReviewFlow({ page, push }: {
   page: string;
   push: (href: string) => void;
 }) {
-  return <HelpfulFlow locale="en" title="Purchase to receipt"
-    nodes={nodes} edges={edges} currentId={page} navigate={push} />;
+  return <HelpfulFlow locale="en" title="Purchasing"
+    nodes={nodes} edges={edges} currentId={page} navigate={(href) => push(href)} />;
 }
 ```
 
-Use `hidden` for presentation and `disabledReason` to explain a visible restriction. Filter sensitive information before it reaches the browser. Supply a fresh array when data changes.
+If a step is unavailable, set `disabled` and explain why in `disabledReason`. Use `hidden` to leave it off the map. Filter sensitive data on the server before sending it to the browser. Pass a new array when the steps change.
 
 ## 2. Control the dialog and protect drafts
 
@@ -44,24 +44,24 @@ export function EditorFlow({ dirty, steps }: { dirty: boolean; steps: FlowNode[]
       <button type="button" onClick={() => setOpen(true)}>Go to step</button>
       <HelpfulFlow locale="en" title="Editing" nodes={steps} trigger={false}
         open={open} onOpenChange={setOpen}
-        onSelect={() => !dirty || window.confirm("Leave this draft?")} />
+        onSelect={() => !dirty || window.confirm("Leave without saving this draft?")} />
     </>
   );
 }
 ```
 
-For asynchronous confirmation, return `false` immediately, remember the pending destination and let the host close and navigate after confirmation. Handle browser Back, opening a new tab and page unload in your existing route guards.
+If your confirmation dialog takes time, return `false` right away and save the selected step. Once the user confirms, close the map and open that page. Keep your app’s existing checks for Back, opening a new tab and leaving the page.
 
 ## 3. Keep existing navigation working
 
 - A regular same-window link can use `navigate(href, node)`. Modified clicks and new tabs retain browser behavior. For actions without a link, handle `onSelect` by ID.
-- Restrict untrusted configuration to a known set of destinations. Validate permissions on every destination. See [AI integration](AI.md).
+- When the map comes from a user or AI, look up each step ID in your own route table. Check access on the server for each request. See [Map a task with AI](AI.md).
 - Give the global shortcut to one instance per page. If a command palette already owns it, let that palette control `open`.
 - With Next.js App Router, define event handlers and icons in a client component. Only send serializable data across the server boundary. Import the stylesheet once.
 
 ## 4. Languages and custom search
 
-Set `locale` from the host. The component defaults to Chinese. English examples pass `locale="en"` explicitly. Translate node text in your own catalog and provide `labels` for custom controls or other languages.
+The component defaults to Chinese. Pass `locale="en"` for English or use your app’s language setting. Translate the title, steps and branch labels in your app. Use `labels` to change the built-in controls or add another language.
 
 ```tsx
 import { HelpfulFlow, matchesNode, type FlowNode } from "helpful-flow";
@@ -77,4 +77,4 @@ export function FindStep({ nodes }: { nodes: FlowNode[] }) {
 
 ## 5. Migrate a diagram
 
-Keep stable IDs and routes. Represent explicit edges as `source` and `target`, preserve branch conditions and set `edges={[]}` for parallel choices. Compare the old and new paths under real roles. Move repeatable sections into [modules](modules.md) after the behavior matches. See the [migration table](changelog.md#migrating-to-helpfulflow).
+Keep the old IDs and routes. For each arrow, copy the two step IDs into `source` and `target`. Keep the branch conditions and use `edges={[]}` for independent choices. Try the same routes with different roles before moving shared steps into [modules](modules.md). See the [migration table](changelog.md#migrating-to-helpfulflow).

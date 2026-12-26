@@ -30,11 +30,11 @@ The repository uses `README.md` and `README.zh-CN.md`. npm automatically include
 1. Check the manifest, lockfile and [changelog](changelog.md). Version the DSL independently.
 2. Review [requirements](requirements.md), draft recovery, all branches, mobile widths, themes, reduced motion and keyboard support.
 3. Check `npm ls --omit=dev`, `npm audit` and the archive contents. Include styles, declarations, schema, CLI, selected documentation, safe examples and licenses.
-4. Install both actual CI tarballs in separate projects with React 18.2 and 19. Check SSR, strict TypeScript, CSS imports, remote and DSL subpaths, schema and the CLI.
+4. Install each archive from the same CI run in a separate project with React 18.2 and 19. Check SSR, strict TypeScript, CSS imports, remote and DSL subpaths, schema and the CLI.
 
 ## Release with GitHub Actions
 
-Only [publish.yml](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/publish.yml) publishes to npm. It uses short-lived GitHub Actions OIDC credentials. Keep npm access tokens out of the repository. A push to master runs checks and updates Pages.
+Pushing to `master` runs checks and updates the website. To publish to npm, use [publish.yml](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/publish.yml). GitHub Actions supplies a short-lived OIDC identity, so the repository needs no npm access token.
 
 ### Trusted Publisher setup
 
@@ -48,10 +48,10 @@ The main package is `helpful-flow`. GitHub Packages uses `@iwangjiaxiang/helpful
 
 ### If verification fails
 
-npm can take several minutes to serve metadata and archives. The read-only job retries for about 15 minutes. Retry only failed verification or pass the original run ID to [Verify HelpfulFlow on npm](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/verify-npm.yml). Keep published tags immutable and avoid uploading the same version twice.
+It can take a few minutes for npm to serve a new version. The verification job retries for about 15 minutes. If the upload succeeded, leave the package and tag in place. Rerun the failed check or enter the original run ID in [Verify HelpfulFlow on npm](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/verify-npm.yml).
 
 ## Static documentation
 
 Run `npm run build:docs` and `npm run preview:docs`. Register paired Markdown files in `website/pages.mjs`. The build checks links and anchors. The language-neutral [home](https://helpful-flow.jiaxiang.wang/) detects your browser language. Use the language control to remember a preference. Explicit language paths and `?lang=en` or `?lang=zh` override the preference. The fallback is English.
 
-[pages.yml](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/pages.yml) deploys docs-dist on pushes to master. Set GitHub Pages to GitHub Actions and manage the domain and HTTPS in repository settings. Check the homepage, deep links, local search, [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) and [demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html) after deployment. Only static pages, examples, resources and HTML demos belong on Pages.
+[pages.yml](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/pages.yml) deploys docs-dist on pushes to master. Set GitHub Pages to GitHub Actions and manage the domain and HTTPS in repository settings. Check the homepage, deep links, local search, [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) and [demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html) after deployment. For offline use, download the `helpful-flow-docs` archive from CI.

@@ -53,8 +53,8 @@ function Playground({ scenario, accent, cornerRadius, lineWidth, ...props }: Pla
       </header>
       <p>
         {english
-          ? "Choose a step to change the page title. Inspect events in Actions."
-          : "选择节点，观察页面标题变化。可在 Controls 调整参数，在 Actions 查看导航事件。"}
+          ? "Pick a step and watch the page title change. Open Actions to see which link you followed."
+          : "点一个步骤，页面标题会跟着变。在 Controls 里调样式，到 Actions 看刚才打开了哪个地址。"}
       </p>
     </main>
   );
@@ -68,7 +68,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "在标题旁打开流程导航。示例用本地状态模拟业务跳转，所有入口都不会提交业务操作。通过 Controls 改变流程、语言、外观和交互。",
+          "点标题旁的「业务流程」，选一个步骤。再打开流程图，看看「当前」移到了哪里。想换个例子或切换语言，在 Controls 里调整。",
       },
     },
   },
@@ -101,7 +101,7 @@ const meta = {
     density: { control: "radio", options: ["comfortable", "compact"] },
     layout: { control: "select", options: ["auto", "horizontal", "vertical", "list"] },
     edgeStyle: { control: "radio", options: ["curve", "step", "straight"] },
-    accent: { control: "color", description: "映射到 tokens.accent，留空时跟随主题" },
+    accent: { control: "color", description: "设置 tokens.accent，留空时跟随主题" },
     cornerRadius: {
       control: { type: "range", min: 0, max: 24, step: 1 },
       description: "节点圆角，单位 px",
@@ -114,7 +114,7 @@ const meta = {
       control: { type: "range", min: 100, max: 1200, step: 20 },
       description: "悬停延迟，单位 ms",
     },
-    defaultOpen: { control: false, description: "仅首次挂载时读取" },
+    defaultOpen: { control: false, description: "第一次打开页面时是否显示流程图" },
     hotkey: { control: "text", description: "Ctrl / Cmd 加一个字母，留空禁用" },
     nodes: { control: false },
     trigger: { control: false },
@@ -173,7 +173,7 @@ export const RichContent: Story = {
   args: {
     renderNode: ({ node, current }) => (
       <span className="story-custom-copy">
-        <small>{current ? "当前工作区" : "业务入口"}</small>
+        <small>{current ? "当前步骤" : "其他步骤"}</small>
         <strong>{node.label}</strong>
         <span>
           {node.description}
@@ -181,7 +181,7 @@ export const RichContent: Story = {
         </span>
       </span>
     ),
-    renderFooter: ({ activeNode }) => <span>选中的入口　{activeNode?.label ?? "—"}</span>,
+    renderFooter: ({ activeNode }) => <span>选中的步骤　{activeNode?.label ?? "—"}</span>,
   },
 };
 export const Independent: Story = { name: "并列入口", args: { edges: [], closeOnSelect: false } };

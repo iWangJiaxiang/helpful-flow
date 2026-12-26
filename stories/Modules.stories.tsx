@@ -31,7 +31,7 @@ function InlineDemo({ linked, appearance }: { linked: boolean; appearance?: Flow
         <h1>{flow.nodes.find((step) => step.id === currentId)?.label}</h1>
         <HelpfulFlow {...shared} />
       </header>
-      <p>选择步骤后，标题、常驻流程与弹层共享当前页面。导航只更新本地状态。</p>
+      <p>在下方的图里选一步，再打开标题旁的流程图。两张图会标出同一个步骤。</p>
       <InlineHelpfulFlow {...shared} />
     </main>
   );

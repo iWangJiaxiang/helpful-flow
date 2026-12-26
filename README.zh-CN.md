@@ -2,13 +2,13 @@
 
 **简体中文** · [English](https://github.com/iWangJiaxiang/helpful-flow#readme)
 
-**让用户看懂下一步，点一下就能到。** HelpfulFlow 是一个 React 流程导航组件。它把分散在不同页面的操作放进一张可搜索的流程图，标出当前位置，让用户沿着分支找入口，也能输入熟悉的业务词直接跳转。
+**HelpfulFlow 是一个 React 流程导航组件。** 它把应用里的页面连成一张可以搜索的流程图。用户能看到自己在哪一步，顺着箭头找下一步，也能直接点开要去的页面。
 
-**[打开交互演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=zh)** · [在线画流程](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=zh) · [开发文档](https://helpful-flow.jiaxiang.wang/zh/) · [npm](https://www.npmjs.com/package/helpful-flow) · [下载离线演示](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
+**[打开交互演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=zh)** · [在线画流程](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=zh) · [开发文档](https://helpful-flow.jiaxiang.wang/zh/) · [npm](https://www.npmjs.com/package/helpful-flow) · [离线使用](https://helpful-flow.jiaxiang.wang/zh/guide/#常见问题) · [发行版](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
 
 [![采购审批是当前步骤。小额订单可以直接采购，需要签约的订单走合同采购，两条路径都通往收货入库。点击打开演示。](https://helpful-flow.jiaxiang.wang/docs/assets/overview.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=zh)
 
-第一次采购，可以从「采购审批」看清两条路线。货已经到了，只想找验收入口？在演示的搜索框输入 **验收**，按回车即可进入 **收货入库**。再按 **Ctrl K** 或 **⌘ K**，看看「当前」移到了哪里。
+货到了，去哪儿登记？打开演示，输入「验收」，按回车就能进「收货入库」。再按 **Ctrl + K** 或 **⌘ + K** 打开流程图，就能看到「直接采购」和「合同采购」都通往这里。
 
 ## 安装
 
@@ -16,7 +16,7 @@
 npm install helpful-flow
 ```
 
-支持 React 18.2 及以上的 18.x 和 React 19，内置 TypeScript 声明。把下面的组件放到页面里，打开「业务流程」并选择「编辑校对」。标题会随之变化，再次打开流程图就能看到新的位置。这个例子不依赖路由器。
+支持 React 18.2 及以上的 18.x 和 19.x，自带 TypeScript 类型。把下面的组件放进页面，打开「业务流程」，选「编辑校对」。标题会跟着变，再打开流程图就能看到「当前」标记。这个例子用 React 状态切换步骤，无需安装路由器。
 
 ```tsx
 "use client";
@@ -49,11 +49,11 @@ export function ArticleHeader() {
 }
 ```
 
-接入真实产品时，给步骤加上对应的 `href`，从当前路由推导 `currentId`，去掉示例里的本地状态和 `onSelect`。前端路由用 `navigate` 接管跳转。要保护未保存的草稿，可以在 `onSelect` 同步返回 `false`。权限和真实进度由业务系统决定。
+要打开应用里的页面，给每一步填上 `href`，从当前路由得到 `currentId`，就可以去掉示例里的本地状态和 `onSelect`。项目有路由器时，用 `navigate` 调用它。用户还有草稿没保存时，可以让 `onSelect` 同步返回 `false`，等用户确认后再跳转。
 
 ### 从 GitHub Packages 安装
 
-使用公共 npm 时，执行上面的安装命令即可。团队使用 [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/packages) 时，请先按[官方文档](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)完成读取授权，再将下行加入项目的 `.npmrc`。
+如果团队用 [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/packages)，先按[官方文档](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)开通读取权限，再把下面这行加到项目的 `.npmrc`。
 
 ```ini
 @iwangjiaxiang:registry=https://npm.pkg.github.com
@@ -71,37 +71,38 @@ npm install @iwangjiaxiang/helpful-flow
 | --- | --- | --- |
 | 正在填表，随时查看后续分支 | `HelpfulFlow` | 页面标题旁的「业务流程」按钮 |
 | 第一次使用，边看说明边操作 | `InlineHelpfulFlow` | [新手引导或帮助页](https://helpful-flow.jiaxiang.wang/zh/) |
-| 只在需要时加载外部流程配置 | `helpful-flow/remote` 的 `RemoteHelpfulFlow` | 首次打开时加载远程 JSON |
+| 打开流程图时再下载内容 | `helpful-flow/remote` 的 `RemoteHelpfulFlow` | 首次打开时加载远程 JSON |
 
-省略 `edges` 默认按顺序连接。传入 `[]` 显示并列入口，用 `source` 与 `target` 描述分支和汇合。窄屏会根据可用空间调整为纵向图或关系清单。从旧版源码升级时，查看[迁移对照表](CHANGELOG.md#迁移到-helpfulflow)。
+默认按顺序连线。要画出分支或汇合，用 `edges` 里的 `source` 和 `target` 指定起点和终点。步骤互相独立时传 `edges={[]}`。屏幕较窄时，流程图会竖排或改用列表。从旧版升级可以看[迁移对照表](CHANGELOG.md#迁移到-helpfulflow)。
 
 ## 在工作台画一张自己的图
 
-[打开 HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=zh)，从「AI 内容创作」示例开始。选中「手动编辑」或「AI 润色」，观察两条路径如何回到「发布文章」。
+[打开 HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=zh)，从「AI 内容创作」示例开始。选中「手动编辑」或「AI 润色」，看看两条路怎么走到「发布文章」。
 
 [![在 HelpfulFlow Studio 中编辑 AI 内容创作流程，预览分支和主题。点击打开工作台。](https://helpful-flow.jiaxiang.wang/docs/assets/editor.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=zh)
 
-1. **改内容。** 在「内容」修改步骤、添加分支。下载 `.module.json`，就能把同一套编辑步骤放进另一张图。
-2. **换样式。** 在「样式」调整主题、品牌色和连线。保存为 `.appearance.json`，跨项目复用时保留各自的业务入口。
-3. **接进产品。** 在「获取代码」复制 React 组件。想以后继续编辑，刷新前下载完整的 `.flow.json`。
+1. 在「内容」里选一个步骤，改好名称后点「应用修改」。想把这组步骤用到另一张图里，点模块名下载 `.module.json`。
+2. 在「样式」里调颜色和连线。点「保存样式」，就能把 `.appearance.json` 导入其他流程。
+3. 点「获取代码」复制 React 组件。刷新前记得下载「流程 JSON」，下次导入就能接着改。
 
 [模块与样式复用指南](https://helpful-flow.jiaxiang.wang/zh/modules/) · [示例流程](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/creation.flow.json) · [示例模块](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/archive.module.json) · [示例样式](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/forest.appearance.json)
 
 ## 让 AI 为现有项目补上流程导航
 
-把第一句的任务换成你产品里最难找到的操作，然后把这段话交给编程助手。
+把下面的任务、分支和搜索词换成项目里的例子，再把这段话交给编程助手。
 
 ```text
-梳理当前 React 项目里从起草稿件到发布文章的路径。
-检查现有页面、路由、角色权限和草稿保护逻辑，列出每个步骤对应的源码文件。
-无法确认的入口单独列出，不要编造路径。
-在页面标题旁接入 HelpfulFlow，引入 helpful-flow/styles.css。
-用真实路由确定 currentId，沿用现有路由器跳转。
-给有选择的地方画出分支，把用户常说的词加入搜索别名。
-验证键盘跳转、浏览器返回、权限限制和草稿恢复。
+在这个 React 项目里，画出从起草到发布文章的流程。
+给每一步找到对应的页面和路由，找不到的列出来让我核对。
+在标题旁加上 HelpfulFlow，在项目里引入一次 helpful-flow/styles.css。
+用当前路由设置 currentId，沿用项目里的路由器打开页面。
+如果作者可以直接发布，也可以送审，就画出这两条路。搜「发稿」时要能找到「发布文章」。
+沿用现有的权限检查和草稿提示。
+用键盘走一遍，再按浏览器的返回键，看看草稿还在不在。
+
 ```
 
-[完整 AI 接入指南](https://helpful-flow.jiaxiang.wang/zh/ai/)包含配置规范、权限边界和验收方法。
+[看完整示例](https://helpful-flow.jiaxiang.wang/zh/ai/)，从项目的路由表里找出每一步该打开的页面。
 
 ## 在帮助页常驻展示
 
@@ -121,7 +122,7 @@ export function Help({ nodes }: { nodes: FlowNode[] }) {
 }
 ```
 
-两个组件都支持 `currentId`、`navigate`、`onSelect`、搜索、键盘和自定义节点。内嵌图不打开对话框，也不注册全局快捷键。按场景选择[主题预设和局部覆盖](docs/theming.md)。
+内嵌图直接显示在页面里。它和弹窗共用 `currentId`、`navigate`、`onSelect`、搜索、键盘操作和[样式设置](docs/theming.md)。全局快捷键用来打开弹窗。
 
 ## 用一份 DSL 接入多个应用
 
@@ -169,7 +170,7 @@ export function ReviewFlow() {
 }
 ```
 
-已有数据请求层可从 `helpful-flow/dsl` 导入 `compileFlow` 或 `loadFlow`。DSL 只接受本地路径、查询或片段，外部跳转与权限策略由宿主定义。直接传入节点的原有 API 保持兼容。
+如果应用自己请求 JSON，把结果交给 `helpful-flow/dsl` 里的 `compileFlow`。也可以用 `loadFlow` 一次完成下载和编译。流程文件里的地址可以是站内路径、查询或锚点。要打开外部网站，在应用里按步骤 ID 查找目标地址。
 
 ### 组合流程模块
 
@@ -200,11 +201,11 @@ export function ReviewFlow() {
 | 对接现有路由、权限、快捷键 | `navigate`、`hidden`、`disabled`、受控 `open` |
 | 搜索业务别名或其他语言 | `keywords`、`filter`、`locale` 和 `labels` |
 
-弹层只在打开时创建画布。React 和 React DOM 由宿主提供，运行时使用 Radix Dialog 与 Dagre。没有路由器、样式框架、后端、AI 服务或图标包的接入要求。默认样式面向支持 `light-dark()`、容器查询和动态视口单位的现代浏览器。旧浏览器请配套使用自己的主题变量并验证布局。
+弹窗打开时才创建画布。HelpfulFlow 使用项目里的 React 和 React DOM，用 Radix Dialog 显示弹窗，用 Dagre 排列步骤。默认样式用到 `light-dark()`、容器查询和动态视口单位。需要支持旧浏览器时，可以换成项目自己的主题变量，再检查窄屏布局。
 
 ## 文档
 
-- [使用说明书](docs/guide.md) · [需求说明书](docs/requirements.md)
+- [使用说明](docs/guide.md) · [需求说明](docs/requirements.md)
 - [API 参考](docs/API.md) · [主题与自定义](docs/theming.md)
 - [路由、权限与集成](docs/integration.md) · [Storybook 使用指南](docs/storybook.md)
 - [设计依据和 GitHub 参考](docs/design.md) · [维护与发布](docs/release.md)
@@ -228,7 +229,7 @@ export function ReviewFlow() {
 | `npm run release:check` | 检查包、工作台、文档站、离线演示和静态 Storybook，再预检归档 |
 | `npm pack` | 生成可本地安装的 tgz，打包前自动编译 |
 
-遇到不容易讲清楚的业务流程？可以[提交使用场景](https://github.com/iWangJiaxiang/helpful-flow/issues/new?template=feature.yml)，告诉我们用户停在哪一步、希望从那里去哪里。请用虚构数据描述。
+有哪一步总有人找不到？[告诉我们](https://github.com/iWangJiaxiang/helpful-flow/issues/new?template=feature.yml)用户卡在哪里、想去哪一页。用虚构的例子就够了。
 
 ## 许可
 

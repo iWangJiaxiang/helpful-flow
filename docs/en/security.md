@@ -1,13 +1,14 @@
 # Report a security issue
 
-Use the [repository Security page](https://github.com/iWangJiaxiang/helpful-flow/security) to contact the maintainer privately. If private reporting is unavailable, ask for a private contact channel without disclosing the issue publicly. Keep credentials, private links, screenshots with business data and account details out of issues.
+Contact the maintainer privately through the [repository’s Security page](https://github.com/iWangJiaxiang/helpful-flow/security). If the private reporting option is missing, open an issue asking how to get in touch. Save the details for the private conversation.
 
-Include the affected version, environment, minimal reproduction using fictional data, likely impact and any mitigation. The maintainer prioritizes the latest 0.x release and documents fixes and upgrade paths after review.
+Include your version, browser, steps to reproduce the problem and who it affects. A small example with fictional data helps. Remove tokens, account details, private links and sensitive screenshots before sharing. The maintainer reviews the latest 0.x release first and publishes fixes and upgrade instructions after review.
 
-## Application boundaries
+## Handling workflow data in your app
 
-- HelpfulFlow presents destinations. Independently authorize each request and action on the server.
-- Limit graph size and text length. Validate IDs and resolve them against a trusted map of links and components. An allowed URL scheme cannot establish trust in a domain.
-- Keep secrets out of labels, aliases, logs and examples. The component sends no business data. The host controls analytics.
-- Fetch remote documents only from trusted URLs. Limit origin, duration and response size. Refresh cached configuration after access changes.
-- Compile user or AI content before mapping approved IDs to trusted routes and text. Check for redirects in the host as well. See [workflow validation](DSL.md).
+- People can visit a URL directly, even if you hide its step. Check permissions on the server for every request.
+- For maps from users or AI, limit the input size and run `compileFlow` to check fields and IDs. Look up URLs, names and components by ID in your app.
+- Limit remote downloads by origin, size and time. Check where redirects lead, too. Reload the map when someone changes accounts or permissions change.
+- HelpfulFlow sends no usage analytics. If you track searches in your app, consider recording the selected step ID. Search terms, logs and examples can contain private information.
+
+[File format and validation](DSL.md)

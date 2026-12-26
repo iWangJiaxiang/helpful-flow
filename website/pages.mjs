@@ -38,8 +38,8 @@ const sections = [
       {
         path: "ai/",
         icon: Bot,
-        en: { label: "AI integration", source: "docs/en/AI.md" },
-        zh: { label: "AI 接入指南", source: "docs/AI.md" },
+        en: { label: "Map a task with AI", source: "docs/en/AI.md" },
+        zh: { label: "用 AI 画流程图", source: "docs/AI.md" },
       },
     ],
   },
@@ -50,7 +50,7 @@ const sections = [
         path: "integration/",
         icon: Cable,
         en: { label: "App integration", source: "docs/en/integration.md" },
-        zh: { label: "宿主集成", source: "docs/integration.md" },
+        zh: { label: "接入现有应用", source: "docs/integration.md" },
       },
       {
         path: "modules/",
@@ -109,7 +109,7 @@ const sections = [
         path: "agent/",
         icon: CodeXml,
         en: { label: "Coding agents", source: "docs/en/agent.md" },
-        zh: { label: "Agent 协作", source: "Agent.md" },
+        zh: { label: "给编程助手的说明", source: "Agent.md" },
       },
       {
         path: "release/",

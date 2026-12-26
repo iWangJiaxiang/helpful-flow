@@ -1,13 +1,13 @@
 # Contributing
 
-Describe the smallest real task that exposes a problem. Include the starting page, the step you expected to reach and what happened instead. Use fictional examples for accounts and private data.
+Tell us where you started, which step you wanted to reach and what happened. For example, “On the review page I searched for stock and pressed Enter. I was still on the review page.” Use fictional accounts and orders in examples.
 
 ## Work locally
 
-1. With Node 24 and npm 11, run `npm ci` and `npm run storybook`.
-2. Find the closest existing story. Reuse the data model, labels and part styles. Keep product-specific routing, permissions and icon dependencies in the host.
-3. Use strict TypeScript, two spaces, descriptive names and named exports. Update English and Chinese labels together. Document public changes in the [API reference](API.md) and related examples.
-4. Run `npm run check`. For UI changes, also build the demos and Storybook. Record the devices, languages, appearance settings and input methods you tested. Include a small reproduction for fixes.
-5. Review [build and release](release.md) before opening a pull request. Describe compatibility and migration impact. Discuss replacements before changing existing APIs.
+1. With Node 24 and npm 11, run `npm ci` and then `npm run storybook`.
+2. Find the closest example in `stories/`. Try to reproduce the problem with the existing data, labels and styles. Keep product-specific routes, permissions and icons in the app.
+3. Use strict TypeScript, two spaces, descriptive names and named exports. Update English and Chinese text together. For changes to public props, update the [API reference](API.md) and examples.
+4. Run `npm run check`. For UI changes, also build the demos and Storybook. Mention the devices, languages, themes and input methods you tried.
+5. Read [Build and release](release.md) before opening a pull request. For a fix, include a small example that shows the problem. If you want to change an existing API, discuss how current users would migrate first.
 
-Keep feedback specific and respectful. Report [security concerns](security.md) privately.
+Keep discussions respectful and use examples to explain the impact. Report [security issues](security.md) privately.

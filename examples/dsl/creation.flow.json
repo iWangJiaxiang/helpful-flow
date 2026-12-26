@@ -10,7 +10,7 @@
         {
           "id": "brief",
           "label": "输入主题",
-          "description": "填写选题与读者",
+          "description": "写给谁，讲什么",
           "symbol": "file",
           "tone": "blue",
           "href": "/brief",
@@ -19,7 +19,7 @@
         {
           "id": "draft",
           "label": "生成初稿",
-          "description": "AI 起草文章大纲",
+          "description": "根据主题写出第一版",
           "symbol": "sparkles",
           "tone": "accent",
           "href": "/draft",
@@ -33,7 +33,7 @@
         {
           "id": "polish",
           "label": "AI 润色",
-          "description": "优化语气与表达",
+          "description": "让句子读起来更顺",
           "symbol": "wand",
           "tone": "violet",
           "href": "/polish",
@@ -42,7 +42,7 @@
         {
           "id": "manual",
           "label": "手动编辑",
-          "description": "调整正文与配图",
+          "description": "修改正文和配图",
           "symbol": "pen",
           "tone": "rose",
           "href": "/edit",
@@ -51,7 +51,7 @@
         {
           "id": "publish",
           "label": "发布文章",
-          "description": "选择渠道并发布",
+          "description": "选好平台再发布",
           "symbol": "send",
           "tone": "green",
           "href": "/publish",
@@ -62,8 +62,8 @@
     }
   ],
   "paths": [
-    { "from": "write:draft", "to": "edit:polish", "label": "智能" },
-    { "from": "write:draft", "to": "edit:manual", "label": "手动" }
+    { "from": "write:draft", "to": "edit:polish", "label": "交给 AI" },
+    { "from": "write:draft", "to": "edit:manual", "label": "自己改" }
   ],
   "appearance": {
     "skin": "soft",

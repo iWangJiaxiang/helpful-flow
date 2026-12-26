@@ -25,7 +25,7 @@ export function TeamFlow({ nodes }: { nodes: FlowNode[] }) {
 }
 ```
 
-Bind `theme` to your app's switch or use `system` for the browser preference. A variable defined only on a trigger ancestor may be missing in a portal. Use instance tokens, root brand variables or a suitable `container`.
+Connect `theme` to your app’s color switch or use `system` to follow the browser. If the button changes color but the dialog doesn’t, check where you defined the CSS variable. A dialog in a portal can sit outside the button’s parent. Pass `tokens` to color both, define the variable at the root or choose a different `container`.
 
 ## Token reference
 
@@ -86,12 +86,18 @@ export function SupportMap({ nodes }: { nodes: FlowNode[] }) {
 }
 ```
 
-Keep the component's outer button or link. Avoid nested interactive controls. Return `null` from `renderFooter` for a diagram without hints.
+The step is already a button or link. Render its icon and text inside that control. Return `null` from `renderFooter` to hide the keyboard hints.
 
 ## Distribute a standalone style
 
-Download the [forest preset](../../examples/dsl/forest.appearance.json). Import it in Studio or validate the object with `compileAppearance` from `helpful-flow/dsl`. It accepts `skin` (soft, minimal, bold), `theme`, `density`, `edgeStyle`, booleans `animateEdges` and `grid`, a six-digit hex `accent` and an integer `nodeRadius` from 0 to 28. Other fields and arbitrary CSS fail validation.
+Download the [forest preset](../../examples/dsl/forest.appearance.json). Import it in Studio or validate the object with `compileAppearance` from `helpful-flow/dsl`. It accepts `skin` (soft, minimal, bold), `theme`, `density`, `edgeStyle`, booleans `animateEdges` and `grid`, a six-digit hex `accent` and an integer `nodeRadius` from 0 to 28. If a field has the wrong name or value, the error points you to it.
 
-Explicit props win over appearance, then built-in defaults. For remote theme, density and connectors the order is host props, host appearance, remote props, remote appearance. Tokens override skin and appearance variables. Inline styles on each root can override tokens. Keep custom fonts, stacking order and classes in trusted app code. Check text, focus and link contrast in both modes.
+When two settings disagree, check them in this order.
+
+- For a local map, the component prop wins, followed by `appearance` and the built-in default.
+- For a remote map’s theme, density and connectors, check component props, component `appearance`, remote props and remote `appearance` in that order.
+- For CSS variables, root inline styles override tokens. Tokens override the skin and appearance settings.
+
+Set fonts, stacking order and classes in your app. Try both light and dark modes and check whether you can see the text, focus ring and connectors.
 
 For custom design systems, load `helpful-flow/styles/base.css` and optionally `helpful-flow/styles/skins.css` in that order. The full stylesheet includes both without a global reset.

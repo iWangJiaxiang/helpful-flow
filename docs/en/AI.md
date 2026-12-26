@@ -1,39 +1,42 @@
 # Map an existing app with AI
 
-Start with one task a person wants to finish. In a writing app, the path from a topic to a published article might span a brief, an editor and a publishing log. Check what users can open, which actions run in the background and which require another role.
+## Start with a question
 
-## Find evidence in your product
+“I’ve finished writing. Where do I publish?” Ask your coding assistant to find the editor, publishing page and publication history in your project. Put pages people can open on the map. Mention background work, such as autosave, in a description.
 
-| Evidence | Map it to | Check |
+| Look at | What to put on the map | How to check it |
 | --- | --- | --- |
-| Routes and page titles | A short action such as “Edit article” | Back, forward and refresh restore the current step |
-| Form hints and empty states | A one-line description | The user can tell whether to visit |
-| Choices and access checks | Branch labels or a disabled reason | Restricted details never reach unauthorized users |
-| Terms already used in the product | Search aliases such as “rewrite” | A familiar word finds the intended step |
-| Record state | `done` or `warning` | Moving between pages alone never marks work complete |
+| Routes and page titles | A short label such as “Edit article” | Go back, go forward and refresh. Does Current follow the page? |
+| Form hints | One sentence about what you can do there | Can you pick the right page from the description? |
+| Choices and permissions | A branch label or a reason a step is unavailable | Try another role |
+| Words your readers use | “Go live” as an alias for “Publish” | Search for “go live” |
+| The article record | `done` or `warning` when the record warrants it | Opening the publishing page leaves a draft marked as a draft |
 
 ## Give your coding assistant this task
 
+Change the task, branches, search terms and filename to fit your app.
+
 ```text
-Inspect the routes, pages, permission checks and unsaved-change guards in this app.
-Choose one frequent task. List its entry points, prerequisites, choices and visible outcomes.
-Cite the real route or component for every destination. Leave uncertain URLs out and list what to confirm.
-Write a HelpfulFlow DSL v1 .flow.json with four to seven steps where possible.
-Use stable IDs, short labels and one sentence per step. Omit paths for a sequence.
-Use [] for independent items. Label branches. Keep reusable stages in modules and
-connect them explicitly with qualified IDs at the top level.
-Exclude scripts, HTML, CSS, permission expressions and actions that submit data.
-Use fictional data. Keep secrets, personal information and actual order IDs out.
-Run npx --no-install helpful-flow check workflow.flow.json and resolve all errors.
-Place HelpfulFlow next to the existing title. Use InlineHelpfulFlow for a persistent guide.
-Reuse the router, language and design tokens. Bind currentId to the page.
-Check Back, disabled steps and unsaved drafts. Report what changed, what you tested
-and which business rules still need an owner to confirm them.
+How does a writer publish an article in this React app? Start in the editor.
+Find the pages, routes and permission checks for each step. List the source files.
+Leave out pages you can’t locate and tell me what to check.
+
+Save the map as article.flow.json in HelpfulFlow DSL v1.
+Use stable IDs and the same names people see on the pages.
+If writers can publish directly or request a review, show both paths.
+Add “go live” to the search terms for Publish. Use a fictional article.
+Choosing a step should open a page. Keep the final Publish action on its form.
+Run npx --no-install helpful-flow check article.flow.json and fix any errors.
+
+Add HelpfulFlow beside the title and import helpful-flow/styles.css once.
+Use our router, translations, styles and draft prompts. Set currentId from the route.
+Try the map as an author and a reader. Go back to the editor and check the draft.
+Tell me which files changed, what you tried and which pages still need a look.
 ```
 
-## Connect trusted destinations
+## Look up pages by step ID
 
-The compiler checks shape, references and link syntax. Your application knows which pages the user may access. Keep the approved names and destinations in a local lookup. Review the meaning of branches before publishing.
+`compileFlow` checks the file format and the links between steps. Your app knows where `publish` should lead. In this example, `routes` lists the pages the signed-in user can open. For each step ID, the code looks up the name, description, URL and search terms in that table. Add `keywords: ["go live"]` to the `publish` entry in `routes` so the alias works in your app. Steps missing from the table disappear from the map.
 
 ```tsx
 import { HelpfulFlow, type FlowNode } from "helpful-flow";
@@ -60,6 +63,12 @@ export function WritingGuide({ page, guide }: {
 }
 ```
 
-## Verify a real path
+If you catch a `FlowDslError`, use its `path` to find the field to fix. Keep the last working map available. Reload the route table when someone switches accounts or teams. Check permissions on the server for each request.
 
-Open [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html), import the draft and trace both branches. Follow the same route in the app with a normal account and a restricted account. Confirm the destination, current badge, Back behavior, keyboard focus and draft recovery. Check a phone viewport and the longest translated labels. Keep authorization on the server. See [App integration](integration.md).
+## Try the map in your app
+
+1. Import the file into [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en) and follow both branches. Compare each choice with the page in the app.
+2. Open the map from the editor. Choose a page, go back and check the draft and filters.
+3. Repeat as a reader. If the route table leaves out the publishing page, a search for “go live” should leave it out too.
+4. Try the longest label on a phone. On a keyboard, use the arrow keys, Enter and Escape.
+5. Rename a step ID in a copy and run the CLI again. Check that it points to the broken link. See [App integration](integration.md).

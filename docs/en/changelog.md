@@ -2,7 +2,7 @@
 
 ## 0.3.2
 
-[npm](https://www.npmjs.com/package/helpful-flow) and [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/pkgs/npm/helpful-flow) now display the English README by default. The Chinese guide remains linked below the title and ships as `GUIDE.zh-CN.md` for offline use. Component, CLI and workflow behavior is unchanged.
+[npm](https://www.npmjs.com/package/helpful-flow) and [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/pkgs/npm/helpful-flow) now display the English README by default. Use the link below the title to read the Chinese guide, or open `GUIDE.zh-CN.md` in the package to read it offline. The components, CLI and workflow files work as before.
 
 ## 0.3.1
 
@@ -12,8 +12,8 @@ The English and Chinese guides now include a working React example and a [coding
 
 - Introduced the Markdown documentation site, standalone demos, GitHub Actions publishing and the HelpfulFlow name.
 - Added `InlineHelpfulFlow` with shared search, keyboard behavior, measurements and a server-rendered list.
-- Added modules, explicit bridges, built-in symbols, tones and reusable styles while preserving flat DSL v1 sources.
-- Studio supports new workflows, branch editing, reusable imports and validated module replacement in a separate draft.
+- You can link modules, pick built-in icons and colors, and share styles. Existing DSL v1 files still work.
+- In Studio, you can start a new workflow, edit branches, import modules and try a replacement in a separate draft.
 - Improved TypeScript optional property handling, protected CLI files and added independent install checks.
 
 ### Migrating to HelpfulFlow

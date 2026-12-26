@@ -2,7 +2,7 @@
 
 ## 多项目复用
 
-每个项目集中定义一份 `FlowTokens`，在各功能入口传入同一对象。基础样式只需在应用入口导入一次。下面的品牌色使用 `light-dark()` 同时覆盖两种明暗方案。
+把常用颜色和间距放进一个 `FlowTokens` 对象，传给每张图。应用里只需引入一次基础样式。下面用 `light-dark()` 给浅色和深色模式各选一个品牌色。
 
 ```tsx
 import { HelpfulFlow, type FlowNode, type FlowTokens } from "helpful-flow";
@@ -33,7 +33,9 @@ export function TeamFlow({ nodes }: { nodes: FlowNode[] }) {
 }
 ```
 
-如果应用有自己的深色开关，直接把 `theme` 绑定到它。`system` 使用浏览器配色偏好。面板、遮罩和触发器分处不同 DOM 位置，实例的 `tokens` 同时写入三个根元素。只在触发器祖先声明的局部变量通常无法跨越 Portal，建议用 `tokens`、根级品牌变量或 `container`。
+有深色模式开关时，把 `theme` 绑定到它。想跟随浏览器，就用 `system`。
+
+如果按钮变了颜色，弹窗却没变，检查一下 CSS 变量定义在哪儿。弹窗通常通过 Portal 渲染在页面底部，读不到按钮父元素上的变量。把颜色写进 `tokens`，按钮、遮罩和弹窗就能共用。也可以在根元素上定义变量，或用 `container` 改变挂载位置。
 
 ## 变量清单
 
@@ -56,7 +58,7 @@ JS 键 `accent` 对应 CSS 变量 `--helpful-flow-accent`，所有键均使用�
 
 ## 精确覆盖
 
-`styles` 是部位内联样式，`classNames` 追加类名，`data-helpful-flow` 提供稳定的部位选择器。未传 `tokens` 时可通过同一部位的 CSS 变量覆盖默认值。自定义 CSS 放在默认样式之后，保持焦点轮廓和可见的禁用说明。
+用 `styles` 写内联样式，或用 `classNames` 加上自己的类名。要让一条 CSS 规则作用于所有步骤，可以选中 `[data-helpful-flow="node"]`。把规则放在默认样式之后，检查键盘焦点轮廓和禁用提示能否看清。
 
 ```css
 .team-flow {
@@ -82,7 +84,7 @@ JS 键 `accent` 对应 CSS 变量 `--helpful-flow-accent`，所有键均使用�
 | 节点内容 | `icon`、`label`、`description`、`indicator` |
 | 其他 | `empty`、`footer` |
 
-状态属性包括根元素的 `data-theme`、`data-density`，视口的 `data-view`，节点的 `data-id`、`data-active`、`data-current`、`data-status`，线条的 `data-active`、`data-dashed`、`data-animated`。节点状态值为 `open`、`lock`、`done` 或 `warning`。面板宽度使用 `tokens.width`，不要在画布上强制改写定位尺寸。
+状态属性包括根元素的 `data-theme`、`data-density`，视口的 `data-view`，节点的 `data-id`、`data-active`、`data-current`、`data-status`，线条的 `data-active`、`data-dashed`、`data-animated`。节点状态值为 `open`、`lock`、`done` 或 `warning`。面板宽度使用 `tokens.width`，画布的位置和尺寸由组件测量后计算。
 
 ## 替换内容
 
@@ -104,11 +106,11 @@ JS 键 `accent` 对应 CSS 变量 `--helpful-flow-accent`，所有键均使用�
 />
 ```
 
-沿用默认内容时，直接返回 `defaultContent`。自定义内容放在原生按钮或链接内部，应提供可见文字。使用高对比度主题和实际长文案检查换行。优先保持选中前后的尺寸一致，否则移动焦点会反复触发布局。自定义触发器需要接受 ref 及注入的事件，并转交到真实按钮。
+沿用默认内容时，直接返回 `defaultContent`。自定义内容放在原生按钮或链接内部，应提供可见文字。使用高对比度主题和实际长文案检查换行。优先保持选中前后的尺寸一致，否则移动焦点会反复触发布局。自定义触发器需要接受 ref 及注入的事件，并传给按钮元素。
 
 ## 可独立交付的样式
 
-`FlowAppearance` 一份配置可以同时给 `InlineHelpfulFlow`、`HelpfulFlow`、`RemoteHelpfulFlow` 使用。工作台可以保存和导入 `*.appearance.json`，包含相同字段。旧项目不传 skin 会保留经典风格。
+想让帮助页和标题旁的弹窗用同一套颜色？把同一个 `FlowAppearance` 对象传给 `InlineHelpfulFlow`、`HelpfulFlow` 或 `RemoteHelpfulFlow`。在工作台点「保存样式」会得到包含相同字段的 `.appearance.json`。省略 `skin` 会保留经典风格。
 
 ```tsx
 import { HelpfulFlow, type FlowAppearance } from "helpful-flow";
@@ -138,7 +140,7 @@ export function WritingFlow() {
 | 键 | 允许值与作用 |
 | --- | --- |
 | skin | soft 柔和阴影、minimal 极简细线、bold 描边与偏移阴影 |
-| accent | 六位十六进制颜色，如 `#14986e`。需要 light-dark 等 CSS 表达式时改用宿主 tokens |
+| accent | 六位十六进制颜色，如 `#14986e`。需要 light-dark 等 CSS 表达式时改用组件的 `tokens` |
 | nodeRadius | 0 到 28 的整数，单位为像素 |
 | grid | 布尔值。minimal 默认关闭点阵，其他风格默认开启 |
 | theme | light、dark、system |
@@ -146,8 +148,15 @@ export function WritingFlow() {
 | edgeStyle | curve、step、straight |
 | animateEdges | 布尔值。开启时仍尊重减少动态效果设置 |
 
-对于 JSON 文本或对象，先调用 `compileAppearance(value)`，从 `helpful-flow/dsl` 导入。未知字段、任意 CSS、错误类型和越界半径将抛出含字段路径的 `FlowDslError`。若要设置项目字体、弹层层级、品牌渐变或自定义类名，留在可信的 React 代码里。默认样式会根据明暗模式为小字、焦点和连线单独调整品牌色的亮度，保留原始 accent 变量。覆盖背景或文案颜色后仍需检查两种模式下的对比度。
+从 `helpful-flow/dsl` 导入 `compileAppearance`，传入 JSON 文本或对象。遇到陌生字段、CSS 片段、类型错误或超出范围的圆角值时，`FlowDslError.path` 会指出具体位置。字体、弹窗层级、渐变和自定义类名直接写在 React 或 CSS 里。
 
-同一属性的优先级为组件顶层参数、appearance、内置默认值。变量依次由皮肤、appearance 的颜色与圆角、宿主 tokens、各根的内联 styles 覆盖。远程组件优先采用宿主设置。对于 theme、density 和 edgeStyle，优先级从高到低为宿主顶层参数、宿主 appearance、远端顶层参数、远端 appearance。其余 appearance 字段由宿主逐项覆盖远端配置。图标显示顺序为 React icon、内置 symbol、步骤序号。tone 仅作装饰，当前、禁用、已完成与提醒标记独立存在。
+组件会按明暗模式调整小字、焦点和连线的亮度，保留原始 `accent`。换了背景或文字颜色后，分别在浅色和深色模式下检查对比度。
+
+如果两处都改了同一个设置，可以按下面的顺序找出哪一处生效。
+
+- 普通组件先看直接传入的属性，再看 `appearance`，最后用内置默认值。
+- 远程组件的 `theme`、`density` 和 `edgeStyle` 依次看组件属性、组件的 `appearance`、远程文件顶层字段、远程文件的 `appearance`。其他样式字段优先使用组件里同名的设置。
+- CSS 变量从皮肤开始，依次由 `appearance` 的颜色和圆角、`tokens`、根元素的内联 `styles` 覆盖。
+- 步骤先显示 React `icon`，其次是内置 `symbol`，最后是序号。`tone` 只改变装饰色，当前、禁用、已完成和提醒各有标记。
 
 完整样式入口 `helpful-flow/styles.css` 按顺序引入基础布局和皮肤。已有设计系统可只引入 `helpful-flow/styles/base.css`，按需再引入 `helpful-flow/styles/skins.css`。组件没有全局 reset。内嵌根使用 `inline` 部位，所有主题根有 `data-skin`、`data-grid`，有色调的节点另有 `data-tone`。

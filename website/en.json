@@ -1,13 +1,13 @@
 {
   "copy": "Copy code",
-  "example": "Interactive workflow",
+  "example": "Try the map",
   "preview": "Preview",
   "code": "Code",
-  "reset": "Reset example",
+  "reset": "Back to Draft",
   "expand": "Expand example",
-  "fallback": "Draft an article, edit it by hand or with AI, then publish it.",
-  "tryStep": "Select a step to try it",
-  "openStudio": "Open in Studio",
+  "fallback": "Edit the draft yourself or let AI polish it, then publish the article.",
+  "tryStep": "Choose a step",
+  "openStudio": "Open Studio",
   "pager": "Article navigation",
   "previous": "Previous",
   "next": "Next",
@@ -19,9 +19,11 @@
   "demo": "Live demo",
   "find": "Search docs",
   "theme": "Toggle color theme",
-  "offline": "Offline downloads",
+  "offline": "Offline copies",
   "contents": "On this page",
   "search": "Search",
-  "placeholder": "Search the documentation",
-  "closeSearch": "Close search"
+  "placeholder": "Search titles and text",
+  "closeSearch": "Close search",
+  "downloadStudio": "Download Studio",
+  "downloadDemo": "Download demo"
 }

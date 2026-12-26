@@ -2,9 +2,9 @@
 
 ## Understand the task first
 
-A person may know what they need and have no idea where the app puts it. Map one outcome at a time. Show their position, choices and destinations. New users can follow the diagram. Returning users can search aliases and press Enter. Keep the path from a page heading to a destination to two actions. Use an inline map for a permanent explanation. Protect the host form and scroll position.
+Start with a question someone might ask, such as “Where do I log this delivery?” Find the receiving page and the steps that lead to it. Use familiar search terms such as “stock.” People should be able to open the map from the page title and reach a page in two clicks. Put descriptions right on the steps. Use an inline map for help pages. Preserve the form and scroll position when the map closes.
 
-Read the [requirements](requirements.md), [user guide](guide.md) and [design decisions](design.md). Check real routes, permission rules and state before writing steps. Use fictional examples. HelpfulFlow is distributed under MIT by Jiaxiang Wang. Keep dependency notices.
+Read the [requirements](requirements.md), [user guide](guide.md) and [design decisions](design.md). Check the app’s routes, role checks and progress records before writing steps. Use fictional examples. HelpfulFlow is distributed under MIT by Jiaxiang Wang. Keep dependency notices.
 
 ## Names and entry points
 
@@ -13,16 +13,16 @@ Use `helpful-flow` for npm and the CLI. Import `HelpfulFlow` for a dialog or `In
 ## Find the right layer
 
 - `src/index.ts` exports components. Keep the Radix dialog portal, focus handling and dismissal. Dialog and inline maps share search, navigation, layout and activation logic.
-- `model.ts` builds edges before hiding endpoints. Omit edges to connect adjacent steps or pass an empty array for independent entries. Disabled reasons stay visible. Current position, keyboard selection and completion are independent.
-- `layout.ts` uses Dagre. `FlowCanvas.tsx` measures actual content. Narrow screens can use a list with incoming relationships. Include textual state and direction for screen readers.
-- `types.ts` and `styles.ts` hold public contracts. Scope styles to the component and its descendants. Preserve a consistent theme across trigger, overlay and panel.
+- `model.ts` connects steps before hiding any of them. Omit edges to connect adjacent steps or pass an empty array for independent entries. Disabled reasons stay visible. Current position, keyboard selection and completion are independent.
+- `layout.ts` uses Dagre. `FlowCanvas.tsx` measures the rendered text. Narrow screens can use a list with incoming relationships. Include textual state and direction for screen readers.
+- `types.ts` and `styles.ts` define public props and styles. Scope styles to the component and its descendants. Preserve a consistent theme across trigger, overlay and panel.
 - `dsl.ts` validates Studio, CLI and remote input. Update the schema, error paths, [specification](DSL.md), fixtures and output together. Keep v1 compatibility and a React-free DSL entry.
-- Use trusted host mappings for AI or remote input. Studio must never activate imported routes. Validate authorization at the destination.
+- For AI or remote input, validate the file and look up step IDs in the app’s route table. Keep previews inside Studio. Check permissions on the server for each request.
 
 ## Development and delivery
 
 Use Node 24 and npm 11. Run `npm ci`, `npm run dev` and `npm run storybook`. Prefer clear names and existing code. Edit Markdown and sources directly. Build the site and standalone demos with `npm run build:docs`.
 
-1. Update [API documentation](API.md) and examples for behavior changes. Check the editable source, preview and exports round trip.
+1. When behavior changes, update the [API reference](API.md) and examples. Import a file, edit it, preview the map, export the source and open it again.
 2. Run `npm run check`. Check English and Chinese, phone and desktop widths, keyboard input, cancellation, long labels, dark mode and focus restoration.
-3. Before a release, run `npm run release:check` and verify actual archives in clean applications. Use [the release workflow](release.md) for npm Trusted Publishing, GitHub Packages and GitHub Releases. A push to master deploys the documentation separately.
+3. Before a release, run `npm run release:check` and install the resulting archives in fresh projects. Use [the release workflow](release.md) for npm Trusted Publishing, GitHub Packages and GitHub Releases. A push to master deploys the documentation separately.

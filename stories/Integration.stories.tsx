@@ -25,7 +25,7 @@ function ControlledExample() {
           打开导航
         </button>
       </header>
-      <p>由外部按钮控制打开与关闭，使用 navigate 接管路由。</p>
+      <p>点「打开导航」选一个步骤。这里用自己的按钮打开流程图，用 navigate 更新页面标题。</p>
       <HelpfulFlow
         {...flow}
         open={open}
@@ -59,7 +59,7 @@ function GuardExample() {
           }}
           filter={(node, query) => node.id.startsWith(query) || matchesNode(node, query)}
           renderFooter={({ defaultContent }) =>
-            locked ? <span>请先保存草稿。按 Esc 返回编辑页。</span> : defaultContent
+            locked ? <span>还有草稿没保存。按 Esc 返回，取消勾选后再试。</span> : defaultContent
           }
         />
       </header>
@@ -67,7 +67,10 @@ function GuardExample() {
         <input type="checkbox" checked={locked} onChange={() => setLocked(!locked)} />
         有未保存的草稿
       </label>
-      <p>勾选时，onSelect 返回 false 阻止跳转。输入 draft 可通过节点 ID 搜索。</p>
+      <p>
+        搜 draft 可以按步骤 ID 找到「起草稿件」。勾选上面的选项时，onSelect 会返回
+        false，让你留在当前页。
+      </p>
     </main>
   );
 }

@@ -3,19 +3,19 @@ const chinese = root.lang.startsWith("zh");
 const messages = chinese
   ? {
       copied: "代码已复制",
-      selected: "已选中代码，请手动复制",
+      selected: "代码已选中，可以直接复制",
       close: "关闭放大示例",
-      empty: "没有找到相关内容，请换一个关键词。",
+      empty: "没找到相关内容，换个词试试。",
       loading: "正在加载文档…",
-      failed: "索引暂时不可用，请使用左侧目录。",
+      failed: "搜索暂时用不了，可以从文档目录查找。",
     }
   : {
       copied: "Code copied",
-      selected: "Code selected. Copy it with your keyboard.",
+      selected: "Code selected. Use your usual copy shortcut.",
       close: "Close expanded example",
-      empty: "No results. Try a different keyword.",
+      empty: "No results. Try another word.",
       loading: "Loading docs…",
-      failed: "Search is unavailable. Browse the navigation instead.",
+      failed: "Search couldn’t load. Try the docs menu.",
     };
 const menu = document.querySelector(".mobile-nav");
 const curtain = document.querySelector(".scrim");

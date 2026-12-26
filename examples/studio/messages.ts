@@ -9,20 +9,22 @@ export const translations = {
     ...en,
     locale: "en",
     connectFrom: (label: string) => `Connect from “${label}”`,
-    splitModule: (id: string) => `Split the module ${id} into files under 256 KiB.`,
+    splitModule: (id: string) =>
+      `Module “${id}” is larger than 256 KiB. Split it into smaller modules.`,
     deleteWarning: (label: string) =>
-      `Removing “${label}” deletes its links. The adjacent steps will stay separate.`,
+      `Removing “${label}” also removes its links. You can reconnect the remaining steps under Next steps.`,
     conflictHint: (id: string, count: number) =>
-      `“${id}” is already in use. Choose a new ID for ${count} imported ${count === 1 ? "step" : "steps"}. Your original draft will be kept.`,
+      `A module named “${id}” already exists. To keep both, give the ${count} incoming ${count === 1 ? "step" : "steps"} a new module ID. Studio keeps your original draft.`,
   },
   zh: {
     ...zh,
     locale: "zh-CN",
-    connectFrom: (label: string) => `从「${label}」连入`,
-    splitModule: (id: string) => `模块 ${id} 超过 256 KiB，请先拆分内容。`,
-    deleteWarning: (label: string) => `将同时移除「${label}」的所有连线，前后步骤不会自动连接。`,
+    connectFrom: (label: string) => `从「${label}」连到这一步`,
+    splitModule: (id: string) => `模块「${id}」超过了 256 KiB，把它拆成几个小模块再下载。`,
+    deleteWarning: (label: string) =>
+      `移除「${label}」也会删掉它的连线。要接上前后两步，可以在「下一步」里重新连线。`,
     conflictHint: (id: string, count: number) =>
-      `当前流程已有「${id}」。可以为导入的 ${count} 个步骤使用新模块 ID。原流程会保留在草稿列表里。`,
+      `图里已有模块「${id}」。想保留两个模块，就给导入的 ${count} 个步骤换个模块 ID。原图会留在草稿列表里。`,
   },
 } satisfies Record<
   Language,
@@ -44,14 +46,14 @@ export function explainError(reason: unknown, language: string, fallback: string
   if (!(reason instanceof Error)) return fallback;
   if (!language.startsWith("zh") || !(reason instanceof FlowDslError)) return reason.message;
   const title = {
-    JSON: "JSON 格式有误，请检查引号、逗号和括号",
-    VERSION: "只支持版本 1",
+    JSON: "JSON 格式有误，检查引号、逗号和括号",
+    VERSION: "把 version 设为 1",
     FIELD: "字段或取值无效",
-    ID: "请检查 ID 格式和重复项",
+    ID: "检查 ID 的格式，看看有没有重名",
     REFERENCE: "引用的步骤不存在",
-    PATH: "请检查连线方向、重复声明及端点",
-    LINK: "只允许站内路径、查询或锚点",
-    LIMIT: "已超过允许的数量或长度",
+    PATH: "检查连线的起点和终点，以及重复连线的设置",
+    LINK: "用 /、? 或 # 开头的站内地址",
+    LIMIT: "数量或长度超过上限",
     HTTP: "加载失败",
   };
   return `${title[reason.code]} · ${reason.message}`;

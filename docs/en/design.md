@@ -2,7 +2,7 @@
 
 ## Lessons from product workflows
 
-A person who rarely handles a purchase needs context. A returning warehouse operator may only know the word “stock”. Start with the entire map, then search in place. A selection goes directly to its destination. Closing restores focus and leaves the host page intact.
+In an earlier app, people had to open a step, read its description and click again to visit the page. We put the description on the map. Now one click takes you there. If you already know what you need, you can search from the same window.
 
 | Observation | Choice |
 | --- | --- |
@@ -10,28 +10,28 @@ A person who rarely handles a purchase needs context. A returning warehouse oper
 | A choice can depend on the amount | Put a short condition on the link and expose the relationship as text |
 | A small screen cannot show a wide canvas clearly | Try a vertical layout, then a list with incoming steps |
 | Color alone can hide a distinction | Pair state colors with badges, text and accessible descriptions |
-| Another shortcut may already own Ctrl K | Leave the global shortcut opt-in |
+| An app may already use Ctrl+K | Let the app choose a shortcut |
 
 ## Public implementation references
 
 - [cmdk](https://github.com/dip/cmdk/blob/main/README.md) informed search behavior and part-level styling.
 - [Radix Dialog](https://github.com/radix-ui/primitives/blob/main/packages/react/dialog/src/dialog.tsx) supplies the portal, focus handling and dismissal.
-- [React Flow](https://github.com/xyflow/xyflow/blob/main/packages/react/src/types/component-props.ts) illustrates node and edge contracts. HelpfulFlow keeps editing in Studio.
+- [React Flow](https://github.com/xyflow/xyflow/blob/main/packages/react/src/types/component-props.ts) keeps steps and connections separate. HelpfulFlow keeps editing in Studio.
 - [Mantine](https://github.com/mantinedev/mantine/blob/master/packages/@mantine/core/src/core/styles-api/styles-api.types.ts) shows how a styles API can expose stable parts.
-- [Storybook Controls](https://github.com/storybookjs/storybook/blob/next/docs/essentials/controls.mdx) lets designers and developers compare variants with real input.
+- [Storybook Controls](https://github.com/storybookjs/storybook/blob/next/docs/essentials/controls.mdx) lets designers and developers compare variants on screen.
 
 ## Code organization
 
-`model.ts` builds and filters relationships before rendering. `layout.ts` uses Dagre for placement. `FlowCanvas.tsx` measures actual content and coordinates keyboard selection. Dialog and inline containers reuse these pieces. `types.ts` and `styles.ts` define the supported customization surface. The host provides icons and the router.
+`model.ts` works out which steps connect. `layout.ts` uses Dagre to place them. `FlowCanvas.tsx` measures the text and renders the steps. The dialog and inline map share search and keyboard handling in `FlowBody.tsx`. See `types.ts` and `styles.ts` for the props and style options.
 
 ## Reuse in 0.3
 
-Use [modules](modules.md) when several workflows share a stage. Each group owns its internal paths. The parent names the cross-module links. Use [appearance files](theming.md) to share visual settings across unrelated tasks. The compiler produces flat props for either container.
+Articles and course notes might share the same proofreading steps. Put those steps and their links in a [module](modules.md). Each map decides where to go after proofreading. To share the colors and spacing too, save a separate [style file](theming.md).
 
-## Known limits
+## When a map gets crowded
 
-The map explains a task. The host runs transactions and tracks durable state. For large graphs, split by user task. Forced directions may scroll. Automatic layout favors readable text and can switch to a list. Long connector labels are shortened visually. Keep their full meaning in text.
+Long labels and loops can make it hard to follow crossing lines. Try shorter conditions, switch to the list or split the map by task. The arrow keys follow the order of the steps in your data. The layout decides which branch appears above the other.
 
-## DSL boundaries
+## What goes in the file
 
-`compileFlow` validates a bounded, data-only format. It has no dependency on the DOM or React. Only trusted host code can provide callbacks and custom rendering. Validate access separately and map AI-generated IDs to known routes. See [Security](security.md).
+The file contains data. `compileFlow` checks it in a browser or in Node without loading React. Keep functions and custom rendering in your app. For an AI draft, look up page names and URLs by ID in your route table and check access on the server. See [Security](security.md).

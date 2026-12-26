@@ -7,13 +7,13 @@
 [![HelpfulFlow CI](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/check.yml/badge.svg?branch=master)](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/check.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-168461)](https://github.com/iWangJiaxiang/helpful-flow/blob/master/LICENSE)
 
-**Give users a searchable flowchart inside your React app.** New users can follow a branching workflow from the current step. Returning users can type a familiar term and press Enter to open the right page.
+**HelpfulFlow is a searchable flowchart for React apps.** It shows people where they are, what they can do next and how to get there. Each step can open a page in your app.
 
-**[Try the live demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)** · [Build a flow in Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en) · [Developer guide](https://helpful-flow.jiaxiang.wang/en/) · [Offline demos](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
+**[Try the live demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)** · [Build a flow in Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en) · [Developer guide](https://helpful-flow.jiaxiang.wang/en/) · [Offline demos](https://helpful-flow.jiaxiang.wang/en/guide/#common-questions) · [Releases](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
 
 [![A purchase starts with a request. Review is the current step. Direct orders and contract orders both lead to Receive goods. Open the interactive demo.](https://helpful-flow.jiaxiang.wang/docs/assets/workflow-en.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)
 
-In the demo, follow either branch from **Review**. Already know the task? Type `stock` and press **Enter** to jump to **Receive goods**. Press **Ctrl K** or **⌘ K** to reopen the map from the new page.
+A delivery just arrived. You remember the word “stock,” but the page is called **Receive goods**. Type `stock` in the demo and press **Enter**. Press **Ctrl+K** or **⌘+K** to reopen the map and see how both kinds of purchase lead to that page.
 
 ## Add a workflow to a React page
 
@@ -21,7 +21,7 @@ In the demo, follow either branch from **Review**. Already know the task? Type `
 npm install helpful-flow
 ```
 
-Paste this component into a React 18.2 or 19 app. Open **Workflow**, choose a step, then reopen it to see the current position move. The example runs without a router.
+Try this example in a React 18.2 or 19 app. Open **Workflow** and choose **Review**. The title changes. Open the map again to see the **Current** badge move. This example uses local state, so it works without a router.
 
 ```tsx
 "use client";
@@ -34,7 +34,7 @@ const draft = { id: "draft", label: "Draft" };
 const steps = [
   draft,
   { id: "review", label: "Review" },
-  { id: "publish", label: "Publish", keywords: ["release", "ship"] },
+  { id: "publish", label: "Publish", keywords: ["release", "go live"] },
 ];
 
 export function ArticleHeader() {
@@ -55,11 +55,11 @@ export function ArticleHeader() {
 }
 ```
 
-For real navigation, add an `href` to each step, derive `currentId` from the active route, and remove the local state and `onSelect`. Use `navigate` for client-side routing. Your app decides who has access and when a task is complete.
+To open pages in your app, give each step an `href` and set `currentId` from the active route. You can then remove the local state and `onSelect`. Use `navigate` to call your router. See [App integration](https://helpful-flow.jiaxiang.wang/en/integration/) for drafts and permissions.
 
 ### Install from GitHub Packages
 
-Most projects only need the npm command above. For teams using [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/packages), authenticate with [package read access](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry) and add this line to your project's `.npmrc`.
+If your team installs from [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/packages), sign in with [read access](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry) and add this line to your project’s `.npmrc`.
 
 ```ini
 @iwangjiaxiang:registry=https://npm.pkg.github.com
@@ -69,27 +69,27 @@ Most projects only need the npm command above. For teams using [GitHub Packages]
 npm install @iwangjiaxiang/helpful-flow
 ```
 
-Use `@iwangjiaxiang/helpful-flow` for the components and `@iwangjiaxiang/helpful-flow/styles.css` for CSS. The same scope applies to `/remote` and `/dsl`. The CLI command remains `helpful-flow`. Install one distribution per app.
+Use `@iwangjiaxiang/helpful-flow` for the components and `@iwangjiaxiang/helpful-flow/styles.css` for CSS. The same scope applies to `/remote` and `/dsl`. The CLI command remains `helpful-flow`. Use one package per app.
 
 ## Where it fits
 
 | Your users need to… | Start with | Example |
 | --- | --- | --- |
-| Find a destination without leaving a form | `HelpfulFlow` beside the page title | [Purchasing and approvals](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en) |
+| Check what comes after a form | `HelpfulFlow` beside the page title | [Purchasing and approvals](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en) |
 | Keep a guide visible while they work | `InlineHelpfulFlow` on a help or onboarding page | [Writing with AI](https://helpful-flow.jiaxiang.wang/en/) |
 | See steps maintained in a separate JSON file | `RemoteHelpfulFlow` from `helpful-flow/remote` | [Load a flow on first open](https://helpful-flow.jiaxiang.wang/en/#workflow-dsl-v1) |
 
-By default, steps connect in order. Pass `edges` to show decisions and joins, or `edges={[]}` for independent destinations. On narrow screens, the map can switch to a vertical layout or a list with the same connections.
+Steps connect in order by default. Use `edges` to show where paths split or meet, or `edges={[]}` to keep steps separate. On small screens the same map can run vertically or switch to a list.
 
 ## Build a flow once and reuse it
 
-Open [HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en) and choose a branch in the writing example. Edit a step under **Content**, change the theme under **Style**, then open **Get code** to copy a React component. Studio runs in your browser. Save your draft before refreshing.
+In [HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en), try both editing paths in the writing example. Under **Content**, rename a step and choose **Apply changes**. Under **Style**, change the accent color. Choose **Get code → Dialog → Copy** to copy the React component.
 
-- **Share a workflow** with a [`.flow.json` file](https://helpful-flow.jiaxiang.wang/en/examples/dsl/creation.flow.json). Keep the editable source alongside your code.
+- **Save your draft before refreshing.** Choose **Get code → Workflow JSON → Download**. Keep the editable [`.flow.json` file](https://helpful-flow.jiaxiang.wang/en/examples/dsl/creation.flow.json) alongside your code.
 - **Reuse a group of steps** by importing a [`.module.json` file](https://helpful-flow.jiaxiang.wang/en/examples/dsl/archive.module.json) into another flow.
-- **Apply the same brand** with a [`.appearance.json` file](https://helpful-flow.jiaxiang.wang/en/examples/dsl/forest.appearance.json). The steps and routes stay intact.
+- **Share colors and spacing** with a [`.appearance.json` file](https://helpful-flow.jiaxiang.wang/en/examples/dsl/forest.appearance.json). The steps and routes stay intact.
 
-Save the workflow as `article.flow.json` and validate it before shipping. The CLI can also generate typed props at build time.
+Save the workflow as `article.flow.json`. The first command checks the file. The second generates TypeScript props you can import into your app.
 
 ```sh
 npx --no-install helpful-flow check article.flow.json
@@ -98,16 +98,17 @@ npx --no-install helpful-flow compile article.flow.json -o article.ts
 
 ## Building with an AI coding assistant?
 
-Give it one task your users struggle to find. Here's a prompt you can paste into your project.
+To map another task, change the example pages, branches and search terms in this prompt. The [full walkthrough](https://helpful-flow.jiaxiang.wang/en/ai/) shows how to match each step to a page in your app.
 
 ```text
-Map the path from drafting an article to publishing it in this React app.
-Inspect the actual routes, page titles, role checks and unsaved-change guards.
-List the source file for each step. Flag any missing destination instead of guessing.
-Add a HelpfulFlow button beside the page title and import helpful-flow/styles.css.
-Use the active route for currentId and the existing router for navigation.
-Show branches where users have a choice. Add search terms they would actually type.
-Verify keyboard navigation, Back, permissions and draft recovery.
+Show how to get from a draft to a published article in this React app.
+Match each step to an existing page and route. List any gaps for me to check.
+Add HelpfulFlow beside the title and import helpful-flow/styles.css once.
+Set currentId from the route and use our router to open pages.
+If authors can publish or request a review, show both paths. A search for “go live” should find the Publish page.
+Use the existing permission checks and draft prompts.
+Try it with the keyboard, then use Back and check that the draft is still there.
+
 ```
 
 [English guide](https://helpful-flow.jiaxiang.wang/en/) · [API reference](https://helpful-flow.jiaxiang.wang/en/api/) · [TypeScript definitions](https://github.com/iWangJiaxiang/helpful-flow/blob/master/src/types.ts) · [Changelog](https://helpful-flow.jiaxiang.wang/en/changelog/)

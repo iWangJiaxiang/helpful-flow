@@ -1,61 +1,68 @@
 # Using a workflow
 
-A workflow shows where you are and which actions are available next. Try the [purchase demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html) before adding a map to your own app.
-
-The docs, Studio and live demo use your browser’s primary language. Chinese variants open Simplified Chinese. Other languages use the available translation or fall back to English. Use the language button in the header to save your preference. Switching keeps your edits, imported data and demo notes intact.
+A delivery just arrived. Where do you record it? Open the [purchase demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en) to follow the order from review to receipt.
 
 ## First visit
 
-1. Select **Workflow** beside the page title. On a computer, hovering for about 420 ms also opens the map. Move away to cancel the timer. On touch screens, tap the button.
-2. Find **Current**. Follow the outgoing arrows from **Review**. A small purchase can go to **Direct order**. If you need a contract, choose **By contract**.
-3. Both routes lead to **Receive goods**. Choose a step to go there. Reopen the workflow to see your new position.
+1. The map opens with **Current** on **Review**. Notice how **Direct order** and **By contract** both lead to **Receive goods**.
+2. Type `stock` in the search box and press **Enter**. The page title changes to **Receive goods**. You can also click that step on the map.
+3. Choose **Workflow** beside the title to reopen the map, or hover over the button for a moment. **Current** has moved to **Receive goods**. Press **Escape** to close the map.
 
-Try typing in **Working notes**, visiting another step, then returning. The demo keeps a separate draft for each step until you refresh. A real app decides how to save work and restore the current route.
+Type “Two boxes missing” in **Working notes**. Visit another step and come back. Each step keeps its own note until you refresh the demo.
 
 ## Read the map
 
-| Marker | Meaning |
+| Marker | What it tells you |
 | --- | --- |
-| Current | Your position, supplied by the app |
-| Highlighted outline | The item Enter will open. Move the pointer or use arrow keys to change it |
-| Check or warning | A completion or attention flag supplied by the app |
-| Lock | The step is unavailable. Check the reason below its name |
-| Text on a link | A condition for taking that branch |
+| Current | Where you are now |
+| Highlighted outline | Which step Enter will open. Use the pointer or arrow keys to pick another |
+| Check mark or exclamation mark | A step is complete or needs attention |
+| Lock | You can’t open this step. Look below its name for a reason |
+| Text on an arrow | When to take that branch |
 
-Opening the map, highlighting a step or searching leaves the form untouched. The app handles approvals and access checks.
+Choosing **Review** takes you to the review page. In a purchasing app, you’d confirm the order there.
 
-## Find a destination
+## Find a step
 
-Search for `stock` to find **Receive goods** by an alias. Search checks names, descriptions and keywords. Every word must match. Clear the field to return to the diagram. On narrow screens a list may show how you reached each step.
+Search for a step by name, a word from its description or a familiar term. In the demo, `stock` is an alias for **Receive goods**.
 
-## Keyboard and dismissal
+Separate words with spaces to narrow the results. A step has to match every word. Clear the search to return to the map. To see which steps lead to a page, choose the list icon in the header.
 
-| Key | Action |
+## Keyboard shortcuts
+
+| Key | What it does |
 | --- | --- |
-| Tab / Shift + Tab | Move through controls |
-| Up / Down | Highlight a different step |
-| Left / Right, Home / End | Move or jump to an end. In a populated search field these keys still edit text |
-| Enter | Open the highlighted result. Confirm input method composition first |
-| Escape | Close the dialog and restore focus |
-| Ctrl K / ⌘ K | Open the workflow in the demo or an app that enabled the shortcut |
+| Tab / Shift + Tab | Move between buttons, the search box and the highlighted step |
+| Up / Down | Cycle through available steps |
+| Left / Right, Home / End | Move one step or jump to the first or last. When the search box contains text, these keys move the cursor |
+| Enter | Open the highlighted step. If you’re composing text, confirm it first |
+| Escape | Close the dialog and return to where you opened it |
+| Ctrl+K / ⌘+K | Open the map in the demo. If you’re typing a note, click outside the text box first |
 
-You can also close the dialog with its close button, the backdrop or an empty part of the canvas. Switch languages in the dialog footer or the page header. Close the dialog to change the theme.
+You can also close the map with the close button, by clicking outside the dialog or by clicking a blank spot on the canvas.
 
 ## Common questions
 
-**Where is the button?** An app may use its own trigger or show it on selected pages. Check your workspace and role.
+**Where’s the Workflow button?** In the demo it’s beside the page title. Other apps may use a different button or show the map on certain pages.
 
-**Why did the page stay put?** You may have selected your current page, a disabled step or a route protected by unsaved changes. Check the step and footer for details.
+**Why am I still on the same page?** Look for **Current** on the step you picked. A lock means the step is unavailable. In **Team setup**, for example, only admins can change **Permissions**. Some apps also ask you to save your work before leaving.
 
-**Why do I see a list?** Clear your search first. Independent entries and diagrams that cannot fit the viewport use a list automatically.
+**Why do I see a list?** Clear your search. If you see the **Diagram** button, choose it to switch back. If the button is missing, try widening the window. Steps without any links always appear in a list.
+
+**Can I use the demo offline?** In the docs, choose **Download demo** or **Download Studio** under **Offline copies**. Open the saved HTML file in your browser.
+
+**How do I change languages?** Use the language button at the top of the page or in the demo dialog’s footer. Your steps and notes stay as you wrote them.
+
+A link to a specific language opens in that language. Other links use your saved choice, then your browser preference. Chinese variants open in Simplified Chinese. For other languages, you’ll see the translation if one is available, or English otherwise.
 
 ## Try your own workflow
 
-Open [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) or run `npm run dev`. Choose a sample or **New workflow**. The writing example offers two ways to edit an article. Try both, then use **Preview** to open the dialog.
+Open [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en) or run `npm run dev` in a checkout. Try both editing paths in the writing example. To start from scratch, open the workflow menu at the top left and choose **New workflow**.
 
-1. Under **Content**, change a name, description, aliases, URL or icon. Choose **Apply changes**. To change the starting position, select **Set as current step**. Previewing never follows your URLs.
-2. Under **Style**, compare Soft, Minimal and Bold. Adjust the accent, color mode, corner radius, links and spacing. Use **Save style** to reuse those choices.
-3. Add steps and connect them under **Next steps**. The **JSON** tab shows the editable source, including validation errors. You can save invalid drafts for repair. Code export requires a valid workflow.
-4. Choose **Get code → Workflow JSON** and save your file. You can import it again. Temporary zoom, selection and view settings stay out of the file. Save before refreshing.
+1. Under **Content**, edit a step’s name, description, search aliases, URL or icon. Select **Set as default step** if you want the map to open at that step. Choose **Apply changes**.
+2. Select the previous step and choose **Add step**. Leave **Connect from** checked to link the two. To connect existing steps, select the first one, pick a destination under **Next steps** and choose **Add link**.
+3. Click a step on the map to follow a branch. You’ll stay in Studio. Choose **Preview** to try the dialog.
+4. Under **Style**, compare Soft, Minimal and Bold. Adjust the colors, corners and connectors. Choose **Save style** to use the same settings on another map.
+5. Choose **Get code**, then download **Workflow JSON**. Import the file to continue editing later. Zoom, list view and the step you tried in the preview stay out of the file.
 
-See [Reusable modules](modules.md) to share a stage across workflows. The language switch changes controls and untouched samples. Your own draft text stays as written.
+If you edit the **JSON** directly and see an error, use **Save source** to keep a draft. Fix the error before exporting the component. See [Reusable modules](modules.md) to share a group of steps across workflows.

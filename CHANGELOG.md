@@ -4,7 +4,7 @@
 
 The [npm package](https://www.npmjs.com/package/helpful-flow) and [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/pkgs/npm/helpful-flow) now open in English. Choose [简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md) below the title, or open `GUIDE.zh-CN.md` in either package to read offline.
 
-npm 和 GitHub Packages 默认展示英文 README。标题下方可切换到[简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md)，安装包也保留了完整中文版。组件、CLI 和流程配置均无变化。
+打开 npm 或 GitHub Packages 时，首先看到的是英文 README。点标题下方的[简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md)就能读中文版。离线阅读时，打开包里的 `GUIDE.zh-CN.md` 即可。这个版本沿用原来的组件、CLI 和流程格式。
 
 ## 0.3.1
 
@@ -12,9 +12,9 @@ Try the [interactive demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlo
 
 - The [English README](https://github.com/iWangJiaxiang/helpful-flow#readme) and [中文指南](https://helpful-flow.jiaxiang.wang/overview/) include a working React example and a prompt for mapping an existing app with a coding assistant.
 - Install `helpful-flow` from npm or `@iwangjiaxiang/helpful-flow` from GitHub Packages. The CLI now generates type imports for the installed package name. The React API and workflow JSON format are unchanged.
-- Download the standalone Studio and purchasing demo below to try them offline. The documentation archive contains the complete static site.
+- Download Studio and the purchasing demo from the [release](https://github.com/iWangJiaxiang/helpful-flow/releases/tag/v0.3.1) to try them offline. The documentation archive contains the complete static site.
 
-本次同步更新 npm 简介、关键词、中英文 README 和演示入口。GitHub Packages 使用带作用域的包名，CLI 生成的类型声明会自动适配。已有项目可直接升级，无需修改组件或流程配置。
+更新了 npm 简介、关键词和中英文 README。现在可以从 GitHub Packages 安装 `@iwangjiaxiang/helpful-flow`。CLI 会按安装时的包名生成类型导入，原有组件和流程文件可以继续用。
 
 ## 0.3.0
 

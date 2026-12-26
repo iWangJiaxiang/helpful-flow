@@ -4,11 +4,11 @@ Run `npm ci` and `npm run storybook` from the repository. Open port 6006. For a 
 
 ## A three-minute walkthrough
 
-1. Open the interactive purchase example. Choose the direct order branch. Watch the host title change, then reopen the dialog and find **Current**.
-2. In Controls, set `locale` to `en` and `theme` to `dark`. Try accent, corner radius, line width and compact density.
-3. Type `stock` and press Enter. Watch `onQueryChange`, `onSelect`, `onOpenChange` and `navigate` in Actions. The example records navigation locally.
+1. Open the purchase playground under **HelpfulFlow → 交互体验 → 自由调试**. The sidebar and sample start in Chinese. In **Controls**, set `locale` to `en`. Choose **Direct order**, then reopen **Workflow** to see the **Current** badge.
+2. Set `theme` to `dark`. Try `accent`, `cornerRadius`, `lineWidth` and `density`.
+3. Type `stock` and press Enter. Watch `onQueryChange`, `onSelect`, `onOpenChange` and `navigate` in Actions. Open the `navigate` entry to see the URL.
 4. Use a phone viewport. Compare long labels, a conditional branch and the list view.
-5. Try an external trigger, a blocked change with an unsaved draft and an ID-based search.
+5. Try the external button in the controlled example. In the draft example, search for `draft` and press Enter. Press Escape, clear the unsaved draft checkbox and try again.
 
 ## Scenarios
 
@@ -27,4 +27,4 @@ In the dynamic story, open the panel and inspect the network request. Reopen it 
 
 ## Controls
 
-Change one control at a time. Compare `layout`, `edgeStyle`, `density` and `theme`. Turn search and view switching on and off. Inspect the accessibility panel and try keyboard navigation manually, including Esc, Enter, text composition and focus return. Host callbacks appear in Actions. For the standalone editing experience, open [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html).
+Change one control at a time. Compare `layout`, `edgeStyle`, `density` and `theme`. Turn search and view switching on and off. Inspect the accessibility panel and try keyboard navigation manually, including Esc, Enter, text composition and focus return. Look for callbacks in Actions. To edit your own workflow, open [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html).

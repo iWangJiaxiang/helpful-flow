@@ -40,10 +40,10 @@ function DynamicDemo({ source, preload }: DynamicProps) {
         />
       </header>
       <p>
-        默认首次打开时获取配置。通过 Controls 更换来源或开启预加载，选择 missing
-        体验加载失败与重试。
+        第一次打开流程图时下载文件。在 Controls 里可以换文件或开启预加载。选 missing
+        试试下载失败后怎么重新加载。
       </p>
-      <p>成功后，同一实例再次打开会复用结果。可在浏览器网络面板观察 GET 请求。</p>
+      <p>打开浏览器的网络面板。下载成功后，关掉流程图再打开，看看有没有新的 GET 请求。</p>
       {lastHref && <p>最近一次导航　{lastHref}</p>}
       {error && <p>上一次加载错误　{error}</p>}
     </main>
@@ -68,8 +68,7 @@ function StaticDemo() {
         />
       </header>
       <p>
-        从同一份采购 DSL 预编译出 TypeScript
-        模块。打开时直接使用模块中的节点和连线，无需获取配置文件。
+        这里提前把采购流程编译成了 TypeScript 模块。打开流程图时，页面直接从模块里读取步骤和连线。
       </p>
     </main>
   );

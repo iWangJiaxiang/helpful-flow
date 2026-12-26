@@ -163,8 +163,8 @@ export function renderPage({
       ${sidebar(docs, page, navigation)}
       <div class="nav-group small-links">
         <h2>${labels.offline}</h2>
-        <a href="${studio}" download="HelpfulFlow-Studio.html">${icon(Download)}${labels.studio} HTML</a>
-        <a href="${demo}" download="HelpfulFlow.html">${icon(Download)}${labels.demo} HTML</a>
+        <a href="${studio}" download="HelpfulFlow-Studio.html">${icon(Download)}${labels.downloadStudio}</a>
+        <a href="${demo}" download="HelpfulFlow.html">${icon(Download)}${labels.downloadDemo}</a>
       </div>
     </nav>
     <main id="content" tabindex="-1">
@@ -177,8 +177,8 @@ export function renderPage({
       ${toc.length ? `<h2>${icon(List, 16)}${labels.contents}</h2><nav>${toc.map((item) => `<a href="#${item.id}">${escapeHtml(item.title)}</a>`).join("")}</nav>` : ""}
       <div class="downloads">
         <h2>${labels.offline}</h2>
-        <a href="${studio}" download="HelpfulFlow-Studio.html">${icon(Download, 16)}${labels.studio} HTML</a>
-        <a href="${demo}" download="HelpfulFlow.html">${icon(Download, 16)}${labels.demo} HTML</a>
+        <a href="${studio}" download="HelpfulFlow-Studio.html">${icon(Download, 16)}${labels.downloadStudio}</a>
+        <a href="${demo}" download="HelpfulFlow.html">${icon(Download, 16)}${labels.downloadDemo}</a>
       </div>
     </aside>
   </div>

@@ -26,7 +26,7 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
   const [route, setRoute] = useState(readLocation);
   const { language, locale, switchLanguage } = useLanguage({
     en: "HelpfulFlow · Workflow demo",
-    zh: "HelpfulFlow · 业务流程导航演示",
+    zh: "HelpfulFlow · 流程图演示",
   });
   const english = language === "en";
   const [dark, setDark] = useState(false);
@@ -90,7 +90,7 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
           ))}
         </nav>
         <div className="demo-line demo-breadcrumb">
-          {english ? "Example workspace" : "示例工作区"} <ChevronRight size={14} /> {flow.title}
+          {english ? "Demo" : "流程演示"} <ChevronRight size={14} /> {flow.title}
         </div>
         <div className="demo-line demo-heading">
           <h1>{current.label}</h1>
@@ -122,8 +122,8 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
                 <h2>{current.description}</h2>
                 <p>
                   {english
-                    ? "Choose a different step from the workflow next to the page title."
-                    : "点击标题旁的「业务流程」，选一个步骤，看看页面如何跳转。"}
+                    ? "Open Workflow beside the title to see where you can go from here."
+                    : "点标题旁的「业务流程」，看看接下来可以去哪一步。"}
                 </p>
               </div>
             </div>
@@ -131,7 +131,9 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
               {english ? "Working notes" : "工作备注"}
               <textarea
                 placeholder={
-                  english ? "Type a draft, then open the workflow…" : "写下草稿，再打开流程图试试…"
+                  english
+                    ? "What do you want to remember about this step?"
+                    : "这一步有什么要记下来的？"
                 }
                 value={notes[current.id] ?? ""}
                 onChange={(event) => setNotes({ ...notes, [current.id]: event.target.value })}
@@ -139,8 +141,8 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
             </label>
             <p>
               {english
-                ? "This local example keeps a separate draft per step until you refresh."
-                : "每个步骤单独保留草稿，刷新页面后清空。演示数据仅保存在当前页面。"}
+                ? "Come back to this step to see your note. Refreshing clears all notes."
+                : "换个步骤再回来，这条备注还在。刷新页面会清空所有备注。"}
             </p>
           </section>
           <aside>
@@ -149,7 +151,7 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
               {english ? "Appearance & behavior" : "样式与交互"}
             </h2>
             <div className="demo-setting">
-              {english ? "Accent" : "品牌色"}
+              {english ? "Accent" : "强调色"}
               <div className="demo-swatches">
                 {colors.map((swatch) => (
                   <button
@@ -182,7 +184,7 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
                 value={layout}
                 onChange={(event) => setLayout(event.target.value as FlowLayout)}
               >
-                <option value="auto">{english ? "Adaptive" : "自动适配"}</option>
+                <option value="auto">{english ? "Automatic" : "自动"}</option>
                 <option value="horizontal">{english ? "Horizontal" : "横向"}</option>
                 <option value="vertical">{english ? "Vertical" : "纵向"}</option>
                 <option value="list">{english ? "List" : "列表"}</option>
@@ -210,7 +212,7 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
           </aside>
         </div>
         <p className="demo-hint">
-          {english ? "Open the workflow with Ctrl / ⌘ + K" : "也可以按 Ctrl / ⌘ + K 打开业务流程"}
+          {english ? "Press Ctrl+K or ⌘+K to open the map" : "按 Ctrl + K 或 ⌘ + K 也能打开流程图"}
         </p>
       </div>
     </main>

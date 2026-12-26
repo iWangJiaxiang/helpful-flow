@@ -51,6 +51,33 @@ function plainText(markup) {
     .trim();
 }
 
+// Keep published bookmarks working when a heading is reworded.
+const publishedAnchors = new Map([
+  ["docs/guide.md#使用说明", "使用说明书"],
+  ["docs/guide.md#键盘快捷键", "键盘和关闭"],
+  ["docs/guide.md#在工作台画自己的图", "在本地尝试自己的流程"],
+  ["docs/en/guide.md#Keyboard shortcuts", "keyboard-and-dismissal"],
+  ["docs/en/guide.md#Find a step", "find-a-destination"],
+  ["docs/requirements.md#HelpfulFlow 0.3 需求说明", "需求说明书-helpfulflow-03"],
+  ["docs/requirements.md#流程图和应用各管什么", "数据和责任边界"],
+  ["docs/integration.md#接入现有应用", "集成指南"],
+  ["docs/AI.md#让 AI 根据现有页面画流程图", "让-ai-给现有产品补一张使用地图"],
+  ["docs/AI.md#按步骤 ID 查找页面", "在信任边界处接入"],
+  ["docs/AI.md#在应用里走一遍", "验收一条真实路径"],
+  ["docs/en/AI.md#Start with a question", "find-evidence-in-your-product"],
+  ["docs/en/AI.md#Look up pages by step ID", "connect-trusted-destinations"],
+  ["docs/en/AI.md#Try the map in your app", "verify-a-real-path"],
+  ["docs/design.md#哪些代码可以共用", "03-的复用边界"],
+  ["docs/design.md#图太复杂时怎么读", "已知边界"],
+  ["docs/design.md#流程文件里放什么", "dsl-的边界"],
+  ["docs/en/design.md#When a map gets crowded", "known-limits"],
+  ["docs/en/design.md#What goes in the file", "dsl-boundaries"],
+  ["docs/modules.md#把编辑步骤加到另一张图", "用工作台试走"],
+  ["docs/release.md#在本地构建和打包", "从源码得到可验收的包"],
+  ["SECURITY.md#在应用里怎么处理流程数据", "使用边界"],
+  ["docs/en/security.md#Handling workflow data in your app", "application-boundaries"],
+]);
+
 function renderMarkdown({ page, markdown, root, labels, exampleCode, searchIndex }) {
   const renderer = new Renderer();
   const toc = [];
@@ -101,7 +128,7 @@ function renderMarkdown({ page, markdown, root, labels, exampleCode, searchIndex
         .toLowerCase()
         .replace(/[^\p{L}\p{N}\s_-]/gu, "")
         .replace(/\s+/g, "-") || "section";
-    let id = base;
+    let id = publishedAnchors.get(`${page.source}#${title}`) ?? base;
     let suffix = 1;
     while (ids.has(id)) id = `${base}-${suffix++}`;
     ids.add(id);
@@ -120,7 +147,7 @@ function renderMarkdown({ page, markdown, root, labels, exampleCode, searchIndex
     const text = plainText(
       section
         .replace(/<div class="snippet">[\s\S]*?<\/pre>\s*<\/div>/g, " ")
-        .replace(/<h[123].*?<\/h[123]>/g, " "),
+        .replace(/<h[23].*?<\/h[23]>/g, " "),
     );
     searchIndex.push({
       page: page.label,

@@ -1,6 +1,6 @@
 # Workflow DSL v1
 
-A `.flow.json` file describes one navigation map. Product teams maintain labels and paths. The host owns routing, authorization, current state and brand. Version 1 works with HelpfulFlow 0.3.x and existing 0.2 sources. The DSL and package versions evolve separately.
+A `.flow.json` file holds the steps, wording and branches for one map. Your app decides which step is current and where links lead. Version 1 works with HelpfulFlow 0.3.x and existing 0.2 files. The file format has its own version number.
 
 ## 1. Start with three steps
 
@@ -25,7 +25,7 @@ Download the [linear example](../../examples/dsl/publishing.flow.json), [purchas
 
 ### Minimal setup
 
-Host the document at an application-owned URL. Include CSS once.
+Serve the file from a URL you control. Import the stylesheet once.
 
 ```tsx
 import { RemoteHelpfulFlow } from "helpful-flow/remote";
@@ -41,7 +41,9 @@ export function EditorHeader() {
 }
 ```
 
-By default the first open triggers a request. Set `preload` to fetch on mount. The component reuses the result for that source. A new source clears the old search and temporary view and cancels obsolete work. Retry after failure. Use `onLoadError` to report a redacted diagnostic. Remount with a new key when the user's authorization changes.
+The first time someone opens the map, the component fetches the file. Set `preload` to fetch it on mount. Reopening the map reuses that copy. Changing `src` cancels the previous request and resets the search and view.
+
+If loading fails, the user can retry. Use `onLoadError` to log the error code and field name. When someone switches accounts or permissions change, give the component a new React `key` so it fetches a fresh copy.
 
 ### Existing request layer, server or router
 
@@ -62,7 +64,7 @@ export function fromResponse(value: unknown) {
 }
 ```
 
-`loadFlow` accepts a URL or string and optional `signal`, `headers`, `credentials` and `cache`. It limits decoded response size, even for streamed bodies. With your own client, pass JSON text or a decoded object into `compileFlow`. Spread the result into the component before providing host overrides.
+`loadFlow` accepts a URL or string and optional `signal`, `headers`, `credentials` and `cache`. It limits decoded response size, even for streamed bodies. With your own client, pass JSON text or a decoded object into `compileFlow`. Spread the result first, then pass props such as `currentId` to override the defaults.
 
 ## 3. Precompile at build time
 
@@ -81,11 +83,13 @@ export function Publishing() {
 }
 ```
 
-The CLI can output TypeScript, ESM (`.mjs` and declarations) or JSON. Static output contains flat props and needs no browser-side compiler. Keep editable source files separately. Avoid overwriting an input or a linked copy of it. For a custom build, call `serializeFlow(compiled, "ts")` with `ts`, `mjs` or `json`. Validate source documents before deploying. The check command accepts workflow, module and appearance files.
+The CLI generates TypeScript, ESM (`.mjs` with declarations) or JSON. Import the result as props, as shown above. The browser can render the map without loading the compiler. Keep the original `.flow.json` for edits.
+
+Run `check` on workflows, modules or styles. Run `compile` on one complete workflow at a time and choose a separate output file. For a custom build, call `serializeFlow(compiled, "ts")` with `ts`, `mjs` or `json`.
 
 ## 4. Version 1 syntax
 
-| Field | Contract |
+| Field | How to use it |
 | --- | --- |
 | `version` | Required number `1` |
 | `title` | Required, up to 120 characters |
@@ -93,8 +97,8 @@ The CLI can output TypeScript, ESM (`.mjs` and declarations) or JSON. Static out
 | `modules` | Up to 64 [modules](modules.md). The whole graph allows 64 steps and 128 unique edges |
 | `appearance` | Optional [style](theming.md) with restricted values |
 | `$schema` | Editor hint up to 1,024 characters. Ignored at runtime |
-| `currentId` | Existing step. The host may override it |
-| `paths` | Up to 128 entries. Omit for sequential steps, `[]` for independent ones. Parent module paths add explicit links only |
+| `currentId` | ID of an existing step. Your app can set this from the route |
+| `paths` | Up to 128 entries. Omit for sequential steps, `[]` for independent ones. In a modular workflow, write each link between modules at the top level |
 | `layout` | `auto`, `horizontal`, `vertical` or `list` |
 | `edgeStyle` | `curve`, `straight` or `step` |
 | `theme` | `system`, `light` or `dark` |
@@ -102,7 +106,7 @@ The CLI can output TypeScript, ESM (`.mjs` and declarations) or JSON. Static out
 
 ### Steps
 
-| Field | Contract |
+| Field | How to use it |
 | --- | --- |
 | `id` | Required. Unique even when hidden. 1–64 characters. Start with a Latin letter, digit, underscore or character in U+3400–U+9FFF. Later characters can also include a dot, colon or hyphen |
 | `label` | Required visible name, up to 80 characters |
@@ -121,7 +125,7 @@ A chain uses ASCII `->`, accepts whitespace around IDs and needs at least two ID
 ```json
 {
   "version": 1,
-  "title": "Purchase to receipt",
+  "title": "Purchasing",
   "steps": [
     { "id": "request", "label": "Request" },
     { "id": "review", "label": "Review" },
@@ -139,10 +143,10 @@ A chain uses ASCII `->`, accepts whitespace around IDs and needs at least two ID
 }
 ```
 
-Expansion preserves declaration order. Repeated directed edges must agree on labels and dashing. Omitted dashing means false. Self-links and missing endpoints are rejected. Cycles between distinct nodes are allowed. Hiding B in A → B → C never creates A → C.
+The compiler expands paths in order. When two paths share the same arrow, use the same label and line style for both. Leaving out `dashed` means `false`. Each arrow needs two different steps. A route can loop back to an earlier step. If you hide B in A → B → C, both arrows disappear.
 
 ## 5. Validation, themes and permissions
 
-Use UTF-8 and keep JSON text or responses within 256 KiB. Unknown fields, invalid types, bad references, limits and unsupported versions fail validation. A `FlowDslError` exposes `code` and `path`. Fix the source at that path. Schema validation complements compiler checks for graph semantics.
+Save files as UTF-8. JSON text and downloads can be up to 256 KiB. The schema helps your editor catch typos. The compiler also checks for duplicate IDs, broken links and conflicting paths. If you get a `FlowDslError`, look at `code` for the cause and `path` for the field. For example, `$.paths[3]` points to the fourth path.
 
-Keep scripts, callbacks and arbitrary CSS out of configuration. Use `compileAppearance` for a style file. For an AI or user source, map each allowed ID to a host-owned name and route. Preserve the explicit edge list when filtering nodes. Enforce authorization on the server. See [AI integration](AI.md) and [App integration](integration.md).
+Use `compileAppearance` to check a style file. Define callbacks, custom CSS and rendering in your app. For a map supplied by a user or AI, look up each step ID in your route table. Keep the compiled `edges` when filtering out steps so the remaining steps keep their original connections. Check permissions on the server. See [Map a task with AI](AI.md) and [App integration](integration.md).

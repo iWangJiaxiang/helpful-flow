@@ -10,7 +10,7 @@ Use named imports. `HelpfulFlow<Data>` infers its generic from the nodes and def
 
 ## Choose a container
 
-`HelpfulFlow` opens a Radix dialog from a trigger. `InlineHelpfulFlow` renders a named section in the document. They share graph data, search, keyboard controls, part names and activation rules.
+Use `HelpfulFlow` for a button that opens the map in a Radix dialog. Use `InlineHelpfulFlow` to place a named section on the page. Both share the same data, search, keyboard controls, style hooks and navigation.
 
 Inline adds `showHeader?: boolean` (default `true`). Hiding the header keeps the accessible section name. For a diagram alone, also set `searchable={false}` and `renderFooter={() => null}`. The inline component leaves focus and page position alone and does not close on canvas clicks. It first renders a list on the server, then measures the available space on the client.
 
@@ -19,12 +19,12 @@ Inline adds `showHeader?: boolean` (default `true`). Hiding the header keeps the
 | Prop | Type or default | Behavior |
 | --- | --- | --- |
 | `title` | Required string | Visible heading and accessible name |
-| `nodes` | Required `readonly FlowNode<Data>[]` | Order controls keyboard traversal and results. Provide a new array when updating |
+| `nodes` | Required `readonly FlowNode<Data>[]` | Order controls keyboard navigation and results. Provide a new array when updating |
 | `edges` | Optional `readonly FlowEdge[]` | Omit for a sequence. Pass `[]` for independent entries. Explicit edges allow branches and joins |
 | `currentId` | `string \| undefined` | Marks the current step. Opening highlights it if enabled, otherwise the first available item. Explicit `undefined` clears a spread value, even with `exactOptionalPropertyTypes` |
-| `onSelect` | `(node) => void` or `(node) => boolean` | A synchronous `false` cancels navigation and dismissal |
+| `onSelect` | `(node) => void` or `(node) => boolean` | Return `false` synchronously to stay on the page and keep the dialog open |
 | `navigate` | `(href, node) => void` | Handles regular same-window links. For nodes without a link, use `onSelect` |
-| `closeOnSelect` | `true` | Requests dialog dismissal on activation. Native navigation can still leave the page |
+| `closeOnSelect` | `true` | Closes the dialog when you choose a step. Regular links can still open another page |
 
 ### FlowNode<Data>
 
@@ -41,16 +41,16 @@ Inline adds `showHeader?: boolean` (default `true`). Hiding the header keeps the
 | `hidden?: boolean` | Removes this step, its direct connections and its search result |
 | `disabled?: boolean`, `disabledReason?: string` | Visible but unavailable. A reason takes priority over the description |
 | `status?` | `"done"` or `"warning"`. The app sets these independently of authorization |
-| `data?: Data` | Application payload, excluded from default search |
+| `data?: Data` | Extra data passed to callbacks. Search skips this field |
 
-Each `FlowEdge` requires string `source` and `target` IDs. Optional fields are `label?: string` and `dashed?: boolean`. Edges with unavailable endpoints are omitted when the endpoint is hidden or missing. The diagram shortens labels beyond ten characters. Relationship text retains the full label.
+Give each `FlowEdge` two string IDs, `source` and `target`. Add `label?: string` for a condition or `dashed?: boolean` for a dashed line. Hiding or removing either step removes the link. The diagram shortens labels after ten characters. The text description keeps the full label.
 
 ## Opening, closing and interaction
 
 | Dialog-only prop | Default | Behavior |
 | --- | --- | --- |
 | `trigger` | Built-in button | Supply one button that forwards refs and events, or `false` for external control |
-| `open` | Unset | A boolean enables controlled mode. The host must update it |
+| `open` | Unset | In controlled mode, pass a boolean and update it from your app |
 | `defaultOpen` | `false` | Initial uncontrolled state |
 | `onOpenChange` | Unset | `(open: boolean) => void` receives requests |
 | `openOnHover` | `true` | Delay opening on mouse entry. Touch and keyboard activation work independently |
@@ -58,7 +58,7 @@ Each `FlowEdge` requires string `source` and `target` IDs. Optional fields are `
 | `hotkey` | Unset | A single key such as `"k"` with Ctrl or Cmd. Ignores editing controls and other dialogs |
 | `container` | `document.body` | Portal target. Provide an element after client mount |
 
-The dialog opens with fresh search and view state. Fine pointers focus the search field when present. Touch devices prefer an available step. Hover and shortcut activation try to restore the previous control on dismissal. Inline omits the dialog props above and `closeOnSelect`.
+Each time the dialog opens, it resets the search and view. With a mouse, focus starts in the search box. On touch screens or with search turned off, focus starts on an available step. If you opened the map with a shortcut or by hovering, closing it returns focus to the previous control when available. The inline map skips the dialog props above and `closeOnSelect`.
 
 | Shared prop | Default | Behavior |
 | --- | --- | --- |
@@ -66,16 +66,16 @@ The dialog opens with fresh search and view state. Fine pointers focus the searc
 | `filter` | `matchesNode` | `(node, query) => boolean` receives nonempty trimmed input |
 | `onQueryChange` | Unset | `(query: string) => void` receives raw edits or clearing |
 | `locale` | `"zh-CN"` | The library uses Chinese for zh-prefixed tags and English otherwise. Sets the component language |
-| `labels` | Locale defaults | `Partial<FlowLabels>` overrides controls, counts and keyboard prompts. The host supplies node text |
+| `labels` | Locale defaults | `Partial<FlowLabels>` overrides controls, counts and keyboard prompts. Step text comes from `nodes` |
 
 In an inline form, Enter selects an available result. Missing matches, disabled results and modified keys do not submit the parent form. Composition events stay with the input method.
 
 ### Navigation order
 
-1. Invalid or disabled items cannot activate. Modified clicks, middle clicks and link context menus retain native behavior.
-2. A normal click or Enter calls `onSelect` first. To request confirmation, return `false` synchronously and finish later in the host.
-3. If permitted, request dismissal. For ordinary same-window links, call `navigate` when provided. Otherwise let the browser follow the link.
-4. For steps without URLs, use `onSelect` for actions. Keep routing in one callback to avoid duplicate navigation.
+1. Disabled steps and invalid links stay inactive. The browser handles modified clicks, middle clicks and context menus on valid links.
+2. A click or Enter calls `onSelect` first. If you need to ask before leaving, return `false` synchronously. Open the page yourself after confirmation.
+3. Unless you cancel, the dialog asks to close when `closeOnSelect` is on. For a link in the current tab, it calls `navigate` if provided. Otherwise the browser opens the link.
+4. For steps without a URL, handle the action in `onSelect`. For links, leave routing to `navigate` so the page opens once.
 
 ## Layout and styling
 
@@ -93,9 +93,9 @@ In an inline form, Enter selects an available result. Missing matches, disabled 
 | `renderNode` | `(context: NodeContext<Data>) => ReactNode` | Icon, label and state |
 | `renderFooter` | `(context: FooterContext<Data>) => ReactNode` | Keyboard tips. Return `null` to hide |
 
-Node context contains `node`, `active`, `current`, `view` (diagram or list) and `defaultContent`. Preserve a readable name and avoid nested controls. Footer context contains optional `activeNode`, `query`, `count` and `defaultContent`.
+Node context contains `node`, `active`, `current`, `view` (diagram or list) and `defaultContent`. Include a readable name. The outer element is already a button or link. Footer context contains optional `activeNode`, `query`, `count` and `defaultContent`.
 
-Automatic layout measures the viewport and content. It tries horizontal, then vertical, then a list with incoming relationships. Forced directions may scroll inside the viewport. Search always returns a list.
+Automatic layout measures the viewport and content. It tries horizontal, then vertical, then a list with the previous steps. Forced directions may scroll inside the viewport. Search always returns a list.
 
 ## Utilities
 
