@@ -5,9 +5,9 @@
 [![HelpfulFlow CI](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/check.yml/badge.svg?branch=master)](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/check.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-168461)](https://github.com/iWangJiaxiang/helpful-flow/blob/master/LICENSE)
 
-**Give users a searchable flowchart inside your React app.** Highlight the current step, show where each branch leads, and let people open the page they need with a click or a keystroke.
+**Give users a searchable flowchart inside your React app.** New users can follow a branching workflow from the current step. Returning users can type a familiar term and press Enter to open the right page.
 
-**[Try the live demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)** · [Build a flow in Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [Developer guide](https://helpful-flow.jiaxiang.wang/en/) · [简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md)
+**[Try the live demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)** · [Build a flow in Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [Developer guide](https://helpful-flow.jiaxiang.wang/en/) · [Offline demos](https://github.com/iWangJiaxiang/helpful-flow/releases/latest) · [简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md)
 
 [![A purchase starts with a request. Review is the current step. Direct orders and contract orders both lead to Receive goods. Open the interactive demo.](https://helpful-flow.jiaxiang.wang/docs/assets/workflow-en.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)
 
@@ -54,6 +54,20 @@ export function ArticleHeader() {
 ```
 
 For real navigation, add an `href` to each step, derive `currentId` from the active route, and remove the local state and `onSelect`. Use `navigate` for client-side routing. Your app decides who has access and when a task is complete.
+
+### Install from GitHub Packages
+
+Most projects only need the npm command above. For teams using [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/packages), authenticate with [package read access](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry) and add this line to your project's `.npmrc`.
+
+```ini
+@iwangjiaxiang:registry=https://npm.pkg.github.com
+```
+
+```sh
+npm install @iwangjiaxiang/helpful-flow
+```
+
+Use `@iwangjiaxiang/helpful-flow` for the components and `@iwangjiaxiang/helpful-flow/styles.css` for CSS. The same scope applies to `/remote` and `/dsl`. The CLI command remains `helpful-flow`. Install one distribution per app.
 
 ## Where it fits
 

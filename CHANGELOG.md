@@ -1,5 +1,15 @@
 # 更新记录
 
+## 0.3.1
+
+Try the [interactive demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en). Type `stock` and press Enter to jump straight to **Receive goods**.
+
+- The [English README](https://github.com/iWangJiaxiang/helpful-flow#readme) and [中文指南](https://helpful-flow.jiaxiang.wang/overview/) include a working React example and a prompt for mapping an existing app with a coding assistant.
+- Install `helpful-flow` from npm or `@iwangjiaxiang/helpful-flow` from GitHub Packages. The CLI now generates type imports for the installed package name. The React API and workflow JSON format are unchanged.
+- Download the standalone Studio and purchasing demo below to try them offline. The documentation archive contains the complete static site.
+
+本次同步更新 npm 简介、关键词、中英文 README 和演示入口。GitHub Packages 使用带作用域的包名，CLI 生成的类型声明会自动适配。已有项目可直接升级，无需修改组件或流程配置。
+
 ## 0.3.0
 
 - 增加从 Markdown 生成的静态文档站，包含站内搜索、可操作的流程示例和两份独立 HTML 演示。npm 通过 GitHub Actions 发布。

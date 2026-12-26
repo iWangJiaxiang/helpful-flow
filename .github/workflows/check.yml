@@ -26,10 +26,22 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: git diff --exit-code examples/generated
       - run: npm pack
+      - name: Prepare the scoped GitHub package from the npm archive
+        run: |
+          mkdir -p "$RUNNER_TEMP/github-package"
+          tar -xzf helpful-flow-*.tgz -C "$RUNNER_TEMP/github-package"
+          cd "$RUNNER_TEMP/github-package/package"
+          npm pkg set name="@iwangjiaxiang/helpful-flow" publishConfig.registry="https://npm.pkg.github.com/"
+          npm pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: helpful-flow-npm
           path: helpful-flow-*.tgz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: helpful-flow-github
+          path: iwangjiaxiang-helpful-flow-*.tgz
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -48,7 +60,13 @@ jobs:
     timeout-minutes: 5
     strategy:
       matrix:
+        registry: [npm, github]
+        react: ["18.2.0", "19"]
         include:
+          - registry: npm
+            package: helpful-flow
+          - registry: github
+            package: "@iwangjiaxiang/helpful-flow"
           - react: "18.2.0"
             types: "18"
           - react: "19"
@@ -59,18 +77,18 @@ jobs:
           node-version: "24"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: helpful-flow-npm
+          name: helpful-flow-${{ matrix.registry }}
       - name: Install the actual tarball in an empty project
         run: |
           npm init -y
           npm pkg set type=module
-          npm install ./helpful-flow-*.tgz react@${{ matrix.react }} react-dom@${{ matrix.react }}
+          npm install ./*.tgz react@${{ matrix.react }} react-dom@${{ matrix.react }}
           npm install -D typescript@5.9.3 @types/react@${{ matrix.types }} @types/react-dom@${{ matrix.types }}
-          npx --no-install helpful-flow compile node_modules/helpful-flow/examples/dsl/creation.flow.json -o flow.mjs
+          npx --no-install helpful-flow compile node_modules/${{ matrix.package }}/examples/dsl/creation.flow.json -o flow.mjs
           cat > consumer.tsx <<'TSX'
           import { renderToString } from "react-dom/server";
-          import { InlineHelpfulFlow, HelpfulFlow } from "helpful-flow";
-          import { RemoteHelpfulFlow } from "helpful-flow/remote";
+          import { InlineHelpfulFlow, HelpfulFlow } from "${{ matrix.package }}";
+          import { RemoteHelpfulFlow } from "${{ matrix.package }}/remote";
           import flow from "./flow.mjs";
 
           function checkRender(currentId: string | undefined) {
@@ -86,8 +104,8 @@ jobs:
           }
           checkRender(flow.currentId);
           TSX
-          echo 'import "helpful-flow/styles.css";' > styles.ts
+          echo 'import "${{ matrix.package }}/styles.css";' > styles.ts
           npx --no-install tsc --strict --exactOptionalPropertyTypes --noUncheckedSideEffectImports \
             --jsx react-jsx --module nodenext --target es2022 consumer.tsx styles.ts
           node consumer.js
-          node --input-type=module -e 'console.log(import.meta.resolve("helpful-flow/styles.css"))'
+          node --input-type=module -e 'console.log(import.meta.resolve("${{ matrix.package }}/styles.css"))'

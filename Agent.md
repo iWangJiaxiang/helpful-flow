@@ -27,4 +27,4 @@
 
 1. 修改公开行为时更新 [API](docs/API.md)、示例和变更记录。流程或主题的例子要能导入、编辑、试走、导出，再由同一套编译器读回源文件。
 2. 执行 `npm run check`。界面变更用 320、390、1024、1440 像素检查分支、长文本、深色和键盘路径，核对搜索、禁用、取消和焦点恢复。
-3. 发行前执行 `npm run release:check`，并将实际 tgz 安装进独立应用，验证组件、CSS、声明、CLI、Schema 和远程路径。检查同名模块更新、长标题和 TypeScript 的 exactOptionalPropertyTypes。详见 [发布清单](docs/release.md)。npm 仅由 GitHub Actions 的 `publish.yml` 通过 Trusted Publishing（OIDC）发布。不要配置 npm 访问令牌、在本地发布或移动已有发布标签。
+3. 发行前执行 `npm run release:check`，并将实际 tgz 安装进独立应用，验证组件、CSS、声明、CLI、Schema 和远程路径。检查同名模块更新、长标题和 TypeScript 的 exactOptionalPropertyTypes。详见 [发布清单](docs/release.md)。npm 仅由 GitHub Actions 的 `publish.yml` 通过 Trusted Publishing（OIDC）发布。不要配置 npm 访问令牌、在本地发布或移动已有发布标签。推送稳定版标签时，同一条 CI 会用 GitHub 自带的短期身份发布 GitHub Packages 和 Release。核对两份 README、更新记录，以及两个包名下的 CLI 和类型导入。

@@ -2,7 +2,7 @@
 
 **让用户看懂下一步，点一下就能到。** HelpfulFlow 是一个 React 流程导航组件。它把分散在不同页面的操作放进一张可搜索的流程图，标出当前位置，让用户沿着分支找入口，也能输入熟悉的业务词直接跳转。
 
-**[打开交互演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)** · [在线画流程](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [开发文档](https://helpful-flow.jiaxiang.wang/) · [npm](https://www.npmjs.com/package/helpful-flow) · [English](https://github.com/iWangJiaxiang/helpful-flow#readme)
+**[打开交互演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)** · [在线画流程](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) · [开发文档](https://helpful-flow.jiaxiang.wang/) · [npm](https://www.npmjs.com/package/helpful-flow) · [下载离线演示](https://github.com/iWangJiaxiang/helpful-flow/releases/latest) · [English](https://github.com/iWangJiaxiang/helpful-flow#readme)
 
 [![采购审批是当前步骤。小额订单可以直接采购，需要签约的订单走合同采购，两条路径都通往收货入库。点击打开演示。](https://helpful-flow.jiaxiang.wang/docs/assets/overview.png)](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)
 
@@ -48,6 +48,20 @@ export function ArticleHeader() {
 ```
 
 接入真实产品时，给步骤加上对应的 `href`，从当前路由推导 `currentId`，去掉示例里的本地状态和 `onSelect`。前端路由用 `navigate` 接管跳转。要保护未保存的草稿，可以在 `onSelect` 同步返回 `false`。权限和真实进度由业务系统决定。
+
+### 从 GitHub Packages 安装
+
+使用公共 npm 时，执行上面的安装命令即可。团队使用 [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/packages) 时，请先按[官方文档](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)完成读取授权，再将下行加入项目的 `.npmrc`。
+
+```ini
+@iwangjiaxiang:registry=https://npm.pkg.github.com
+```
+
+```sh
+npm install @iwangjiaxiang/helpful-flow
+```
+
+组件导入改用 `@iwangjiaxiang/helpful-flow`，样式导入改用 `@iwangjiaxiang/helpful-flow/styles.css`。`/remote` 和 `/dsl` 也加上相同作用域，CLI 命令仍为 `helpful-flow`。两个来源任选其一。
 
 ## 选择接入方式
 

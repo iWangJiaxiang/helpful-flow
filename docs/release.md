@@ -9,7 +9,7 @@ npm ci
 npm run release:check
 npm audit
 npm pack
-npm publish ./helpful-flow-0.3.0.tgz --access public --dry-run
+npm publish ./helpful-flow-0.3.1.tgz --access public --dry-run
 ```
 
 最后两步针对同一份归档。以上操作不会公开发布。按实际版本调整文件名。构建流程如下。
@@ -39,7 +39,7 @@ npm publish ./helpful-flow-0.3.0.tgz --access public --dry-run
 
 ### 一次性绑定 npm Trusted Publisher
 
-维护者先在 npm 完成包名登记，确认有 `helpful-flow` 的写权限并开启双重认证。npm 要求[目标包已存在](https://docs.npmjs.com/cli/v12/commands/npm-trust/#prerequisites)。登记时为正式版保留 `0.3.0`。在包的 **Settings → Trusted publishing** 中选择 **GitHub Actions**，按下表填写。详见 [npm 官方说明](https://docs.npmjs.com/trusted-publishers/)。
+维护者先在 npm 完成包名登记，确认有 `helpful-flow` 的写权限并开启双重认证。npm 要求[目标包已存在](https://docs.npmjs.com/cli/v12/commands/npm-trust/#prerequisites)。在包的 **Settings → Trusted publishing** 中选择 **GitHub Actions**，按下表填写。详见 [npm 官方说明](https://docs.npmjs.com/trusted-publishers/)。
 
 | npm 设置 | 填写内容 |
 | --- | --- |
@@ -53,11 +53,18 @@ npm publish ./helpful-flow-0.3.0.tgz --access public --dry-run
 
 ### 演练与正式发布
 
-1. 合入默认分支前核对版本、锁文件与更新记录。确认常规 CI 通过后，在上述工作流选择 **Run workflow**，分支选 `master`，填写不带 `v` 的版本号。默认不勾选 **Publish to npm**，只执行演练。演练可以检查产物与 GitHub OIDC 环境，无法证明 npm 已经授权。
-2. 首个正式版本 `0.3.0` 从 `master` 手动运行，版本填 `0.3.0` 并勾选 **Publish to npm**。旧标签 `v0.3.0` 指向绑定方式变更前的提交，保留原标签，不重跑旧工作流。手动运行校验默认分支最新提交与版本，其他分支或版本不符会停止。
-3. 后续发版也可以为已合入默认分支的提交推送新的稳定版标签 `v主版本.次版本.修订号`。匹配清单的标签会自动触发正式发布。每次发版选择一种触发方式。
-4. `publish.yml` 复用 `check.yml`，将同一份 tgz 分别安装到 React 18.2 和 19 的空项目。全部检查通过后，发布任务下载这份归档并核验包名、版本与源仓库。发布时不重新构建、不执行包内脚本。
-5. 发布后自动比对本地归档与 npm 注册表的 SHA-512 摘要。若校验失败，先用 `npm view helpful-flow@0.3.0 dist.integrity` 查询实际版本。已发布的版本无法覆盖。若出现身份验证错误，检查绑定有效期、仓库大小写、工作流文件名和直接发布权限。
+1. 核对包版本、锁文件和更新记录。每个稳定版本在 `CHANGELOG.md` 中使用形如 `## 0.3.1` 的二级标题。GitHub Release 直接读取这一节。
+2. 将提交合入 `master`，确认常规 CI 通过。在 [发布工作流](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/publish.yml) 选择 **Run workflow**，分支选 `master`，填写不带 `v` 的版本号。保持 **Publish to npm** 未勾选即可演练，演练不上传包。
+3. 完整发版时，为已合入默认分支的目标提交推送新的稳定版标签，如 `v0.3.1`。工作流会核对标签、提交历史和包版本。标签触发 npm、GitHub Packages 和 GitHub Release。手动勾选发布仅更新两个包仓库，同一版本只选一种触发方式。
+4. `check.yml` 从 npm 归档生成带作用域的 GitHub 包，在独立的 React 18.2 和 19 项目中分别安装两份归档，检查 TypeScript、SSR、CSS 和 CLI。发布任务不再编译源代码。
+5. npm 主包为 `helpful-flow`，只通过 Trusted Publishing 上传。GitHub Packages 使用 `@iwangjiaxiang/helpful-flow`，由单独任务使用 GitHub 临时颁发的 `GITHUB_TOKEN` 上传并回读。GitHub 包有独立的可见性设置，安装须有相应的读取权限。
+6. npm 校验通过后生成 [GitHub Release](https://github.com/iWangJiaxiang/helpful-flow/releases)，提供主包、静态文档压缩包、工作台和业务演示 HTML 以及 `SHA256SUMS`。将下载文件放在同一个目录，可用 `sha256sum -c SHA256SUMS` 校验。
+
+### 校验失败时
+
+npm 接收版本后，公开元数据和下载地址可能需要几分钟才能就绪。只读校验最多等待约 15 分钟，逐字节比较公开归档与原始构建产物。超时可重跑失败的校验任务，也可在 [Verify HelpfulFlow on npm](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/verify-npm.yml) 填入原发布运行的数字 ID 独立核验。若发布步骤已经成功，切勿重复上传或移动旧标签。
+
+首个 npm 正式版 `0.3.0` 由默认分支上的提交 `219d950` 发布。早期标签 `v0.3.0` 指向切换授权方式前的提交，保留作历史记录。
 
 ## 静态文档站
 

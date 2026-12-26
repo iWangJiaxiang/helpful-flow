@@ -68,9 +68,13 @@ async function compileFile(input, output) {
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, serializeFlow(flow, format.slice(1)));
   if (types) {
+    const manifest = JSON.parse(
+      await readFile(new URL("../package.json", import.meta.url), "utf8"),
+    );
+    const dslImport = JSON.stringify(`${manifest.name}/dsl`);
     await writeFile(
       types,
-      'import type { CompiledFlow } from "helpful-flow/dsl";\ndeclare const flow: CompiledFlow;\nexport default flow;\n',
+      `import type { CompiledFlow } from ${dslImport};\ndeclare const flow: CompiledFlow;\nexport default flow;\n`,
     );
   }
   console.log(`${input} → ${output} (${summary(flow)})`);
