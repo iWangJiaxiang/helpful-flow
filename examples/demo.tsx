@@ -23,7 +23,9 @@ function readLocation() {
 
 export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
   const [route, setRoute] = useState(readLocation);
-  const [english, setEnglish] = useState(false);
+  const [english, setEnglish] = useState(
+    () => new URLSearchParams(location.search).get("lang") === "en",
+  );
   const [dark, setDark] = useState(false);
   const [color, setColor] = useState(colors[0]);
   const [layout, setLayout] = useState<FlowLayout>("auto");
@@ -36,6 +38,11 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
   const current =
     flow.nodes.find((node) => node.id === route.id && !node.disabled) ?? flow.nodes[1];
   const accent = dark ? color?.dark : color?.light;
+
+  useEffect(() => {
+    document.documentElement.lang = english ? "en" : "zh-CN";
+    document.title = english ? "HelpfulFlow · Workflow demo" : "HelpfulFlow · 业务流程导航演示";
+  }, [english]);
 
   useEffect(() => {
     const update = () => setRoute(readLocation());

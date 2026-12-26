@@ -6,11 +6,15 @@ Use `HelpfulFlow` for a dialog, `InlineHelpfulFlow` for a persistent guide and `
 
 ## Try it
 
-[Open HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) to edit a diagram, or [try the purchasing demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html) to see navigation inside an application.
+[Open the live demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en) and type `stock` in the search box. Press **Enter** to open **Receive goods**, then **Ctrl K** or **⌘ K** to see the updated position. You can also [edit a diagram in Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html).
 
-Open `preview/HelpfulFlow.html` in the downloaded distribution and choose English. For the source project use Node 24, run `npm ci` and then `npm run storybook`. The first story provides live controls for layouts, colors and behavior.
+## Install
 
-Install with `npm install helpful-flow`. For a local build, run `npm pack` in the repository, then run `npm install ../helpful-flow/helpful-flow-0.3.0.tgz` in a React 18.2 or 19 app. Adjust the path to your archive.
+```sh
+npm install helpful-flow
+```
+
+Use matching React and React DOM versions (18.2 or later in the 18.x series, or 19.x). Import the CSS once and replace the sample paths below with routes from your app.
 
 ```tsx
 import { HelpfulFlow } from "helpful-flow";

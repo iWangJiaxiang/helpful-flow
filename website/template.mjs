@@ -91,7 +91,7 @@ function pager(root, page) {
 export function renderPage({ page, root, content, toc, description, version }) {
   const home = page.path === "";
   const studio = `${root}preview/HelpfulFlow-Studio.html`;
-  const demo = `${root}preview/HelpfulFlow.html`;
+  const demo = `${root}preview/HelpfulFlow.html${page.path === "en/" ? "?lang=en" : ""}`;
   const title = `${page.label} · HelpfulFlow`;
   return `<!doctype html>
 <html lang="zh-CN">

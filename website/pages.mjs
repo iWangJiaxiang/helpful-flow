@@ -44,7 +44,7 @@ export const navigation = [
   {
     title: "项目",
     pages: [
-      { source: "README.md", path: "overview/", label: "项目概览", icon: FileText },
+      { source: "README.zh-CN.md", path: "overview/", label: "项目概览", icon: FileText },
       {
         source: "docs/requirements.md",
         path: "requirements/",

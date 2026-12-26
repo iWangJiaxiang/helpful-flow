@@ -44,7 +44,8 @@ function renderMarkdown(page, markdown, root) {
     // Keep public README links portable in local previews and project subdirectories.
     if (url.startsWith(manifest.homepage)) {
       const sitePath = url.slice(manifest.homepage.length);
-      const [destination, anchor] = sitePath.split("#");
+      const [pathWithQuery, anchor] = sitePath.split("#");
+      const [destination] = pathWithQuery.split("?");
       references.push({ from: page.source, destination, anchor });
       return root + sitePath;
     }
