@@ -1,0 +1,57 @@
+name: Verify HelpfulFlow on npm
+
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Original publish.yml run ID containing the tested npm archive"
+        required: true
+        type: string
+
+permissions:
+  actions: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Download the exact archive tested by the release run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: helpful-flow-npm
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id || github.run_id }}
+      - name: Compare the registry metadata and public tarball with the release archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archives=(helpful-flow-*.tgz)
+          [[ ${#archives[@]} == 1 && -f "${archives[0]}" ]]
+          archive="${archives[0]}"
+          version=$(tar -xOf "$archive" package/package.json | jq -er 'select(.name == "helpful-flow") | .version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$archive" == "helpful-flow-$version.tgz" ]]
+          expected="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+          registry=https://registry.npmjs.org/helpful-flow
+
+          # npm may accept a release several minutes before the registry serves it.
+          deadline=$((SECONDS + 900))
+          while (( SECONDS < deadline )); do
+            if curl --fail --silent --max-time 15 "$registry/$version" -o metadata.json; then
+              integrity=$(jq -r '.dist.integrity // empty' metadata.json)
+              if [[ "$integrity" != "$expected" ]]; then
+                echo "::error::The published SHA-512 digest differs from the tested archive."
+                exit 1
+              fi
+              if curl --fail --silent --max-time 30 "$registry/-/$archive" -o registry.tgz; then
+                cmp "$archive" registry.tgz
+                echo "Verified helpful-flow@$version and the public tarball ($expected)"
+                exit 0
+              fi
+            fi
+            echo "Waiting for npm to serve helpful-flow@$version and its archive."
+            sleep 15
+          done
+          echo "::error::npm has not served the release yet. Retry only the verification job."
+          exit 1

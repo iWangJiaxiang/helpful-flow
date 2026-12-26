@@ -99,17 +99,10 @@ jobs:
       - name: Publish with npm Trusted Publishing
         if: github.event_name == 'push' || inputs.publish
         run: npm publish "helpful-flow-$VERSION.tgz" --access public --ignore-scripts --registry=https://registry.npmjs.org/
-      - name: Verify registry integrity
-        if: github.event_name == 'push' || inputs.publish
-        run: |
-          expected="sha512-$(openssl dgst -sha512 -binary "helpful-flow-$VERSION.tgz" | openssl base64 -A)"
-          for delay in 2 4 8 16 32; do
-            published=$(npm view "helpful-flow@$VERSION" dist.integrity --prefer-online --registry=https://registry.npmjs.org/ || true)
-            if [[ "$published" == "$expected" ]]; then
-              echo "Verified helpful-flow@$VERSION"
-              exit 0
-            fi
-            sleep "$delay"
-          done
-          echo "::error::Could not verify the registry archive. Check the published version before retrying."
-          exit 1
+
+  verify:
+    needs: publish
+    if: github.event_name == 'push' || inputs.publish
+    permissions:
+      actions: read
+    uses: ./.github/workflows/verify-npm.yml
