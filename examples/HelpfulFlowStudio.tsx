@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Bot,
   Braces,
   CheckCircle2,
   ChevronDown,
@@ -36,7 +37,13 @@ import {
   withStyle,
 } from "./studio/files.js";
 import { explainError, StudioLanguage, translations } from "./studio/messages.js";
-import { ExportCode, Guide, ModuleConflict, StudioDialog } from "./studio/StudioDialog.js";
+import {
+  AgentGuide,
+  ExportCode,
+  Guide,
+  ModuleConflict,
+  StudioDialog,
+} from "./studio/StudioDialog.js";
 import { asModularFlow } from "./studio/structure.js";
 import { useLanguage } from "./useLanguage.js";
 import "./workbench.css";
@@ -79,7 +86,9 @@ export function HelpfulFlowStudio() {
 
   const [active, setActive] = useState(0);
   const [tab, setTab] = useState<(typeof tabs)[number]["name"]>("appearance");
-  const [dialog, setDialog] = useState<"guide" | "code" | "editJSON" | "newFlow" | null>(null);
+  const [dialog, setDialog] = useState<"guide" | "agent" | "code" | "editJSON" | "newFlow" | null>(
+    null,
+  );
   const [incoming, setIncoming] = useState<FlowModule>();
   const [selection, setSelection] = useState<string>();
   const [zoom, setZoom] = useState(100);
@@ -264,7 +273,12 @@ export function HelpfulFlowStudio() {
               <Languages size={17} />
               <span>{languages[otherLanguage].name}</span>
             </button>
-            <button type="button" aria-label={labels.guide} onClick={() => setDialog("guide")}>
+            <button
+              type="button"
+              className="studio-guide-button"
+              aria-label={labels.guide}
+              onClick={() => setDialog("guide")}
+            >
               <BookOpen size={17} />
               <span>{labels.guide}</span>
             </button>
@@ -289,6 +303,17 @@ export function HelpfulFlowStudio() {
             >
               <Upload size={16} />
               <span>{labels.importLabel}</span>
+            </button>
+            <button
+              type="button"
+              className="studio-outline"
+              aria-label={labels.agent}
+              title={labels.agent}
+              disabled={!flow}
+              onClick={() => setDialog("agent")}
+            >
+              <Bot size={17} />
+              <span>{labels.agent}</span>
             </button>
             <button
               type="button"
@@ -561,6 +586,8 @@ export function HelpfulFlowStudio() {
               </form>
             ) : dialog === "guide" ? (
               <Guide />
+            ) : dialog === "agent" ? (
+              flow && <AgentGuide flow={flow} />
             ) : dialog === "editJSON" ? (
               editor
             ) : (

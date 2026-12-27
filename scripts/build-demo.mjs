@@ -53,6 +53,11 @@ async function renderDemo(entry, filename, title) {
 
 await renderDemo("examples/demo.tsx", "HelpfulFlow", "HelpfulFlow · Workflow demo");
 await renderDemo(
+  "examples/receiving-demo.tsx",
+  "HelpfulFlow-Agent",
+  "HelpfulFlow · Receiving demo",
+);
+await renderDemo(
   "examples/workbench.tsx",
   "HelpfulFlow-Studio",
   "HelpfulFlow Studio · Workflow editor",

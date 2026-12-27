@@ -104,6 +104,21 @@ Automatic layout measures the viewport and content. It tries horizontal, then ve
 - `zhCN` and `enUS` are built-in labels. Override individual fields with `labels` instead of mutating exports.
 - Types include `FlowTheme`, `FlowLayout`, `FlowPart`, `EdgeStyle`, `FlowLabels`, `NodeContext` and `FooterContext`.
 
+## Local agents
+
+Import these read-only functions from `helpful-flow/agent`. They use no React runtime, DOM or file system. Supply compiled workflows or the same graph data as the React components.
+
+| Function | Behavior |
+| --- | --- |
+| `getAgentContext(flow, options?)` | Accepts `title`, `nodes`, optional `edges` and `currentId`. Applies `prepareFlow` and returns an `AgentContext` |
+| `serializeAgentGuide(context, locale?)` | Returns Markdown for a local `llms.txt`. Locales starting with `zh` use Chinese labels. English is the default. Step text stays in its original language |
+
+`AgentOptions` accepts either `query` or `id`. Providing both throws a `TypeError`. A query uses `matchesNode` and also matches exact IDs and local routes. Use `id` for exact ID lookup. Omit filters or pass a blank query for all visible steps. Set `tools?: ReadonlyMap<string, AgentTool>` to associate full step IDs with a tool `name` and optional `required` input names.
+
+`AgentContext` includes `version: 1`, `title`, a visible `currentId` when available and `steps` in source order. Each `AgentStep` has immediate neighbors in `upstream` and `downstream`. Each `AgentConnection` takes its optional `condition` from the edge label. No matches produce an empty `steps` array.
+
+Only local paths, queries and fragments appear as destinations. Disabled steps keep their reason and omit `href` and `tool`. Node `data`, icons and styles stay out of the result. See [local queries, tool binding and permissions](local-agents.md).
+
 ## DSL subpaths
 
 | Import | Exports |

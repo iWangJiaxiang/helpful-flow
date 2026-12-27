@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Open **AI navigation** in Studio to look up a step by name or alias and download `llms.txt` for a local agent. The new `helpful-flow agent` command queries the same workflow. Apps can tell an agent which tools are available at each step through `helpful-flow/agent`.
+- The [receiving demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en) uses keyword search in the browser. Check an order, confirm receipt and see how the stock balance changes. You can also [give Codex its own local warehouse](local-agents.md).
+
 ## 0.3.2
 
 [npm](https://www.npmjs.com/package/helpful-flow) and [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/pkgs/npm/helpful-flow) now display the English README by default. Use the link below the title to read the Chinese guide, or open `GUIDE.zh-CN.md` in the package to read it offline. The components, CLI and workflow files work as before.

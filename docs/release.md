@@ -20,7 +20,8 @@ npm pack --dry-run
 | `npm run build` | 清理 dist，TypeScript 生成 ESM 和声明，保留客户端入口的 use client。类型错误时不输出半成品 |
 | `npm run check` | 构建库并重新生成采购示例，Biome 检查、全项目严格类型检查、CLI 验证三种源文件、严格 publint |
 | `npm run build:studio` | 生成 studio-dist。使用相对资源路径，适合静态服务器，运行 `npm run preview` 查看 |
-| `npm run demo` | 生成两份可离线使用的独立 HTML，内嵌第三方许可 |
+| `npm run demo` | 生成三份可离线使用的独立 HTML，内嵌第三方许可 |
+| `npm run demo:codex -- --locale zh` | 为 Codex 创建一份中文[模拟仓库](local-agents.md)，并打印工作目录的路径 |
 | `npm run build:docs` | 重新生成演示，再从 Markdown 静态生成页面、目录和站内搜索索引 |
 | `npm run build-storybook` | 输出 storybook-static 和供动态加载的示例文件。通过 HTTP 访问 |
 | `npm run release:check` | 依次执行检查、工作台、文档站和离线演示、静态 Storybook 和预打包 |
@@ -67,7 +68,7 @@ CI 会打开两个包，检查英文首页、中文指南和语言切换链接�
 3. 完整发版时，为已合入默认分支的目标提交推送新的稳定版标签，如 `v0.3.2`。工作流会核对标签、提交历史和包版本。标签触发 npm、GitHub Packages 和 GitHub Release。手动勾选发布仅更新两个包仓库，同一版本只选一种触发方式。
 4. `check.yml` 从同一份构建产物生成 npm 包和带作用域的 GitHub 包，在独立的 React 18.2 和 19 项目中分别安装两份归档，检查 TypeScript、SSR、CSS 和 CLI。发布任务不再编译源代码。
 5. npm 主包为 `helpful-flow`，只通过 Trusted Publishing 上传。GitHub Packages 使用 `@iwangjiaxiang/helpful-flow`，由单独任务使用 GitHub 临时颁发的 `GITHUB_TOKEN` 上传并回读。GitHub 包有独立的可见性设置，安装须有相应的读取权限。
-6. npm 校验通过后生成 [GitHub Release](https://github.com/iWangJiaxiang/helpful-flow/releases)，提供主包、静态文档压缩包、工作台和在线演示 HTML 以及 `SHA256SUMS`。将下载文件放在同一个目录，可用 `sha256sum -c SHA256SUMS` 校验。
+6. npm 校验通过后生成 [GitHub Release](https://github.com/iWangJiaxiang/helpful-flow/releases)，提供主包、静态文档压缩包、三份独立 HTML 以及 `SHA256SUMS`。将下载文件放在同一个目录，可用 `sha256sum -c SHA256SUMS` 校验。
 
 ### 校验失败时
 
@@ -77,7 +78,7 @@ npm 接收新版本后，通常还要等几分钟才能下载。CI 会在约 15 
 
 ## 静态文档站
 
-[文档首页](https://helpful-flow.jiaxiang.wang/)由 Markdown 静态生成。站内提供[在线工作台](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html)和[在线演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)，也可分别下载为独立 HTML。
+[文档首页](https://helpful-flow.jiaxiang.wang/)由 Markdown 静态生成。站内提供[在线工作台](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html)、[流程图演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html)和[采购入库演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html)，也可分别下载为独立 HTML。
 
 站点为每篇文档生成 `/en/` 和 `/zh/` 路径。无语言前缀的旧链接保留英文静态正文，并自动选择匹配的翻译。`?lang=en`、`?lang=zh` 可指定本次语言，`?lang=auto` 可按浏览器首选语言打开。语言按钮会在浏览器允许的情况下记住偏好。新语言需在 `examples/languages.json` 登记，补齐导航、Markdown、界面词条和示例。搜索索引按语言独立构建。
 

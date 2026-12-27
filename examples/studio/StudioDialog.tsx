@@ -1,7 +1,9 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { Check, Copy, Download, X } from "lucide-react";
+import { Check, Copy, Download, Play, Search, X } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import { getAgentContext, serializeAgentGuide } from "../../src/agent.js";
 import { type CompiledFlow, type FlowModule, serializeFlow } from "../../src/dsl.js";
+import { PurchaseDemo } from "../receiving/PurchaseDemo.js";
 import { download, reactExample, readStyle } from "./files.js";
 import { explainError, useStudioLabels } from "./messages.js";
 
@@ -15,6 +17,8 @@ export function StudioDialog({
   children: ReactNode;
 }) {
   const labels = useStudioLabels();
+  // The toolbar lives outside this controlled Dialog.Root, so Radix has no trigger ref.
+  const [opener] = useState(() => document.activeElement);
   return (
     <Dialog.Root
       open
@@ -24,7 +28,16 @@ export function StudioDialog({
     >
       <Dialog.Portal>
         <Dialog.Overlay className="studio-backdrop" />
-        <Dialog.Content className="studio-modal" aria-describedby={undefined}>
+        <Dialog.Content
+          className="studio-modal"
+          aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            if (opener instanceof HTMLElement && opener.isConnected) {
+              event.preventDefault();
+              opener.focus({ preventScroll: true });
+            }
+          }}
+        >
           <header>
             <Dialog.Title>{title}</Dialog.Title>
             <Dialog.Close aria-label={labels.close}>
@@ -145,6 +158,87 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
+function ExportFile({ name, code }: { name: string; code: string }) {
+  const labels = useStudioLabels();
+  return (
+    <>
+      <pre>
+        <code>{code}</code>
+      </pre>
+      <footer>
+        <code>{name}</code>
+        <button type="button" className="studio-outline" onClick={() => download(name, code)}>
+          <Download size={15} />
+          {labels.download}
+        </button>
+        <CopyButton text={code} />
+      </footer>
+    </>
+  );
+}
+
+export function AgentGuide({ flow }: { flow: CompiledFlow }) {
+  const labels = useStudioLabels();
+  const [demoOpen, setDemoOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const [query, setQuery] = useState("");
+  const context = getAgentContext(flow, searching ? { query } : {});
+  const count = context.steps.length;
+  return (
+    <>
+      <div className="studio-segment">
+        <button type="button" aria-pressed={!searching} onClick={() => setSearching(false)}>
+          {labels.agentIndex} · llms.txt
+        </button>
+        <button type="button" aria-pressed={searching} onClick={() => setSearching(true)}>
+          {labels.agentQuery} · JSON
+        </button>
+        <Dialog.Root open={demoOpen} onOpenChange={setDemoOpen}>
+          <Dialog.Trigger className="studio-agent-demo">
+            <Play size={13} />
+            {labels.agentDemo}
+          </Dialog.Trigger>
+          <Dialog.Portal>
+            {/* Give the full-screen demo its own scroll scope inside the Studio dialog. */}
+            <Dialog.Overlay />
+            <Dialog.Content className="receive-fullscreen" aria-describedby={undefined}>
+              <Dialog.Title className="helpful-flow-sr">{labels.agentDemo}</Dialog.Title>
+              <PurchaseDemo
+                language={labels.locale === "zh-CN" ? "zh" : "en"}
+                onClose={() => setDemoOpen(false)}
+              />
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
+      </div>
+      {searching ? (
+        <label className="studio-agent-search">
+          <Search size={16} />
+          <input
+            type="search"
+            aria-label={labels.agentSearch}
+            placeholder={labels.agentSearch}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <span role="status">{count ? `${labels.agentResults} ${count}` : labels.agentEmpty}</span>
+        </label>
+      ) : (
+        <p className="studio-agent-hint">{labels.agentHint}</p>
+      )}
+      <ExportFile
+        key={searching ? `query-${query}` : "index"}
+        name={searching ? "workflow.agent.json" : "llms.txt"}
+        code={
+          searching
+            ? `${JSON.stringify(context, null, 2)}\n`
+            : serializeAgentGuide(context, labels.locale)
+        }
+      />
+    </>
+  );
+}
+
 export function ExportCode({ flow, source }: { flow: CompiledFlow; source: string }) {
   const labels = useStudioLabels();
   const files = {
@@ -158,7 +252,6 @@ export function ExportCode({ flow, source }: { flow: CompiledFlow; source: strin
     },
   };
   const [tab, setTab] = useState<keyof typeof files>("dialog");
-  const { name, code } = files[tab];
   return (
     <>
       <div className="studio-segment">
@@ -168,17 +261,7 @@ export function ExportCode({ flow, source }: { flow: CompiledFlow; source: strin
           </button>
         ))}
       </div>
-      <pre>
-        <code>{code}</code>
-      </pre>
-      <footer>
-        <code>{name}</code>
-        <button type="button" className="studio-outline" onClick={() => download(name, code)}>
-          <Download size={15} />
-          {labels.download}
-        </button>
-        <CopyButton key={tab} text={code} />
-      </footer>
+      <ExportFile key={tab} {...files[tab]} />
     </>
   );
 }
@@ -202,6 +285,8 @@ export function Guide() {
       <p>{labels.verifyBody}</p>
       <pre>npx --no-install helpful-flow check workflow.flow.json</pre>
       <p>{labels.local}</p>
+      <h3>{labels.agentHelp}</h3>
+      <p>{labels.agentBody}</p>
     </article>
   );
 }

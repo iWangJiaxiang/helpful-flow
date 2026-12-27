@@ -176,17 +176,17 @@ await mkdir(join(output, "assets"), { recursive: true });
 for (const file of ["website/docs.css", "website/client.js", "examples/helpful-flow.svg"]) {
   await cp(file, join(output, "assets", posix.basename(file)));
 }
+const demos = ["HelpfulFlow.html", "HelpfulFlow-Studio.html", "HelpfulFlow-Agent.html"];
 for (const directory of ["docs/assets", "examples/dsl", "schema", "preview"]) {
   const extension =
     directory === "preview" ? ".html" : directory === "docs/assets" ? ".png" : ".json";
   for (const file of await readdir(directory)) {
     if (extname(file) !== extension) continue;
-    if (directory === "preview" && !["HelpfulFlow.html", "HelpfulFlow-Studio.html"].includes(file))
-      continue;
+    if (directory === "preview" && !demos.includes(file)) continue;
     await cp(join(directory, file), join(output, directory, file));
   }
 }
-for (const demo of ["HelpfulFlow.html", "HelpfulFlow-Studio.html"]) {
+for (const demo of demos) {
   await readFile(join(output, "preview", demo));
 }
 await build({

@@ -1,5 +1,5 @@
 import { type FlowAppearance, flowSymbols, flowTones } from "./appearance.js";
-import { sequenceEdges } from "./model.js";
+import { isLocalHref, sequenceEdges } from "./model.js";
 import type { EdgeStyle, FlowEdge, FlowLayout, FlowNode, FlowTheme } from "./types.js";
 
 export type FlowStep = Pick<
@@ -142,7 +142,7 @@ function readStep(value: unknown, path: string): FlowStep {
   };
   if ("href" in step) {
     const href = readText(step.href, `${path}.href`, 1024);
-    if (!/^(?:\/(?!\/)|[?#])/.test(href) || /[\\\s\p{Cc}]/u.test(href)) {
+    if (!isLocalHref(href)) {
       throw new FlowDslError("LINK", `${path}.href`, "Use a local /path, ?query or #fragment.");
     }
     node.href = href;

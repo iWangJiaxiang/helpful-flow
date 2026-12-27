@@ -104,6 +104,21 @@ import "helpful-flow/styles.css";
 - `zhCN` 和 `enUS` 是内置的中英文文案。用 `labels` 修改当前组件的文字，其他流程图仍沿用默认值。
 - 类型还包括 `FlowTheme`、`FlowLayout`、`FlowPart`、`EdgeStyle`、`FlowLabels`、`NodeContext` 和 `FooterContext`。
 
+## 本地智能体
+
+从 `helpful-flow/agent` 导入只读函数，无需加载 React、DOM 或文件系统。支持编译后的流程和已有组件的流程数据。
+
+| 函数 | 用法 |
+| --- | --- |
+| `getAgentContext(flow, options?)` | 输入 `title`、`nodes`、可选的 `edges` 和 `currentId`。复用 `prepareFlow`，返回 `AgentContext` |
+| `serializeAgentGuide(context, locale?)` | 将查询结果转为 Markdown 字符串，适合写入 `llms.txt`。以 `zh` 开头的语言用中文提示，其余默认英文。步骤内容保留原文 |
+
+`AgentOptions` 可以带 `query` 或 `id`，同时指定会抛出 `TypeError`。`query` 使用 `matchesNode`，还会匹配完整 ID 和站内地址。用 `id` 精确查找一个步骤。省略筛选或搜索词为空时返回全部可见步骤。`tools?: ReadonlyMap<string, AgentTool>` 按完整 ID 关联工具名 `name` 和可选的必填参数名列表 `required`。
+
+`AgentContext` 包含 `version: 1`、`title`、可见的 `currentId`（若有）和按原顺序排列的 `steps`。每个 `AgentStep` 的 `upstream`、`downstream` 只列出直接相邻的步骤。每条 `AgentConnection` 的 `condition` 来自连线标签。无匹配时 `steps` 为空。
+
+只返回站内路径、查询或锚点。禁用项省略 `href` 和 `tool`，保留 `disabled` 和原因。节点的 `data`、图标和样式不进入结果。[本地查询、工具绑定和权限示例](local-agents.md)
+
 ## DSL 子路径
 
 | 入口 | 对外 API |

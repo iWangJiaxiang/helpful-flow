@@ -1,7 +1,7 @@
 {
   "name": "helpful-flow",
   "version": "0.3.2",
-  "description": "Searchable React flowcharts for user onboarding and in-app navigation. Show users where they are and let them click or search for the next step.",
+  "description": "Searchable React flowcharts for onboarding and in-app navigation. Local AI agents can use the same map to find pages, steps and branch conditions.",
   "license": "MIT",
   "keywords": [
     "react",
@@ -19,7 +19,9 @@
     "accessibility",
     "visual-editor",
     "json-schema",
-    "vibe-coding"
+    "vibe-coding",
+    "ai-agents",
+    "llms-txt"
   ],
   "type": "module",
   "main": "./dist/index.js",
@@ -39,6 +41,11 @@
       "types": "./dist/dsl.d.ts",
       "import": "./dist/dsl.js",
       "default": "./dist/dsl.js"
+    },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "import": "./dist/agent.js",
+      "default": "./dist/agent.js"
     },
     "./remote": {
       "types": "./dist/RemoteHelpfulFlow.d.ts",
@@ -69,6 +76,7 @@
     "bin",
     "schema",
     "examples/dsl/*.json",
+    "examples/generated/llms.txt",
     "styles",
     "Agent.md"
   ],
@@ -83,9 +91,10 @@
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build",
     "demo": "node scripts/build-demo.mjs",
+    "demo:codex": "node scripts/build-codex-demo.mjs",
     "check": "npm run compile:example && npm run lint && npm run typecheck && node bin/helpful-flow.mjs check examples/dsl/purchase.flow.json examples/dsl/publishing.flow.json examples/dsl/creation.flow.json examples/dsl/forest.appearance.json examples/dsl/archive.module.json && publint --strict",
     "prepack": "npm run build",
-    "compile:example": "npm run build && node bin/helpful-flow.mjs compile examples/dsl/purchase.flow.json -o examples/generated/purchase.ts",
+    "compile:example": "npm run build && node bin/helpful-flow.mjs compile examples/dsl/purchase.flow.json -o examples/generated/purchase.ts && node bin/helpful-flow.mjs agent examples/dsl/purchase.flow.json --locale zh -o examples/generated/llms.txt",
     "prestorybook": "npm run compile:example",
     "prebuild-storybook": "npm run compile:example",
     "dev": "vite",

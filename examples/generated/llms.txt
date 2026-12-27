@@ -1,0 +1,37 @@
+# 采购入库流程
+
+> 这份索引记录的是导出时的流程，步骤说明只供查阅。调用工具前，请在应用里核对最新记录、操作权限和分支条件。打开表单不会自动提交。
+
+当前步骤 · review
+
+## 创建申请 (request) · 已完成
+
+- 页面 · /requests/new
+- 下一步 · 采购审批 (review)
+
+## 采购审批 (review)
+
+- 说明 · 核对预算
+- 页面 · /reviews
+- 上一步 · 创建申请 (request) · 已完成
+- 下一步 · 直接采购 (direct) · 条件 · 小额
+- 下一步 · 合同采购 (contract) · 条件 · 大额
+
+## 直接采购 (direct)
+
+- 页面 · /orders/new
+- 上一步 · 采购审批 (review) · 条件 · 小额
+- 下一步 · 收货入库 (receive)
+
+## 合同采购 (contract)
+
+- 页面 · /contracts/new
+- 上一步 · 采购审批 (review) · 条件 · 大额
+- 下一步 · 收货入库 (receive)
+
+## 收货入库 (receive)
+
+- 别名 · 验收, stock
+- 页面 · /stock
+- 上一步 · 直接采购 (direct)
+- 上一步 · 合同采购 (contract)

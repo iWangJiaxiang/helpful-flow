@@ -17,13 +17,14 @@
 - `src/layout.ts` 用 Dagre 排列，`src/FlowCanvas.tsx` 测量真实内容。窄屏先纵排，再退回带前序信息的清单。条件、状态和方向必须能被读屏器理解，不能只用颜色表达。
 - `src/types.ts` 和 `src/styles.ts` 管理公开属性与部位。只在组件根及其子树应用样式，保持触发器、遮罩和面板的主题一致。增加词条同时更新中英文。UI 框架、图标库和路由器由应用选择。
 - `src/dsl.ts` 是工作台、远程加载与 CLI 共用的检查器。配置只含数据。修改协议时同步 Schema、错误路径、[DSL 说明](docs/DSL.md)、样例和导出结果。保持 v1 和已有扁平步骤兼容。`/dsl` 不加载 React、DOM 或 Node 文件系统。
+- `src/agent.ts` 提供[本地助手查询](docs/local-agents.md)。工具名由应用提供。浏览器里的采购入库演示和独立的 Codex 工作区共用同一份采购流程。
 - 应用决定跳到哪一页、谁有权限、怎么提交、什么时候提醒保存草稿，以及哪一步已经完成。对 AI 或接口提供的流程，先检查格式，再按 ID 查应用里的路由表。预览时留在工作台。服务端检查每次请求的权限。
 
 ## 开发与交付
 
 使用 Node 24 和 npm 11。运行 `npm ci` 后，用 `npm run dev` 开发工作台，`npm run storybook` 查看组件。优先复用已有代码，变量名写清用途，分支保持简单。只在需要时增加封装和测试。改动写在源文件里，再重新构建 dist、网站和示例。
 
-文档正文由 Markdown 维护，站点生成器和界面在 `website/`。用 `npm run build:docs` 同步生成文档与两份离线演示，`npm run preview:docs` 查看产物。新增文档时同步维护英文与中文 Markdown、导航和搜索索引。站点、演示和工作台共用 `examples/language.ts` 识别语言，缺少翻译时显示英文。保留手动切换和原有深层链接，切换语言时不能损坏用户草稿。`master` 推送后由 `pages.yml` 将 `docs-dist/` 部署到 GitHub Pages。保留工作台和业务演示，不上传 PDF 或打印版文档。
+文档正文由 Markdown 维护，站点生成器和界面在 `website/`。用 `npm run build:docs` 同步生成文档和三份离线 HTML，`npm run preview:docs` 查看产物。新增文档时同步维护英文与中文 Markdown、导航和搜索索引。站点、演示和工作台共用 `examples/language.ts` 识别语言，缺少翻译时显示英文。保留手动切换和原有深层链接，切换语言时不能损坏用户草稿。`master` 推送后由 `pages.yml` 将 `docs-dist/` 部署到 GitHub Pages。保留工作台和业务演示，不上传 PDF 或打印版文档。
 
 1. 修改公开行为时更新 [API](docs/API.md)、示例和变更记录。流程或主题的例子要能导入、编辑、预览、导出，再由同一套编译器读回源文件。
 2. 执行 `npm run check`。界面变更用 320、390、1024、1440 像素检查分支、长文本、深色和键盘路径，核对搜索、禁用、取消和焦点恢复。

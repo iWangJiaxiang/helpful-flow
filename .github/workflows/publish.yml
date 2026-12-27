@@ -194,7 +194,7 @@ jobs:
           grep -q '[^[:space:]]' notes.md
           (cd docs-dist && zip -qr "../assets/HelpfulFlow-docs-$VERSION.zip" .)
           cd assets
-          sha256sum "helpful-flow-$VERSION.tgz" "HelpfulFlow-docs-$VERSION.zip" HelpfulFlow.html HelpfulFlow-Studio.html > SHA256SUMS
+          sha256sum "helpful-flow-$VERSION.tgz" "HelpfulFlow-docs-$VERSION.zip" HelpfulFlow.html HelpfulFlow-Studio.html HelpfulFlow-Agent.html > SHA256SUMS
       - name: Create a GitHub Release for the verified tag
         env:
           GH_TOKEN: ${{ github.token }}

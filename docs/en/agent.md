@@ -17,6 +17,7 @@ Use `helpful-flow` for npm and the CLI. Import `HelpfulFlow` for a dialog or `In
 - `layout.ts` uses Dagre. `FlowCanvas.tsx` measures the rendered text. Narrow screens can use a list with incoming relationships. Include textual state and direction for screen readers.
 - `types.ts` and `styles.ts` define public props and styles. Scope styles to the component and its descendants. Preserve a consistent theme across trigger, overlay and panel.
 - `dsl.ts` validates Studio, CLI and remote input. Update the schema, error paths, [specification](DSL.md), fixtures and output together. Keep v1 compatibility and a React-free DSL entry.
+- `src/agent.ts` provides [local agent queries](local-agents.md). Keep tool names in the host app. The three offline HTML files and the separate Codex workspace share the same sample workflows.
 - For AI or remote input, validate the file and look up step IDs in the app’s route table. Keep previews inside Studio. Check permissions on the server for each request.
 
 ## Development and delivery

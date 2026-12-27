@@ -49,7 +49,7 @@ You can also close the map with the close button, by clicking outside the dialog
 
 **Why do I see a list?** Clear your search. If you see the **Diagram** button, choose it to switch back. If the button is missing, try widening the window. Steps without any links always appear in a list.
 
-**Can I use the demo offline?** In the docs, choose **Download demo** or **Download Studio** under **Offline copies**. Open the saved HTML file in your browser.
+**Can I use the demo offline?** Under **Offline copies**, download the demo, Studio or the [receiving demo](local-agents.md). Open the saved HTML file in your browser.
 
 **How do I change languages?** Use the language button at the top of the page or in the demo dialog’s footer. Your steps and notes stay as you wrote them.
 

@@ -127,6 +127,8 @@ export function PublishingFlow() {
 
 `helpful-flow check` 可以一次检查多个文件，按 `.flow.json`、`.module.json`、`.appearance.json` 后缀识别流程、模块和样式，逐个报告文件名和错误。
 
+`helpful-flow agent flows/publishing.flow.json --id proof` 用同一份源文件查询「编辑校对」的前后步骤，也可以导出 [本地智能体索引](local-agents.md)。导出的索引和查询结果只供读取，保留源文件用于编辑。
+
 `helpful-flow compile` 每次编译一份完整流程。用 `-o` 或 `--out` 指定输出文件，CLI 会创建所需的目录。给输出文件用上表里的后缀，源文件的三种后缀留给工作台和 `check`。
 
 编译成功会覆盖已有的目标文件和类型声明。写入前，CLI 会检查路径，遇到目录、悬空的软链接、指向输入文件的路径或指向同一文件的两个输出时会停止。
