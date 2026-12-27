@@ -173,7 +173,12 @@ function renderMarkdown({ page, markdown, root, labels, exampleCode, searchIndex
 
 await rm(output, { recursive: true, force: true });
 await mkdir(join(output, "assets"), { recursive: true });
-for (const file of ["website/docs.css", "website/client.js", "examples/helpful-flow.svg"]) {
+for (const file of [
+  "website/docs.css",
+  "website/client.js",
+  "website/codex-receiving.mp4",
+  "examples/helpful-flow.svg",
+]) {
   await cp(file, join(output, "assets", posix.basename(file)));
 }
 const demos = ["HelpfulFlow.html", "HelpfulFlow-Studio.html", "HelpfulFlow-Agent.html"];

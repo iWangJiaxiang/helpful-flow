@@ -1,0 +1,78 @@
+{
+  "prompt": "The only request, translated from Chinese",
+  "translation": "The 12 boxes for PO-1024 have arrived. Please check them in and record the receipt.",
+  "video": "Original video · 39s · 中文",
+  "download": "Download log",
+  "play": "Play",
+  "pause": "Pause",
+  "restart": "Replay",
+  "previous": "Previous step",
+  "next": "Next step",
+  "choose": "Go to a step",
+  "start": "Session setup",
+  "file": "File read",
+  "call": "App call",
+  "reply": "Saved reply",
+  "receipt": "Download receipt",
+  "compare": "Try the same search today",
+  "empty": "No matching steps",
+  "note": "This replay slows down the recorded events. Times are in UTC. The original files and results are in Chinese. Playback never changes stock.",
+  "steps": [
+    {
+      "title": "One request in a fresh Codex session",
+      "body": "The new Codex sub-session had no previous conversation, no follow-up hints and no AGENTS.md telling it where to start. The local warehouse used sample data."
+    },
+    {
+      "title": "Codex found the workflow catalog",
+      "body": "After listing the workspace, Codex read llms.txt. It listed three workflows for writing, purchasing and publishing, plus a command for finding the steps before and after a task."
+    },
+    {
+      "title": "It opened the purchasing workflow",
+      "body": "Of the three maps, Codex read only the purchasing guide. It lists 验收 (check in) and 货到了 (goods arrived) as aliases for Receive goods. The step ID is receive and the page is /stock."
+    },
+    {
+      "title": "The first search returned no matches",
+      "body": "The map listed 验收 and 入库 separately. At the time, searching for 验收入库 required those four characters to appear together. Try the same phrase below with the current search."
+    },
+    {
+      "title": "The step ID revealed both routes",
+      "body": "Without another prompt, Codex tried receive. Direct and contract orders both lead to Receive goods. The next step, Inventory, tells the agent where to verify the balance."
+    },
+    {
+      "title": "This order required a contract",
+      "body": "The ¥18,600 total exceeded the ¥10,000 threshold. The order was approved, listed contract HT-0618 and was still awaiting delivery."
+    },
+    {
+      "title": "The warehouse expected 12 boxes",
+      "body": "The receipt form listed 12 boxes of wireless keyboards for East China Warehouse No. 1. That matched the user’s count. The SKU was KB-80 and the warehouse still had 36 boxes."
+    },
+    {
+      "title": "Had anyone received this order yet?",
+      "body": "The app reported that no receipt existed. That agreed with the order status. Codex would check the same order number again after posting."
+    },
+    {
+      "title": "The ledger showed 36 boxes",
+      "body": "Codex looked up KB-80 in Inventory. The balance matched the receipt form. With 12 more boxes due, the new balance should be 48."
+    },
+    {
+      "title": "The warehouse issued receipt RK-1024",
+      "body": "Codex submitted the order number and box count. The warehouse saved one receipt with the balances before and after delivery. Only this call changed stock."
+    },
+    {
+      "title": "The receipt was on file",
+      "body": "This time PO-1024 returned receipt RK-1024. The SKU, box count and stock balances matched the posting result."
+    },
+    {
+      "title": "Stock went up by 12 boxes",
+      "body": "Codex looked up KB-80 again. The warehouse balance had risen from 36 to 48 boxes."
+    },
+    {
+      "title": "The order showed the delivery too",
+      "body": "The last lookup went back to the purchase order. The received flag had changed from false to true."
+    },
+    {
+      "title": "Codex sent back the receipt",
+      "body": "The reply confirmed 12 boxes of wireless keyboards at East China Warehouse No. 1, a new balance of 48 and a received order. We checked a copy of the ledger afterward. Only one receipt was posted."
+    }
+  ]
+}

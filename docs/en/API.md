@@ -100,7 +100,8 @@ Automatic layout measures the viewport and content. It tries horizontal, then ve
 ## Utilities
 
 - `prepareFlow(nodes, edges?)` returns visible nodes and edges. Duplicate and blank IDs throw. Missing endpoints are ignored.
-- `matchesNode(node, query)` lowercases and normalizes text with NFKC. Every whitespace-separated term must match the name, description or aliases.
+- `matchesNode(node, query)` applies NFKC normalization and lowercases the name, description and aliases. Every whitespace-separated term must match the same step. Each term is tried literally first. If that fails, a joined term such as `manualedit` can match “manual” in the aliases and “edit” in **Edit by hand**.
+- A split must cover the whole term in at least two parts, each at least two Unicode characters long. Han, kana and Hangul can match continuous fragments. Other scripts require whole words for this fallback. No characters are dropped and no words are borrowed from other steps. Only alphanumeric terms up to 64 UTF-16 code units after normalization are split. Literal matching has no such limit.
 - `zhCN` and `enUS` are built-in labels. Override individual fields with `labels` instead of mutating exports.
 - Types include `FlowTheme`, `FlowLayout`, `FlowPart`, `EdgeStyle`, `FlowLabels`, `NodeContext` and `FooterContext`.
 

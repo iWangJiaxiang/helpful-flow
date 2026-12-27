@@ -3,7 +3,8 @@
 ## 未发布
 
 - 在工作台打开「AI 导航」，可以按名称或别名查询步骤，也可以下载 `llms.txt` 供本地助手查阅。命令行新增 `helpful-flow agent`。应用可以通过 `helpful-flow/agent` 告诉助手每一步有哪些工具可用。
-- 新增[采购入库演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh)。浏览器用关键词查找收货页面，你可以核对订单、确认入库，再看库存变化。想用 Codex 操作模拟仓库，请看[本地运行示例](docs/local-agents.md)。
+- [采购入库演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh)可以自己试一单，也可以[看 Codex 实录](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh&mode=codex)。新会话从一句话找到流程，提交一次入库，再核对回执和库存。用 `npm run demo:codex -- --locale zh --no-instructions` 可以生成同样不含 `AGENTS.md` 的[模拟仓库](docs/local-agents.md)。
+- 流程图、工作台、命令行和本地助手共用的搜索支持连写。输入「验收入库」可以同时匹配「验收」这个别名和「收货入库」里的「入库」。
 
 ## 0.3.2
 

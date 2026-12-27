@@ -6,28 +6,23 @@ import {
   CheckCircle2,
   ChevronRight,
   CircleAlert,
-  ClipboardCheck,
-  FileCode2,
-  FilePlus2,
-  FileSignature,
+  Clapperboard,
   Languages,
   ListTree,
   PackageCheck,
   RotateCcw,
   Send,
-  ShoppingCart,
   Store,
   UserRound,
-  Warehouse as WarehouseIcon,
-  Workflow,
   X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type AgentContext, getAgentContext, serializeAgentGuide } from "../../src/agent.js";
-import { InlineHelpfulFlow } from "../../src/index.js";
 import type { Language } from "../language.js";
 import { checkRoute, matchRequest, type RequestMatch, receivingFlow, tools } from "./agent.js";
+import { CodexReplay } from "./CodexReplay.js";
 import en from "./en.json";
+import { PurchaseMap } from "./PurchaseMap.js";
 import {
   createWarehouse,
   type Order,
@@ -38,6 +33,7 @@ import {
 } from "./warehouse.js";
 import zh from "./zh.json";
 import "./purchase.css";
+import "./replay.css";
 
 type Phase =
   | "idle"
@@ -69,15 +65,6 @@ interface DemoProps {
   onClose?: () => void;
 }
 
-const icons: Record<string, typeof Bot> = {
-  request: FilePlus2,
-  review: ClipboardCheck,
-  direct: ShoppingCart,
-  contract: FileSignature,
-  receive: PackageCheck,
-  inventory: WarehouseIcon,
-};
-
 function sample(order: Order, labels: typeof en) {
   return order.id + labels.prompt.replace("{count}", String(order.boxes));
 }
@@ -98,6 +85,9 @@ function ReceivingSession({
   const context = useMemo(() => getAgentContext(flow, { tools }), [flow]);
   const review = useMemo(() => getAgentContext(flow, { id: "review", tools }), [flow]);
   const step = (id: string) => context.steps.find((item) => item.id === id);
+  const [watching, setWatching] = useState(
+    () => !!onLanguageChange && new URLSearchParams(location.search).get("mode") === "codex",
+  );
   const [warehouse] = useState(createWarehouse);
   const [message, setMessage] = useState(() => sample(orders[0], labels));
   const [phase, setPhase] = useState<Phase>("idle");
@@ -118,6 +108,15 @@ function ReceivingSession({
   const record = useCallback((name: string, input: object, result: unknown) => {
     setCalls((previous) => [...previous, { name, input, result }]);
   }, []);
+
+  function switchView(replay: boolean) {
+    setWatching(replay);
+    if (!onLanguageChange || location.protocol === "file:") return;
+    const url = new URL(location.href);
+    if (replay) url.searchParams.set("mode", "codex");
+    else url.searchParams.delete("mode");
+    history.replaceState(history.state, "", url);
+  }
 
   function start(text: string) {
     const match = matchRequest(text, flow);
@@ -171,10 +170,10 @@ function ReceivingSession({
 
   // Reveal one real lookup at a time. Opening the inspector pauses the walkthrough.
   useEffect(() => {
-    if (!running || inspector) return;
+    if (!running || inspector || watching) return;
     const timer = window.setTimeout(advance, 1800);
     return () => window.clearTimeout(timer);
-  }, [running, inspector, advance]);
+  }, [running, inspector, watching, advance]);
 
   useEffect(() => {
     if (phase === "draft" || phase === "choose" || phase === "done") {
@@ -280,6 +279,16 @@ function ReceivingSession({
         <div className="receive-width">
           <span className="receive-brand">HelpfulFlow</span>
           <h1>{labels.title}</h1>
+          <fieldset className="receive-modes" aria-label={labels.title}>
+            <button type="button" aria-pressed={!watching} onClick={() => switchView(false)}>
+              <Store size={15} />
+              {labels.interactive}
+            </button>
+            <button type="button" aria-pressed={watching} onClick={() => switchView(true)}>
+              <Clapperboard size={15} />
+              {labels.replay}
+            </button>
+          </fieldset>
           <span className="receive-local">{labels.offline}</span>
           {onLanguageChange && (
             <button
@@ -297,10 +306,12 @@ function ReceivingSession({
               <span>{language === "zh" ? "English" : "中文"}</span>
             </button>
           )}
-          <button type="button" onClick={onReset} aria-label={labels.reset} title={labels.reset}>
-            <RotateCcw size={15} />
-            <span>{labels.reset}</span>
-          </button>
+          {!watching && (
+            <button type="button" onClick={onReset} aria-label={labels.reset} title={labels.reset}>
+              <RotateCcw size={15} />
+              <span>{labels.reset}</span>
+            </button>
+          )}
           {onClose && (
             <button type="button" onClick={onClose} aria-label={labels.close}>
               <X size={20} />
@@ -308,63 +319,23 @@ function ReceivingSession({
           )}
         </div>
       </header>
-      <div className="receive-width receive-workspace">
-        <section className="receive-panel receive-map">
-          <header>
-            <h2>
-              <Workflow size={18} />
-              {labels.flow}
-            </h2>
-            <span className="receive-tip">{labels.footer}</span>
-            <button type="button" onClick={() => setInspector("guide")}>
-              <FileCode2 size={16} />
-              llms.txt
-            </button>
-          </header>
-          <InlineHelpfulFlow
-            title={flow.title}
-            locale={language}
-            nodes={flow.nodes.map(({ id, label }) => ({ id, label }))}
-            edges={flow.edges}
-            currentId={focus}
-            showHeader={false}
-            searchable={false}
-            density="compact"
-            layout="horizontal"
-            tokens={{
-              accent: "#d95321",
-              edge: "var(--map-line)",
-              grid: "var(--map-grid)",
-              background: "var(--map-paper)",
-              surface: "var(--paper)",
-              muted: "var(--quiet)",
-              border: "var(--line)",
-            }}
-            renderFooter={() => null}
-            onSelect={(node) => setInspector(node.id)}
-            renderNode={({ node, current }) => {
-              const Icon = icons[node.id] ?? Workflow;
-              const visited = completed.has(node.id);
-              return (
-                <span
-                  className="receive-node"
-                  data-visited={visited}
-                  data-selected={current}
-                  data-neighbor={neighbors.has(node.id)}
-                >
-                  <i>
-                    <Icon size={19} />
-                  </i>
-                  <span>
-                    {node.label}
-                    <code>{node.id}</code>
-                  </span>
-                  {visited && <Check size={15} aria-label={labels.branch} />}
-                </span>
-              );
-            }}
-          />
-        </section>
+      {watching && (
+        <CodexReplay
+          language={language}
+          flow={flow}
+          onInspect={setInspector}
+          inspecting={!!inspector}
+        />
+      )}
+      <div hidden={watching} className="receive-width receive-workspace">
+        <PurchaseMap
+          language={language}
+          flow={flow}
+          focus={focus}
+          completed={completed}
+          neighbors={neighbors}
+          onInspect={setInspector}
+        />
 
         <section className="receive-panel receive-agent">
           <header>

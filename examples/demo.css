@@ -127,6 +127,12 @@ body {
   text-decoration: none;
   white-space: nowrap;
 }
+.demo nav .demo-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
 .demo nav a[aria-current],
 .demo nav a:hover {
   color: var(--brand);

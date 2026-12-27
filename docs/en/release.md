@@ -16,7 +16,7 @@ npm audit
 | `npm run check` | Rebuilt example, lint, strict types, CLI validation and strict publint |
 | `npm run build:studio` | Studio in studio-dist with relative assets. Inspect with `npm run preview` |
 | `npm run demo` | Three self-contained HTML files with bundled notices |
-| `npm run demo:codex -- --locale en` | A fresh English [sample warehouse](local-agents.md) for Codex. The command prints the workspace path. |
+| `npm run demo:codex -- --locale en` | A fresh English [sample warehouse](local-agents.md) for Codex. The command prints the workspace path. Add `--no-instructions` to omit `AGENTS.md`. |
 | `npm run build:docs` | Standalone demos and localized static pages with search indexes |
 | `npm run build-storybook` | Static Storybook and example fixtures |
 | `npm run release:check` | All checks, Studio, documentation, Storybook and a pack rehearsal |

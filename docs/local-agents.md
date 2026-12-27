@@ -4,9 +4,42 @@
 
 助手也需要分清这两件事。HelpfulFlow 把页面名称、常用叫法和前后步骤放在同一张图里。助手从图上查到「验收」对应的是 `/stock`。至于这张单现在能不能收货，要问采购系统。
 
+## 看一次全新的 Codex 会话
+
+[打开 Codex 实录](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh&mode=codex) · [原速视频，39 秒](https://helpful-flow.jiaxiang.wang/assets/codex-receiving.mp4)
+
+> PO-1024 的 12 箱货到了，帮我验收入库。
+
+这是我们发给新会话的全部内容。这个 Codex 子会话没有继承之前的对话。工作区里有一套模拟采购系统、一份流程目录和三张图，回执目录是空的。我们特意没放入示例自带的 `AGENTS.md`，因为它会告诉 Codex 从哪儿开始。
+
+Codex 列出了工作区的文件，读了 `llms.txt`，接着从内容创作、采购入库和内容发布三张图里选了 `flows/purchase.md`。它第一次搜「验收入库」时，系统返回了空列表。图上有「验收」这个别名，步骤名里也有「入库」，当时的搜索却要求这四个字连在一起出现。
+
+我们没有再发消息。Codex 改用图上的步骤编号 `receive`，查到直接采购和合同采购都能走到收货入库。要知道这张单走的是哪条路，还得查采购单。收货完成后，它又去库存台账核对了数量。
+
+| 采购系统收到的操作 | 当时返回的结果 |
+| --- | --- |
+| `find 验收入库` | 空列表 `[]` |
+| `find receive` | 直接采购和合同采购都通往收货入库，下一步是库存台账 |
+| `get_purchase_order PO-1024` | 审批已通过，金额 18,600 元，合同 HT-0618，尚未收货 |
+| `open_receipt PO-1024` | 华东一号仓应收 12 箱无线键盘，商品编号 KB-80 |
+| `get_receipt PO-1024` | 还没有回执，和采购单的状态一致 |
+| `read_stock KB-80` | 库存 36 箱 |
+| `create_receipt PO-1024 12 --confirm` | 生成入库单 RK-1024，这是唯一一次提交 |
+| `get_receipt PO-1024` | 查回同一张入库单，实收 12 箱 |
+| `read_stock KB-80` | 库存 48 箱 |
+| `get_purchase_order PO-1024` | 收货标记 `received` 已变为 `true` |
+
+点 **下载记录** 可以核对请求、读过的两份流程资料、十次调用和回复。视频按当时的文件访问和应用日志还原操作顺序，结尾附上回复。网页把连续发生的操作放慢，方便逐步看。演示不会重新调用 Codex，也不会改动库存。
+
+### 现在再搜「验收入库」
+
+实录第 4 步保留了当时的空列表。旁边的搜索框用当前版本查同一张中文采购图，现在可以直接找到「收货入库」。还可以试试「合同采购」或一个图里没有的词。
+
+这个改动也适用于别的流程。例如，打开工作台的「AI 内容创作」，在 **AI 导航 → 查询步骤** 里输入「人工编辑」。「人工」是别名，「编辑」来自步骤名「手动编辑」。搜索会要求同一个步骤能解释整个查询。如果两个词各在不同的步骤上，就不会把它们拼到一起。
+
 ## 先在浏览器里试一单
 
-[打开采购入库演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh)，或在工作台选择 **AI 导航 → 采购入库演示**。这里有三张虚构的采购单，浏览器用关键词识别请求，无需登录，也不会连接大模型。你在工作台里编辑的流程不会受影响。
+[打开采购入库演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh)，或在工作台选择 **AI 导航 → 采购入库演示**，点 **自己试一单**。这里有三张虚构的采购单，浏览器用关键词识别请求，无需登录，也不会连接大模型。你在工作台里编辑的流程不会受影响。
 
 点 **发送**，看看示例里的 12 箱无线键盘怎样入库。收货前有两条路，直接采购和合同采购都能走到「收货入库」。这张单的金额是 18,600 元，超过示例规定的 10,000 元门槛，所以还要查合同。系统显示采购已获批，合同号是 HT-0618。
 
@@ -25,38 +58,25 @@
 
 ## 用 Codex 操作模拟仓库
 
-想让 Codex 自己读图、选命令，可以在本地生成一份独立的示例。浏览器演示和这个示例共用采购流程和库存规则。区别在于，这里由 Codex 理解用户说的话，仓库程序只接受单号、箱数等明确的参数。
-
-在 [HelpfulFlow 源码仓库](https://github.com/iWangJiaxiang/helpful-flow)根目录使用 Node.js 24 和 npm 11。首次使用先运行 `npm ci`。下面的命令会创建一个新目录并打印路径，每次运行都有一份空白账本。
+在 [HelpfulFlow 源码仓库](https://github.com/iWangJiaxiang/helpful-flow)根目录使用 Node.js 24 和 npm 11。首次使用先运行 `npm ci`。下面的命令会打印一个新目录的路径。每次生成的仓库都有独立的空账本。
 
 ```sh
-npm run --silent demo:codex -- --locale zh
+npm run --silent demo:codex -- --locale zh --no-instructions
 ```
 
-用 Codex 打开刚打印的目录，发送「PO-1024 的 12 箱货到了，帮我验收入库。」如果已经登录 Codex CLI，也可以在**新生成的示例目录**里运行下面这条命令。`--skip-git-repo-check` 适用于独立生成、没有 Git 历史的示例目录。
+`--no-instructions` 让生成器略过 `AGENTS.md`，和这次实录采用的设置一样。用一个新 Codex 会话只打开刚刚生成的目录，发送实录开头那句话。想用英文示例，把 `zh` 换成 `en`。如果已登录 Codex CLI，也可以在**新生成的示例目录**里运行下面的命令。`--skip-git-repo-check` 适用于没有 Git 历史的独立示例目录。
 
 ```sh
 codex exec --ephemeral --sandbox workspace-write --skip-git-repo-check 'PO-1024 的 12 箱货到了，帮我验收入库。'
 ```
 
+这次生成的是最新版示例，第一次搜索就可能找到目标。不同会话也可能换个顺序查询，或先请你确认。执行后，`receipts/PO-1024.json` 里有入库回执，`operations.jsonl` 记录应用收到的操作、参数、时间和结果。读文件和查看命令帮助不在这份业务日志里。
+
 采购程序只读写本地示例数据。Codex 会使用你配置的模型服务，请把真实订单和凭证留在业务系统里。
 
 ### Codex 从哪里知道该读哪张图
 
-示例目录的 `AGENTS.md` 告诉 Codex 先看 `llms.txt`。这份目录列了内容创作、采购入库和内容发布三张图。采购图在 `flows/purchase.md`，里面有页面地址、分支条件和应用提供的工具。浏览器演示和这里的采购图都在[基础采购流程](../examples/dsl/purchase.flow.json)末尾加了一步「库存台账」，方便收货后查账。
-
-下面摘自一次 Codex 会话实际办理 PO-1024 的记录。该会话先前看过示例代码，使用的是新建的空账本。每次执行时，Codex 选用的查询和顺序可能不同，也可能在提交前请你确认。
-
-| 当时要核对的事 | 执行的命令 | 查到的结果 |
-| --- | --- | --- |
-| 「验收」在哪儿办 | `node app.mjs find 验收` | 找到 `receive`，页面是 `/stock`，收货后可以查库存 |
-| 这张单走哪条路 | `node app.mjs get_purchase_order PO-1024` | 审批通过，走合同采购，尚未入库 |
-| 实收数量是否相符 | `node app.mjs open_receipt PO-1024` | 华东一号仓应收 12 箱，商品编号 KB-80 |
-| 入库前有多少货 | `node app.mjs read_stock KB-80` | 36 箱 |
-| 按用户要求登记收货 | `node app.mjs create_receipt PO-1024 12 --confirm` | 生成入库单 RK-1024 |
-| 库存有没有变化 | `node app.mjs read_stock KB-80` | 48 箱 |
-
-若要核对这次操作，打开 `receipts/PO-1024.json` 查看回执。`operations.jsonl` 逐条记录应用收到的命令、参数、时间和结果。读取流程文件和查看命令帮助不会出现在这份日志里。
+自己试着接入时，可以去掉生成命令中的 `--no-instructions`。默认生成的 `AGENTS.md` 会指向 `llms.txt`，助手不用猜从哪里开始。目录里有流程文件的路径和查询命令，采购图里有页面地址、分支条件和可用工具。演示在[基础采购流程](../examples/dsl/purchase.flow.json)末尾多加了一步「库存台账」，方便收货后查账。
 
 ## 把自己的流程交给助手
 

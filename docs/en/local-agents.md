@@ -4,9 +4,42 @@ A delivery arrives at the warehouse. If a colleague asks “Where do I record th
 
 An agent needs the same distinction. HelpfulFlow shows that “stock” is another name for the receiving page at `/stock`. The purchasing system tells the agent whether it can record this particular delivery.
 
+## Watch a fresh Codex session
+
+[Open the Codex replay](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en&mode=codex) · [Watch at the original speed, 39 seconds, in Chinese](https://helpful-flow.jiaxiang.wang/assets/codex-receiving.mp4)
+
+> The 12 boxes for PO-1024 have arrived. Please check them in and record the receipt.
+
+That’s a translation of the only message we sent. The new Codex sub-session inherited no conversation history. It had a local purchasing simulator, a catalog, three workflow files and an empty receipts folder. We left out the usual `AGENTS.md` because it tells Codex where to start.
+
+Codex listed the workspace, read `llms.txt` and chose `flows/purchase.md` from three workflows covering writing, purchasing and publishing. Its first search for 验收入库 came back empty. The map listed 验收 as an alias and included 入库 in the step name. At the time, all four characters had to appear together.
+
+Without another prompt, Codex tried the step ID `receive` from the map. That lookup showed two routes into receiving and where to check inventory afterward. The next question was which route this order had taken.
+
+| What the app received | What it returned |
+| --- | --- |
+| `find 验收入库` | An empty list, `[]` |
+| `find receive` | Direct and contract orders both lead to Receive goods. Inventory comes next. |
+| `get_purchase_order PO-1024` | Approved, ¥18,600, contract HT-0618, still awaiting delivery |
+| `open_receipt PO-1024` | East China Warehouse No. 1 expected 12 boxes of wireless keyboards, SKU KB-80. |
+| `get_receipt PO-1024` | No receipt on file yet, consistent with the order status |
+| `read_stock KB-80` | 36 boxes in stock |
+| `create_receipt PO-1024 12 --confirm` | Receipt RK-1024. Only this call changed stock. |
+| `get_receipt PO-1024` | The same receipt showed 12 boxes received. |
+| `read_stock KB-80` | 48 boxes in stock |
+| `get_purchase_order PO-1024` | The order now showed `received` as `true`. |
+
+Choose **Download log** to check the original request, the two workflow documents, all ten calls and the reply. The video plays the file access events and application results at their recorded pace, followed by the reply. The interactive replay slows things down and adds English commentary. Playback never calls Codex or changes inventory.
+
+### Try the original search today
+
+Step 4 preserves the original empty result. The search box next to it runs the current search against the Chinese purchasing map. The same phrase now finds **Receive goods**. Try `contract` or a term that doesn’t appear in the map.
+
+This also works on other workflows. In Studio, open **AI writing workflow** and choose **AI navigation → Find a step**. Search for `manualedit`. The alias “manual” and the word “edit” from **Edit by hand** belong to the same step. If the two words appeared only on separate steps, the search would return no match.
+
 ## Try an order in your browser
 
-[Open the receiving demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en) or choose **AI navigation → Receiving demo** in Studio. The browser uses keyword matching and three fictional orders. You don’t need an account or a language model. The example leaves your Studio edits intact.
+[Open the receiving demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en) or choose **AI navigation → Receiving demo** in Studio, then **Try it yourself**. The browser uses keyword matching and three fictional orders. You don’t need an account or a language model. The example leaves your Studio edits intact.
 
 Choose **Send** to follow a delivery of 12 boxes of wireless keyboards. Direct orders and contract orders both lead to **Receive goods**. This order is worth ¥18,600, above the demo’s ¥10,000 threshold for requiring a contract. The system shows that the order was approved and lists contract HT-0618.
 
@@ -25,38 +58,25 @@ The demo accepts full deliveries only. The box count must match the order, and y
 
 ## Have Codex record a delivery
 
-You can give Codex a separate workspace with the same purchasing workflow and inventory rules as the browser demo. In this version, Codex interprets the request and chooses the commands. The warehouse program accepts explicit arguments such as an order ID and a box count.
-
-Use Node.js 24 and npm 11 in a [HelpfulFlow checkout](https://github.com/iWangJiaxiang/helpful-flow). Run `npm ci` once to install dependencies. The following command prints the path to a new workspace. Each run starts with an empty receipt ledger.
+Use Node.js 24 and npm 11 in a [HelpfulFlow checkout](https://github.com/iWangJiaxiang/helpful-flow). Run `npm ci` once to install dependencies. The command below prints the path to a new workspace. Each run starts with an empty receipt ledger.
 
 ```sh
-npm run --silent demo:codex -- --locale en
+npm run --silent demo:codex -- --locale en --no-instructions
 ```
 
-Open that directory in Codex and ask it to record the 12 boxes for PO-1024. If you’re signed in to the Codex CLI, you can also run the command below **inside the newly generated directory**. The option that skips the Git check is for a standalone example directory without Git history.
+The `--no-instructions` option omits `AGENTS.md`, just as in the recorded run. Open only the generated directory in a fresh Codex session and send the request above. For the original Chinese example, replace `en` with `zh` and send “PO-1024 的 12 箱货到了，帮我验收入库。” If you’re signed in to the Codex CLI, you can also run the command below **inside the newly generated directory**. The Git check can be skipped for this standalone example without Git history.
 
 ```sh
-codex exec --ephemeral --sandbox workspace-write --skip-git-repo-check 'The 12 boxes for PO-1024 have arrived. Please receive them into stock.'
+codex exec --ephemeral --sandbox workspace-write --skip-git-repo-check 'The 12 boxes for PO-1024 have arrived. Please check them in and record the receipt.'
 ```
+
+The example uses the current search, so the first lookup may succeed. Another session may choose a different sequence or ask for confirmation. Afterward, open `receipts/PO-1024.json` to inspect the receipt. Each line of `operations.jsonl` records an action, its arguments, time and result. File reads and help requests stay out of this log.
 
 The warehouse runs locally. Codex uses its configured model service, so keep real orders and credentials out of this sample directory.
 
 ### How Codex finds the right workflow
 
-The workspace’s `AGENTS.md` points to `llms.txt`. That file lists three workflows for writing, purchasing and publishing. The purchasing guide in `flows/purchase.md` lists the pages, branch conditions and tools the app makes available. Both demos add **Inventory** to the end of the [basic purchase workflow](../../examples/dsl/purchase.flow.json) so you can check stock after receiving a delivery.
-
-These are selected commands from a Codex session that recorded PO-1024 using the Chinese example. The session had already seen the sample code and started with a fresh ledger. In the first row, `验收` is the Chinese alias for receiving. Use `receive` with the English workspace. Other sessions may choose a different order of queries or ask you to confirm before submitting.
-
-| What Codex checked | Command | Result |
-| --- | --- | --- |
-| Where to record the delivery | `node app.mjs find 验收` | Step `receive` opens `/stock`. Inventory comes next. |
-| Which branch applies | `node app.mjs get_purchase_order PO-1024` | Approved contract order, still awaiting delivery |
-| How many boxes to expect | `node app.mjs open_receipt PO-1024` | The warehouse expects 12 boxes of KB-80. |
-| How many are in stock | `node app.mjs read_stock KB-80` | 36 boxes |
-| Record the delivery as requested | `node app.mjs create_receipt PO-1024 12 --confirm` | Receipt RK-1024 |
-| Check the new balance | `node app.mjs read_stock KB-80` | 48 boxes |
-
-Open `receipts/PO-1024.json` to inspect the saved receipt. Each line of `operations.jsonl` records a command the app handled, its arguments, the time and the result. File reads and help requests stay out of this log.
+When setting up an agent for regular use, omit `--no-instructions`. The generated `AGENTS.md` points the agent to `llms.txt`. That catalog lists workflow files and explains how to query them. The purchasing guide lists page addresses, branch conditions and tools. The demo adds **Inventory** to the end of the [basic purchase workflow](../../examples/dsl/purchase.flow.json) so the agent can verify the balance after receiving a delivery.
 
 ## Give your agent a workflow
 

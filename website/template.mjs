@@ -1,5 +1,6 @@
 import {
   Check,
+  Clapperboard,
   Clipboard,
   CodeXml,
   Download,
@@ -109,6 +110,7 @@ export function renderPage({
   const studio = `${root}preview/HelpfulFlow-Studio.html?lang=${language}`;
   const demo = `${root}preview/HelpfulFlow.html?lang=${language}`;
   const receiving = `${root}preview/HelpfulFlow-Agent.html?lang=${language}`;
+  const replay = `${receiving}&amp;mode=codex`;
   const pages = navigation.flatMap((section) => section.pages);
   const alternatives = Object.entries(languages).map(([code, details]) => {
     const href = `${root}${code}/${page.path}`;
@@ -145,6 +147,7 @@ export function renderPage({
         <a href="${docs}" aria-current="true">${labels.docs}</a>
         <a href="${studio}">${labels.studio}</a>
         <a href="${demo}">${labels.demo}</a>
+        <a href="${replay}">${labels.replay}</a>
       </nav>
       <button class="find" aria-label="${labels.find}">${icon(Search)}<span>${labels.find}</span><kbd>⌘ K</kbd></button>
       ${alternatives
@@ -160,7 +163,7 @@ export function renderPage({
   <div class="layout">
     <div class="scrim" hidden></div>
     <nav id="navigation" aria-label="${labels.navigation}">
-      <div class="nav-group small-links"><a href="${studio}">${icon(PanelsTopLeft)}${labels.studio}</a><a href="${demo}">${icon(Eye)}${labels.demo}</a></div>
+      <div class="nav-group small-links"><a href="${studio}">${icon(PanelsTopLeft)}${labels.studio}</a><a href="${demo}">${icon(Eye)}${labels.demo}</a><a href="${replay}">${icon(Clapperboard)}${labels.replay}</a></div>
       ${sidebar(docs, page, navigation)}
       <div class="nav-group small-links">
         <h2>${labels.offline}</h2>

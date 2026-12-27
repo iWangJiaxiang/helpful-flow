@@ -26,7 +26,9 @@ Choosing **Review** takes you to the review page. In a purchasing app, you’d c
 
 Search for a step by name, a word from its description or a familiar term. In the demo, `stock` is an alias for **Receive goods**.
 
-Separate words with spaces to narrow the results. A step has to match every word. Clear the search to return to the map. To see which steps lead to a page, choose the list icon in the header.
+Try `stock goods` or `stockgoods`. The search can combine the alias “stock” with “goods” from the page name. Every word must belong to the same step.
+
+Clear the search to return to the map. To see which steps lead to a page, choose the list icon in the header.
 
 ## Keyboard shortcuts
 
@@ -49,7 +51,7 @@ You can also close the map with the close button, by clicking outside the dialog
 
 **Why do I see a list?** Clear your search. If you see the **Diagram** button, choose it to switch back. If the button is missing, try widening the window. Steps without any links always appear in a list.
 
-**Can I use the demo offline?** Under **Offline copies**, download the demo, Studio or the [receiving demo](local-agents.md). Open the saved HTML file in your browser.
+**Can I use the demo offline?** Under **Offline copies**, download the demo, Studio or the [receiving demo](local-agents.md). The saved HTML includes the [step-by-step Codex replay](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en&mode=codex). The separate video requires an internet connection.
 
 **How do I change languages?** Use the language button at the top of the page or in the demo dialog’s footer. Your steps and notes stay as you wrote them.
 

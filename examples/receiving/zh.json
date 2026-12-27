@@ -1,5 +1,7 @@
 {
   "title": "采购入库演示",
+  "interactive": "自己试一单",
+  "replay": "Codex 实录",
   "offline": "本地模拟",
   "reset": "重置演示",
   "flow": "采购流程",

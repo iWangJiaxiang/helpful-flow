@@ -21,7 +21,7 @@ npm pack --dry-run
 | `npm run check` | 构建库并重新生成采购示例，Biome 检查、全项目严格类型检查、CLI 验证三种源文件、严格 publint |
 | `npm run build:studio` | 生成 studio-dist。使用相对资源路径，适合静态服务器，运行 `npm run preview` 查看 |
 | `npm run demo` | 生成三份可离线使用的独立 HTML，内嵌第三方许可 |
-| `npm run demo:codex -- --locale zh` | 为 Codex 创建一份中文[模拟仓库](local-agents.md)，并打印工作目录的路径 |
+| `npm run demo:codex -- --locale zh` | 为 Codex 创建一份中文[模拟仓库](local-agents.md)，并打印工作目录的路径。加 `--no-instructions` 可以略过 `AGENTS.md` |
 | `npm run build:docs` | 重新生成演示，再从 Markdown 静态生成页面、目录和站内搜索索引 |
 | `npm run build-storybook` | 输出 storybook-static 和供动态加载的示例文件。通过 HTTP 访问 |
 | `npm run release:check` | 依次执行检查、工作台、文档站和离线演示、静态 Storybook 和预打包 |
