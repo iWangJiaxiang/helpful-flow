@@ -73,11 +73,38 @@ function normalize(text: string) {
   return text.normalize("NFKC").toLowerCase().trim();
 }
 
+const unspacedText = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+$/u;
+
+// An alias and a label can appear together without a space. Only accept a
+// complete split, never a partial hit or a collection of individual characters.
+function matchesCompound(content: string, term: string) {
+  // Keep the fallback bounded for pasted text. Literal search has no length limit.
+  if (term.length < 4 || term.length > 64 || !/^[\p{L}\p{N}]+$/u.test(term)) return false;
+
+  const words = new Set(content.match(/[\p{L}\p{N}]+/gu));
+  const characters = Array.from(term);
+  // Each boundary ends a prefix we can already account for. Keep shorter
+  // alternatives too, since the longest match can leave an unmatched suffix.
+  const boundaries = new Set([0]);
+  for (const start of boundaries) {
+    let part = "";
+    for (let end = start; end < characters.length; end++) {
+      part += characters[end];
+      if (!content.includes(part)) break;
+      if (end === start) continue;
+      if (!words.has(part) && !unspacedText.test(part)) continue;
+      if (end + 1 === characters.length) return true;
+      boundaries.add(end + 1);
+    }
+  }
+  return false;
+}
+
 export function matchesNode(node: FlowNode, query: string) {
   const content = normalize([node.label, node.description, ...(node.keywords ?? [])].join(" "));
   return normalize(query)
     .split(/\s+/)
-    .every((word) => content.includes(word));
+    .every((word) => content.includes(word) || matchesCompound(content, word));
 }
 
 export function isLocalHref(href: string) {

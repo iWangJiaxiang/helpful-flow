@@ -65,7 +65,9 @@ npx --no-install helpful-flow compile flows/purchase.flow.json -o src/generated/
 
 ## Give a local agent a workflow guide
 
-In Studio, open the writing example and choose **AI navigation → Find a step**. Search for **Edit by hand** to see **Generate draft** before it and **Publish article** after it. Switch to **Workflow guide**, download `llms.txt` and add its path to your agent’s instructions. The [receiving example](en/local-agents.md) shows how Codex uses a guide to find the right page and check an order.
+[Watch Codex receive a delivery](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en&mode=codex). A fresh session got one request to receive 12 boxes for PO-1024. See how it found the purchasing map, recovered from a search that returned no matches, checked the contract and verified stock after posting.
+
+In Studio, open the writing example and choose **AI navigation → Find a step**. Search for `manualedit` to find **Edit by hand**. You’ll see **Generate draft** before it and **Publish article** after it. Switch to **Workflow guide** and download `llms.txt` to [give your own map to a local agent](en/local-agents.md).
 
 ## Inline navigation and reusable modules
 

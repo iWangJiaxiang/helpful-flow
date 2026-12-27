@@ -3,7 +3,8 @@
 ## Unreleased
 
 - Open **AI navigation** in Studio to look up a step by name or alias and download `llms.txt` for a local agent. The new `helpful-flow agent` command queries the same workflow. Apps can tell an agent which tools are available at each step through `helpful-flow/agent`.
-- The [receiving demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en) uses keyword search in the browser. Check an order, confirm receipt and see how the stock balance changes. You can also [give Codex its own local warehouse](local-agents.md).
+- [Try a delivery](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en) or [watch the Codex replay](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en&mode=codex). A fresh session found the map, posted one receipt and checked stock. Use `npm run demo:codex -- --locale en --no-instructions` to create a [sample warehouse](local-agents.md) without `AGENTS.md`.
+- Diagrams, Studio, the CLI and agent queries now recognize joined terms. For example, `manualedit` matches the alias “manual” and “edit” in **Edit by hand** on the same step.
 
 ## 0.3.2
 

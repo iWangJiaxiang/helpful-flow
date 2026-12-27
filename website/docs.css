@@ -185,6 +185,7 @@
     font-weight: 500;
   }
   .topbar nav a {
+    white-space: nowrap;
     display: flex;
     align-items: center;
     height: 100%;
@@ -202,6 +203,7 @@
     background: var(--orange);
   }
   .find {
+    white-space: nowrap;
     gap: 10px;
     height: 36px;
     margin-left: auto;
@@ -825,6 +827,8 @@
   main {
     padding-top: 26px;
   }
+}
+@media (max-width: 1000px) {
   .find {
     width: 34px;
     background: none;
@@ -915,7 +919,7 @@
   }
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1160px) {
   .topbar nav {
     margin-left: 16px;
     gap: 18px;

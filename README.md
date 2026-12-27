@@ -101,7 +101,9 @@ npx --no-install helpful-flow compile article.flow.json -o article.ts
 
 “Where do I record a delivery?” only calls for directions. “Please receive the 12 boxes for PO-1024” calls for a few more checks. Was the order approved? How many boxes were due? Has someone already received them?
 
-[Try the receiving demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en). Choose **Send**, check the form and choose **Confirm receipt**. Stock goes from 36 to 48 boxes. This browser demo uses keyword search and fictional orders. To have Codex read the map, choose commands and check the result itself, [create a local warehouse](https://helpful-flow.jiaxiang.wang/en/local-agents/) with `npm run demo:codex -- --locale en` in a source checkout.
+[Watch a fresh Codex session receive a delivery](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en&mode=codex). We sent a single request without naming a file or command. Codex found the catalog and the purchasing map. Its first search returned no matches, so it tried the step ID `receive`. It checked the contract and box count, posted one receipt, then verified that stock rose from 36 to 48 boxes.
+
+At step 4 you can retry the original Chinese phrase with today’s search. It now matches an alias and part of the step name together. You can also [try an order in the browser](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en) or [create a local warehouse for Codex](https://helpful-flow.jiaxiang.wang/en/local-agents/). All orders and balances are fictional.
 
 To see what the agent can read, choose **Purchasing → AI navigation → Find a step** in Studio and search for `stock`. Both direct and contract orders lead to **Receive goods** at `/stock`. Choose **Workflow guide** to download `llms.txt` and add its path to your project’s agent instructions.
 

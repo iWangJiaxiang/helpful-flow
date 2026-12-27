@@ -1,7 +1,15 @@
-import { Check, ChevronRight, Languages, Moon, SlidersHorizontal, Sun } from "lucide-react";
+import {
+  Check,
+  ChevronRight,
+  Clapperboard,
+  Languages,
+  Moon,
+  SlidersHorizontal,
+  Sun,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { version } from "../package.json";
+import { homepage, version } from "../package.json";
 import { type EdgeStyle, type FlowLayout, HelpfulFlow } from "../src/index.js";
 import { exampleFlow, scenarios } from "./flows.js";
 import { useLanguage } from "./useLanguage.js";
@@ -48,6 +56,17 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
     return () => window.removeEventListener("hashchange", update);
   }, []);
 
+  const replayLink = (
+    <a
+      className="demo-replay"
+      href={`${homepage}preview/HelpfulFlow-Agent.html?lang=${language}&mode=codex`}
+      target="_blank"
+      rel="noreferrer"
+    >
+      <Clapperboard size={16} />
+      {english ? "Codex replay" : "Codex 实录"}
+    </a>
+  );
   const languageButton = (
     <button
       type="button"
@@ -88,6 +107,7 @@ export function Demo({ initialOpen = false }: { initialOpen?: boolean }) {
               {exampleFlow(name, english).title}
             </a>
           ))}
+          {replayLink}
         </nav>
         <div className="demo-line demo-breadcrumb">
           {english ? "Demo" : "流程演示"} <ChevronRight size={14} /> {flow.title}

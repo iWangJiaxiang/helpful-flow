@@ -100,7 +100,8 @@ import "helpful-flow/styles.css";
 ## 工具导出
 
 - `prepareFlow(nodes, edges?)` 返回可见的 `{ nodes, edges }`。空白或重复 ID 抛出配置错误，缺失端点的连线忽略。可在读取配置时提前调用。
-- `matchesNode(node, query)` 对名称、说明和关键词做 NFKC 归一化与小写转换，按空白拆词，要求全部命中。
+- `matchesNode(node, query)` 对名称、说明和别名做 NFKC 归一化与小写转换。空格分开的词必须全部匹配同一步骤。每个词先按原文查找，没找到才尝试拆分。例如，步骤名是「收货入库」，别名有「验收」，输入「验收入库」也能找到它。
+- 连写的词必须能完整拆成至少两段，每段至少两个字符。汉字、日文假名和韩文可以匹配连续片段，英文等按完整单词组合。不会跨步骤拼接，也不会略过不认识的字。拆分仅用于归一化后长度不超过 64 个 UTF-16 代码单元的字母和数字串，原文匹配没有这个限制。
 - `zhCN` 和 `enUS` 是内置的中英文文案。用 `labels` 修改当前组件的文字，其他流程图仍沿用默认值。
 - 类型还包括 `FlowTheme`、`FlowLayout`、`FlowPart`、`EdgeStyle`、`FlowLabels`、`NodeContext` 和 `FooterContext`。
 

@@ -1,5 +1,7 @@
 {
   "title": "Receiving demo",
+  "interactive": "Try it yourself",
+  "replay": "Codex replay",
   "offline": "Local demo",
   "reset": "Reset demo",
   "flow": "Purchase workflow",

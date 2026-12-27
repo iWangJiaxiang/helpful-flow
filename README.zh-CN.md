@@ -92,7 +92,9 @@ npm install @iwangjiaxiang/helpful-flow
 
 同事问「在哪里验收？」时，知道收货页面在哪就够了。换成「PO-1024 的 12 箱货到了，帮我验收入库」，助手还得查这张单有没有通过审批、应收几箱、是否已经收过货。
 
-[在浏览器里试一单](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh)。点 **发送**，核对收货单后再点 **确认入库**。库存会从 36 箱变成 48 箱。这个演示用关键词查找页面，订单和库存都是模拟的。如果想让 Codex 自己读图、选择命令并核对入库结果，可以[生成一份本地示例](docs/local-agents.md)。
+[看全新 Codex 会话的入库实录](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh&mode=codex)。我们只发了上面那句收货请求，没告诉它该读哪个文件。它读了流程目录和采购图，第一次搜「验收入库」没找到，改用图上的 `receive` 查到了上下游。核对合同和实收箱数后，它登记了一次入库，再查台账，库存从 36 箱变成了 48 箱。
+
+实录第 4 步可以用新版搜索重试「验收入库」。现在「验收」这个别名和步骤名里的「入库」能一起匹配到「收货入库」。也可以[自己试一单](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh)，或[为 Codex 创建一份空白仓库](docs/local-agents.md)。采购数据都是模拟的。
 
 想知道助手能从图里读到什么？在工作台选「采购入库流程」，点 **AI 导航 → 查询步骤**，搜「验收」。结果里有收货页面 `/stock`，也能看到直接采购和合同采购这两条路。切回 **流程索引**，下载 `llms.txt`，把它的路径写进项目的助手说明。
 

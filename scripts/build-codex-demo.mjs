@@ -6,11 +6,14 @@ import { build } from "esbuild";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
-  options: { locale: { type: "string", default: "zh" } },
+  options: {
+    locale: { type: "string", default: "zh" },
+    "no-instructions": { type: "boolean", default: false },
+  },
 });
 const language = values.locale;
 if (!["zh", "en"].includes(language) || positionals.length > 1) {
-  throw new Error("Usage: npm run demo:codex -- [directory] [--locale en|zh]");
+  throw new Error("Usage: npm run demo:codex -- [directory] [--locale en|zh] [--no-instructions]");
 }
 
 const instructions = {
@@ -49,7 +52,9 @@ await build({
 
 await mkdir(join(directory, "receipts"));
 await mkdir(join(directory, "flows"));
-await writeFile(join(directory, "AGENTS.md"), instructions[language]);
+if (!values["no-instructions"]) {
+  await writeFile(join(directory, "AGENTS.md"), instructions[language]);
+}
 
 const { workflowGuides } = await import(pathToFileURL(app).href);
 const catalog = [language === "zh" ? "# 业务流程目录" : "# Workflows", ""];
