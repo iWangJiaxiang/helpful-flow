@@ -85,6 +85,8 @@ export function Publishing() {
 
 The CLI generates TypeScript, ESM (`.mjs` with declarations) or JSON. Import the result as props, as shown above. The browser can render the map without loading the compiler. Keep the original `.flow.json` for edits.
 
+Use `helpful-flow agent flows/publishing.flow.json --id review` to find the steps before and after Review in the example above. The same source also produces a [local agent guide](local-agents.md). Keep editing the source and regenerate the guide after changes.
+
 Run `check` on workflows, modules or styles. Run `compile` on one complete workflow at a time and choose a separate output file. For a custom build, call `serializeFlow(compiled, "ts")` with `ts`, `mjs` or `json`.
 
 ## 4. Version 1 syntax

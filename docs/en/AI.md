@@ -1,5 +1,7 @@
 # Map an existing app with AI
 
+Already have a workflow? See [local AI navigation](local-agents.md) to let agents find pages and use your app’s tools.
+
 ## Start with a question
 
 “I’ve finished writing. Where do I publish?” Ask your coding assistant to find the editor, publishing page and publication history in your project. Put pages people can open on the map. Mention background work, such as autosave, in a description.

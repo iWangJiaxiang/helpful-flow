@@ -108,6 +108,7 @@ export function renderPage({
   const docs = `${root}${language}/`;
   const studio = `${root}preview/HelpfulFlow-Studio.html?lang=${language}`;
   const demo = `${root}preview/HelpfulFlow.html?lang=${language}`;
+  const receiving = `${root}preview/HelpfulFlow-Agent.html?lang=${language}`;
   const pages = navigation.flatMap((section) => section.pages);
   const alternatives = Object.entries(languages).map(([code, details]) => {
     const href = `${root}${code}/${page.path}`;
@@ -165,6 +166,7 @@ export function renderPage({
         <h2>${labels.offline}</h2>
         <a href="${studio}" download="HelpfulFlow-Studio.html">${icon(Download)}${labels.downloadStudio}</a>
         <a href="${demo}" download="HelpfulFlow.html">${icon(Download)}${labels.downloadDemo}</a>
+        <a href="${receiving}" download="HelpfulFlow-Agent.html">${icon(Download)}${labels.downloadReceiving}</a>
       </div>
     </nav>
     <main id="content" tabindex="-1">
@@ -179,6 +181,7 @@ export function renderPage({
         <h2>${labels.offline}</h2>
         <a href="${studio}" download="HelpfulFlow-Studio.html">${icon(Download, 16)}${labels.downloadStudio}</a>
         <a href="${demo}" download="HelpfulFlow.html">${icon(Download, 16)}${labels.downloadDemo}</a>
+        <a href="${receiving}" download="HelpfulFlow-Agent.html">${icon(Download, 16)}${labels.downloadReceiving}</a>
       </div>
     </aside>
   </div>

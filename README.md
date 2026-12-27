@@ -7,7 +7,7 @@
 [![HelpfulFlow CI](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/check.yml/badge.svg?branch=master)](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/check.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-168461)](https://github.com/iWangJiaxiang/helpful-flow/blob/master/LICENSE)
 
-**HelpfulFlow is a searchable flowchart for React apps.** It shows people where they are, what they can do next and how to get there. Each step can open a page in your app.
+**HelpfulFlow connects the pages in your React app with a searchable flowchart.** People can follow the arrows or search for a familiar word to open a page. A local AI agent can read the same map to find a feature, check what needs to happen first and see where to look for the result.
 
 **[Try the live demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en)** · [Build a flow in Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en) · [Developer guide](https://helpful-flow.jiaxiang.wang/en/) · [Offline demos](https://helpful-flow.jiaxiang.wang/en/guide/#common-questions) · [Releases](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
 
@@ -69,7 +69,7 @@ If your team installs from [GitHub Packages](https://github.com/iWangJiaxiang/he
 npm install @iwangjiaxiang/helpful-flow
 ```
 
-Use `@iwangjiaxiang/helpful-flow` for the components and `@iwangjiaxiang/helpful-flow/styles.css` for CSS. The same scope applies to `/remote` and `/dsl`. The CLI command remains `helpful-flow`. Use one package per app.
+Use `@iwangjiaxiang/helpful-flow` for the components and `@iwangjiaxiang/helpful-flow/styles.css` for CSS. The same scope applies to `/remote`, `/dsl` and `/agent`. The CLI command remains `helpful-flow`. Use one package per app.
 
 ## Where it fits
 
@@ -78,6 +78,7 @@ Use `@iwangjiaxiang/helpful-flow` for the components and `@iwangjiaxiang/helpful
 | Check what comes after a form | `HelpfulFlow` beside the page title | [Purchasing and approvals](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=en) |
 | Keep a guide visible while they work | `InlineHelpfulFlow` on a help or onboarding page | [Writing with AI](https://helpful-flow.jiaxiang.wang/en/) |
 | See steps maintained in a separate JSON file | `RemoteHelpfulFlow` from `helpful-flow/remote` | [Load a flow on first open](https://helpful-flow.jiaxiang.wang/en/#workflow-dsl-v1) |
+| Ask a local agent where a feature fits | `helpful-flow agent` or `helpful-flow/agent` | [Local workflow guide and tool lookup](https://helpful-flow.jiaxiang.wang/en/local-agents/) |
 
 Steps connect in order by default. Use `edges` to show where paths split or meet, or `edges={[]}` to keep steps separate. On small screens the same map can run vertically or switch to a list.
 
@@ -95,6 +96,23 @@ Save the workflow as `article.flow.json`. The first command checks the file. The
 npx --no-install helpful-flow check article.flow.json
 npx --no-install helpful-flow compile article.flow.json -o article.ts
 ```
+
+## Give a local agent the workflow
+
+“Where do I record a delivery?” only calls for directions. “Please receive the 12 boxes for PO-1024” calls for a few more checks. Was the order approved? How many boxes were due? Has someone already received them?
+
+[Try the receiving demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en). Choose **Send**, check the form and choose **Confirm receipt**. Stock goes from 36 to 48 boxes. This browser demo uses keyword search and fictional orders. To have Codex read the map, choose commands and check the result itself, [create a local warehouse](https://helpful-flow.jiaxiang.wang/en/local-agents/) with `npm run demo:codex -- --locale en` in a source checkout.
+
+To see what the agent can read, choose **Purchasing → AI navigation → Find a step** in Studio and search for `stock`. Both direct and contract orders lead to **Receive goods** at `/stock`. Choose **Workflow guide** to download `llms.txt` and add its path to your project’s agent instructions.
+
+If your installed version includes the `agent` command, save the [purchase example](https://helpful-flow.jiaxiang.wang/en/examples/dsl/purchase.flow.json) as `purchase.flow.json` and query it from your project directory.
+
+```sh
+npx --no-install helpful-flow agent purchase.flow.json --query stock
+npx --no-install helpful-flow agent purchase.flow.json --id review
+```
+
+These commands only read the workflow. The purchasing system handles the form, checks permissions and records the delivery.
 
 ## Building with an AI coding assistant?
 

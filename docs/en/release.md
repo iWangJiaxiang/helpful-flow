@@ -15,7 +15,8 @@ npm audit
 | `npm run build` | Clean ESM and TypeScript declarations in dist, retaining client directives |
 | `npm run check` | Rebuilt example, lint, strict types, CLI validation and strict publint |
 | `npm run build:studio` | Studio in studio-dist with relative assets. Inspect with `npm run preview` |
-| `npm run demo` | Two self-contained HTML files with bundled notices |
+| `npm run demo` | Three self-contained HTML files with bundled notices |
+| `npm run demo:codex -- --locale en` | A fresh English [sample warehouse](local-agents.md) for Codex. The command prints the workspace path. |
 | `npm run build:docs` | Standalone demos and localized static pages with search indexes |
 | `npm run build-storybook` | Static Storybook and example fixtures |
 | `npm run release:check` | All checks, Studio, documentation, Storybook and a pack rehearsal |
@@ -44,7 +45,7 @@ In the existing package settings on npm, configure GitHub Actions with the case-
 
 Wait for master checks. For a rehearsal, run the publish workflow on master with the manifest version and publishing unchecked. For a full release, push a new stable tag such as `v0.3.2` pointing at the verified default branch commit. The workflow matches the version, tests both archives and reads release notes under the corresponding version heading. The manual publish option only updates the registries. Use a single trigger for each version.
 
-The main package is `helpful-flow`. GitHub Packages uses `@iwangjiaxiang/helpful-flow` and a temporary GitHub token. Installation requires package read access. After npm verification, the [release](https://github.com/iWangJiaxiang/helpful-flow/releases) includes the npm archive, docs ZIP, both HTML demos and `SHA256SUMS`. Run `sha256sum -c SHA256SUMS` beside the downloads.
+The main package is `helpful-flow`. GitHub Packages uses `@iwangjiaxiang/helpful-flow` and a temporary GitHub token. Installation requires package read access. After npm verification, the [release](https://github.com/iWangJiaxiang/helpful-flow/releases) includes the npm archive, docs ZIP, all three HTML demos and `SHA256SUMS`. Run `sha256sum -c SHA256SUMS` beside the downloads.
 
 ### If verification fails
 
@@ -54,4 +55,4 @@ It can take a few minutes for npm to serve a new version. The verification job r
 
 Run `npm run build:docs` and `npm run preview:docs`. Register paired Markdown files in `website/pages.mjs`. The build checks links and anchors. The language-neutral [home](https://helpful-flow.jiaxiang.wang/) detects your browser language. Use the language control to remember a preference. Explicit language paths and `?lang=en` or `?lang=zh` override the preference. The fallback is English.
 
-[pages.yml](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/pages.yml) deploys docs-dist on pushes to master. Set GitHub Pages to GitHub Actions and manage the domain and HTTPS in repository settings. Check the homepage, deep links, local search, [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html) and [demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html) after deployment. For offline use, download the `helpful-flow-docs` archive from CI.
+[pages.yml](https://github.com/iWangJiaxiang/helpful-flow/actions/workflows/pages.yml) deploys docs-dist on pushes to master. Set GitHub Pages to GitHub Actions and manage the domain and HTTPS in repository settings. Check the homepage, deep links, local search, [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html), [workflow demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html) and [receiving demo](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html) after deployment. For offline use, download the `helpful-flow-docs` archive from CI.

@@ -1,5 +1,10 @@
 # 更新记录
 
+## 未发布
+
+- 在工作台打开「AI 导航」，可以按名称或别名查询步骤，也可以下载 `llms.txt` 供本地助手查阅。命令行新增 `helpful-flow agent`。应用可以通过 `helpful-flow/agent` 告诉助手每一步有哪些工具可用。
+- 新增[采购入库演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh)。浏览器用关键词查找收货页面，你可以核对订单、确认入库，再看库存变化。想用 Codex 操作模拟仓库，请看[本地运行示例](docs/local-agents.md)。
+
 ## 0.3.2
 
 The [npm package](https://www.npmjs.com/package/helpful-flow) and [GitHub Packages](https://github.com/iWangJiaxiang/helpful-flow/pkgs/npm/helpful-flow) now open in English. Choose [简体中文](https://github.com/iWangJiaxiang/helpful-flow/blob/master/README.zh-CN.md) below the title, or open `GUIDE.zh-CN.md` in either package to read offline.

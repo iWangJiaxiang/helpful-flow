@@ -1,6 +1,6 @@
 # Quick start
 
-HelpfulFlow connects the pages in your React app with a searchable flowchart. People can follow the arrows to see what comes next or jump straight to the page they need.
+HelpfulFlow connects the pages in your React app with a searchable flowchart. People can follow the arrows or jump straight to a page. [Local AI agents](en/local-agents.md) can use the same map to find a feature, its previous steps and the available choices.
 
 Your draft is ready. Choose **Edit by hand** or **Polish with AI**, then **Publish**. Watch the **Current** badge move as you go.
 
@@ -62,6 +62,10 @@ npx --no-install helpful-flow compile flows/purchase.flow.json -o src/generated/
 ```
 
 [JSON format](en/DSL.md) · [Schema](../schema/flow-v1.schema.json) · [Migration from earlier versions](en/changelog.md#migrating-to-helpfulflow)
+
+## Give a local agent a workflow guide
+
+In Studio, open the writing example and choose **AI navigation → Find a step**. Search for **Edit by hand** to see **Generate draft** before it and **Publish article** after it. Switch to **Workflow guide**, download `llms.txt` and add its path to your agent’s instructions. The [receiving example](en/local-agents.md) shows how Codex uses a guide to find the right page and check an order.
 
 ## Inline navigation and reusable modules
 

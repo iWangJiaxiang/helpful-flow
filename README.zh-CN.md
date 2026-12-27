@@ -2,7 +2,7 @@
 
 **简体中文** · [English](https://github.com/iWangJiaxiang/helpful-flow#readme)
 
-**HelpfulFlow 是一个 React 流程导航组件。** 它把应用里的页面连成一张可以搜索的流程图。用户能看到自己在哪一步，顺着箭头找下一步，也能直接点开要去的页面。
+**HelpfulFlow 把 React 应用里的页面连成一张可以搜索的流程图。** 用户可以顺着箭头找下一步，也可以搜一个熟悉的词，直接打开页面。本地助手也能查这张图，找到对应的功能，了解操作前要满足哪些条件、办完后去哪儿看结果。
 
 **[打开交互演示](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow.html?lang=zh)** · [在线画流程](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=zh) · [开发文档](https://helpful-flow.jiaxiang.wang/zh/) · [npm](https://www.npmjs.com/package/helpful-flow) · [离线使用](https://helpful-flow.jiaxiang.wang/zh/guide/#常见问题) · [发行版](https://github.com/iWangJiaxiang/helpful-flow/releases/latest)
 
@@ -63,15 +63,16 @@ export function ArticleHeader() {
 npm install @iwangjiaxiang/helpful-flow
 ```
 
-组件导入改用 `@iwangjiaxiang/helpful-flow`，样式导入改用 `@iwangjiaxiang/helpful-flow/styles.css`。`/remote` 和 `/dsl` 也加上相同作用域，CLI 命令仍为 `helpful-flow`。两个来源任选其一。
+组件导入改用 `@iwangjiaxiang/helpful-flow`，样式导入改用 `@iwangjiaxiang/helpful-flow/styles.css`。`/remote`、`/dsl` 和 `/agent` 也加上相同作用域，CLI 命令仍为 `helpful-flow`。两个来源任选其一。
 
 ## 选择接入方式
 
-| 用户需要什么 | 组件 | 适合放在哪里 |
+| 用户需要什么 | 入口 | 适合放在哪里 |
 | --- | --- | --- |
 | 正在填表，随时查看后续分支 | `HelpfulFlow` | 页面标题旁的「业务流程」按钮 |
 | 第一次使用，边看说明边操作 | `InlineHelpfulFlow` | [新手引导或帮助页](https://helpful-flow.jiaxiang.wang/zh/) |
 | 打开流程图时再下载内容 | `helpful-flow/remote` 的 `RemoteHelpfulFlow` | 首次打开时加载远程 JSON |
+| 让本地智能体查一个功能的前后步骤 | `helpful-flow agent` 或 `helpful-flow/agent` | [项目里的流程索引或应用的查询工具](docs/local-agents.md) |
 
 默认按顺序连线。要画出分支或汇合，用 `edges` 里的 `source` 和 `target` 指定起点和终点。步骤互相独立时传 `edges={[]}`。屏幕较窄时，流程图会竖排或改用列表。从旧版升级可以看[迁移对照表](CHANGELOG.md#迁移到-helpfulflow)。
 
@@ -86,6 +87,23 @@ npm install @iwangjiaxiang/helpful-flow
 3. 点「获取代码」复制 React 组件。刷新前记得下载「流程 JSON」，下次导入就能接着改。
 
 [模块与样式复用指南](https://helpful-flow.jiaxiang.wang/zh/modules/) · [示例流程](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/creation.flow.json) · [示例模块](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/archive.module.json) · [示例样式](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/forest.appearance.json)
+
+## 让本地助手查流程
+
+同事问「在哪里验收？」时，知道收货页面在哪就够了。换成「PO-1024 的 12 箱货到了，帮我验收入库」，助手还得查这张单有没有通过审批、应收几箱、是否已经收过货。
+
+[在浏览器里试一单](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=zh)。点 **发送**，核对收货单后再点 **确认入库**。库存会从 36 箱变成 48 箱。这个演示用关键词查找页面，订单和库存都是模拟的。如果想让 Codex 自己读图、选择命令并核对入库结果，可以[生成一份本地示例](docs/local-agents.md)。
+
+想知道助手能从图里读到什么？在工作台选「采购入库流程」，点 **AI 导航 → 查询步骤**，搜「验收」。结果里有收货页面 `/stock`，也能看到直接采购和合同采购这两条路。切回 **流程索引**，下载 `llms.txt`，把它的路径写进项目的助手说明。
+
+如果已安装的版本提供 `agent` 命令，也可以把[采购示例](examples/dsl/purchase.flow.json)保存为 `purchase.flow.json`，在项目目录里查询。
+
+```sh
+npx --no-install helpful-flow agent purchase.flow.json --query 验收
+npx --no-install helpful-flow agent purchase.flow.json --id review
+```
+
+这两条命令只读取流程文件。实际开单、确认入库和检查权限，仍由采购系统负责。
 
 ## 让 AI 为现有项目补上流程导航
 
@@ -213,7 +231,7 @@ export function ReviewFlow() {
 
 ## 开发命令
 
-从仓库源码开发时，使用 Node.js 24 和 npm 11。想看组件在不同状态下的表现，先运行 `npm ci`，再运行 `npm run storybook`。工作台和业务演示可以通过 `npm run demo` 导出成两个离线 HTML。
+从仓库源码开发时，使用 Node.js 24 和 npm 11。想看组件在不同状态下的表现，先运行 `npm ci`，再运行 `npm run storybook`。用 `npm run demo` 可以导出工作台、流程图演示和采购入库演示三个离线 HTML。
 
 | 命令 | 产物或用途 |
 | --- | --- |
@@ -221,11 +239,12 @@ export function ReviewFlow() {
 | `npm run dev` / `npm run build:studio` | 开发工作台或构建可静态托管的 studio-dist/ |
 | `npm run build` | 清理上一次库产物，输出 ESM 和 .d.ts |
 | `npm run check` | 编译库和示例、Biome、TypeScript 严格类型检查、DSL 示例校验、严格 publint |
-| `npm run compile:example` | 从采购源文件生成 `examples/generated/purchase.ts` |
-| `npm run demo` | 生成独立的业务演示与 DSL 工作台，各自内嵌第三方许可 |
+| `npm run compile:example` | 从采购源文件生成 `examples/generated/purchase.ts` 和同目录的 `llms.txt` |
+| `npm run demo` | 生成流程图演示、采购入库演示和 DSL 工作台，各自内嵌第三方许可 |
+| `npm run demo:codex -- --locale zh` | 创建一份中文模拟仓库，打印可用 Codex 打开的目录路径 |
 | `npm run storybook` | 启动带控件的开发环境 |
 | `npm run build-storybook` | 生成 `storybook-static/` 静态站点 |
-| `npm run build:docs` | 将 Markdown、搜索索引与两份单页演示输出至 docs-dist/ |
+| `npm run build:docs` | 将 Markdown、搜索索引与三份单页演示输出至 docs-dist/ |
 | `npm run release:check` | 检查包、工作台、文档站、离线演示和静态 Storybook，再预检归档 |
 | `npm pack` | 生成可本地安装的 tgz，打包前自动编译 |
 

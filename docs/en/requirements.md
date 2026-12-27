@@ -13,6 +13,7 @@ Someone placing a first order might wonder whether they need a contract. Someone
 | Touch user | Select steps without relying on hover or horizontal page scrolling |
 | Designer | Compare colors, spacing and line styles with live controls |
 | Developer | Integrate existing routes and access checks through props and callbacks |
+| Local agent user | Ask for “stock” and find the receiving page, both incoming paths and any available tool |
 
 ## Requirements and acceptance
 
@@ -42,6 +43,7 @@ P0 items are essential to completing the task. P1 items help teams adapt the com
 | F20 | P0 | Modules can reuse step IDs. Links between modules go in the main map. Size limits apply to the whole map |
 | F21 | P0 | Build a blank workflow and edit links. Reuse or update modules in a new draft. Zoom and preview choices stay out of exported files |
 | F22 | P0 | A new project can import components, styles, types, CLI and schema from the package |
+| F23 | P0 | [Local AI navigation](local-agents.md) finds visible neighbors and conditions by ID or alias. Hidden links disappear. Disabled steps omit routes and tools. Studio and CLI guides match in the same language |
 
 ## Data ownership
 

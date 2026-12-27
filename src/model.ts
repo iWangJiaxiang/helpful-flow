@@ -80,6 +80,10 @@ export function matchesNode(node: FlowNode, query: string) {
     .every((word) => content.includes(word));
 }
 
+export function isLocalHref(href: string) {
+  return /^(?:\/(?!\/)|[?#])/.test(href) && !/[\\\s\p{Cc}]/u.test(href);
+}
+
 export function isWebLink(href: string) {
   try {
     const url = new URL(href, "https://example.invalid/");
