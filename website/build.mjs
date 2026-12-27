@@ -6,7 +6,7 @@ import { Marked, Renderer } from "marked";
 import languages from "../examples/languages.json" with { type: "json" };
 import { sampleText } from "../examples/samples.ts";
 import { navigationFor } from "./pages.mjs";
-import { codeSample, escapeHtml, playground, renderPage } from "./template.mjs";
+import { analyticsScript, codeSample, escapeHtml, playground, renderPage } from "./template.mjs";
 
 const output = "docs-dist";
 const manifest = JSON.parse(await readFile("package.json", "utf8"));
@@ -181,18 +181,21 @@ for (const file of [
 ]) {
   await cp(file, join(output, "assets", posix.basename(file)));
 }
-const demos = ["HelpfulFlow.html", "HelpfulFlow-Studio.html", "HelpfulFlow-Agent.html"];
-for (const directory of ["docs/assets", "examples/dsl", "schema", "preview"]) {
-  const extension =
-    directory === "preview" ? ".html" : directory === "docs/assets" ? ".png" : ".json";
+for (const directory of ["docs/assets", "examples/dsl", "schema"]) {
+  const extension = directory === "docs/assets" ? ".png" : ".json";
   for (const file of await readdir(directory)) {
     if (extname(file) !== extension) continue;
-    if (directory === "preview" && !demos.includes(file)) continue;
     await cp(join(directory, file), join(output, directory, file));
   }
 }
-for (const demo of demos) {
-  await readFile(join(output, "preview", demo));
+// Keep the offline downloads self-contained and track only the online previews.
+await mkdir(join(output, "downloads"));
+await mkdir(join(output, "preview"));
+for (const demo of ["HelpfulFlow.html", "HelpfulFlow-Studio.html", "HelpfulFlow-Agent.html"]) {
+  const html = await readFile(join("preview", demo), "utf8");
+  await writeFile(join(output, "downloads", demo), html);
+  const onlineHtml = html.replace("</head>", `${analyticsScript}</head>`);
+  await writeFile(join(output, "preview", demo), onlineHtml);
 }
 await build({
   entryPoints: ["website/playground.tsx"],

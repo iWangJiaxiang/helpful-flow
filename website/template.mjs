@@ -21,6 +21,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import languages from "../examples/languages.json" with { type: "json" };
 
+export const analyticsScript =
+  '<script src="https://web.jiaxiang.wang/api/script.js?siteId=12f53d63af93" defer></script>';
+
 export function icon(component, size = 17) {
   return renderToStaticMarkup(
     createElement(component, { size, strokeWidth: 1.8, "aria-hidden": true }),
@@ -79,6 +82,13 @@ function sidebar(root, page, navigation) {
     .join("");
 }
 
+function downloadLinks(root, labels, size) {
+  const downloadIcon = icon(Download, size);
+  return `<a href="${root}downloads/HelpfulFlow-Studio.html" download>${downloadIcon}${labels.downloadStudio}</a>
+    <a href="${root}downloads/HelpfulFlow.html" download>${downloadIcon}${labels.downloadDemo}</a>
+    <a href="${root}downloads/HelpfulFlow-Agent.html" download>${downloadIcon}${labels.downloadReceiving}</a>`;
+}
+
 function pager(root, page, pages, labels) {
   const index = pages.indexOf(page);
   const previous = pages[index - 1];
@@ -135,6 +145,7 @@ export function renderPage({
   <link rel="stylesheet" href="${root}assets/docs.css">
   <script src="${root}assets/client.js" defer></script>
   ${home ? `<script src="${root}assets/playground.js" defer></script>` : ""}
+  ${analyticsScript}
 </head>
 <body data-root="${docs}">
   <a href="#content" class="skip">${labels.skip}</a>
@@ -167,9 +178,7 @@ export function renderPage({
       ${sidebar(docs, page, navigation)}
       <div class="nav-group small-links">
         <h2>${labels.offline}</h2>
-        <a href="${studio}" download="HelpfulFlow-Studio.html">${icon(Download)}${labels.downloadStudio}</a>
-        <a href="${demo}" download="HelpfulFlow.html">${icon(Download)}${labels.downloadDemo}</a>
-        <a href="${receiving}" download="HelpfulFlow-Agent.html">${icon(Download)}${labels.downloadReceiving}</a>
+        ${downloadLinks(root, labels, 17)}
       </div>
     </nav>
     <main id="content" tabindex="-1">
@@ -182,9 +191,7 @@ export function renderPage({
       ${toc.length ? `<h2>${icon(List, 16)}${labels.contents}</h2><nav>${toc.map((item) => `<a href="#${item.id}">${escapeHtml(item.title)}</a>`).join("")}</nav>` : ""}
       <div class="downloads">
         <h2>${labels.offline}</h2>
-        <a href="${studio}" download="HelpfulFlow-Studio.html">${icon(Download, 16)}${labels.downloadStudio}</a>
-        <a href="${demo}" download="HelpfulFlow.html">${icon(Download, 16)}${labels.downloadDemo}</a>
-        <a href="${receiving}" download="HelpfulFlow-Agent.html">${icon(Download, 16)}${labels.downloadReceiving}</a>
+        ${downloadLinks(root, labels, 16)}
       </div>
     </aside>
   </div>
