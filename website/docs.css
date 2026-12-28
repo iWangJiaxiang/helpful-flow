@@ -230,6 +230,10 @@
   .topbar .icon-button {
     color: var(--text);
   }
+  .github {
+    display: grid;
+    place-items: center;
+  }
   .language {
     display: inline-flex;
     align-items: center;
@@ -910,6 +914,9 @@
   }
 }
 @media (max-width: 365px) {
+  .topbar-inner {
+    gap: 1px;
+  }
   .language span,
   .example-caption a svg {
     display: none;
