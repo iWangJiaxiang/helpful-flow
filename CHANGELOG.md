@@ -1,5 +1,13 @@
 # 更新记录
 
+## 0.5.0
+
+Set `layout="wrap"` on a long map to follow arrows across rows. The default height target is 360 CSS pixels. See the [React example](https://helpful-flow.jiaxiang.wang/en/api/#fit-a-long-map-into-a-fixed-width) or open [File delivery](https://helpful-flow.jiaxiang.wang/en/examples/dsl/delivery.flow.json) in Studio.
+
+- 内嵌图和弹窗新增 `layout="wrap"`。容器宽度变化时重新折行，保留分支、汇合、回环、自环和条件全文。原有布局行为不变。
+- `maxHeight` 默认 360 像素，折行时按目标高度调整分行和间距。空间不足时保留字号，让图自然增高。
+- DSL v1、Schema、命令行和工作台支持这两个字段。可在工作台选择[文件交付](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/delivery.flow.json)查看效果。
+
 ## 0.4.0
 
 DSL v1 now supports self-loops. Both inline and dialog maps show the return arrow even if permissions leave just one step. Long conditions wrap in full. Try [Retry a request](https://helpful-flow.jiaxiang.wang/en/examples/dsl/retry.flow.json) in Studio. This release also includes local agent queries and joined search terms.

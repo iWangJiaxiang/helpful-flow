@@ -1,6 +1,6 @@
 # Workflow DSL v1
 
-A `.flow.json` file holds the steps, wording and branches for one map. Your app decides which step is current and where links lead. HelpfulFlow 0.4.x reads existing DSL v1 files from 0.2 and 0.3. The file format has its own version number.
+A `.flow.json` file holds the steps, wording and branches for one map. Your app decides which step is current and where links lead. HelpfulFlow 0.5.x reads existing DSL v1 files from 0.2 through 0.4. The file format has its own version number.
 
 ## 1. Start with three steps
 
@@ -101,10 +101,13 @@ Run `check` on workflows, modules or styles. Run `compile` on one complete workf
 | `$schema` | Editor hint up to 1,024 characters. Ignored at runtime |
 | `currentId` | ID of an existing step. Your app can set this from the route |
 | `paths` | Up to 128 entries. Omit for sequential steps, `[]` for independent ones. In a modular workflow, write each link between modules at the top level |
-| `layout` | `auto`, `horizontal`, `vertical` or `list` |
+| `layout` | `auto`, `wrap`, `horizontal`, `vertical` or `list` |
+| `maxHeight` | Positive integer in CSS pixels. Defaults to `360` and applies only to `wrap` |
 | `edgeStyle` | `curve`, `straight` or `step` |
 | `theme` | `system`, `light` or `dark` |
 | `density` | `comfortable` or `compact` |
+
+Since 0.5.0 you can set `"layout": "wrap"` and `"maxHeight": 360` at the top level, as in [File delivery](../../examples/dsl/delivery.flow.json). In Studio, choose **Style → Layout → Wrap** and set the target height. The diagram uses more height when needed to preserve the font size and full conditions. See [layout details](API.md#fit-a-long-map-into-a-fixed-width).
 
 ### Steps
 

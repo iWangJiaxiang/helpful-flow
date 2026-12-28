@@ -27,6 +27,7 @@ export interface FlowDefinition {
   steps: readonly FlowStep[];
   paths?: readonly FlowPath[];
   layout?: FlowLayout;
+  maxHeight?: number;
   edgeStyle?: EdgeStyle;
   theme?: FlowTheme;
   density?: "comfortable" | "compact";
@@ -349,6 +350,7 @@ export function compileFlow(input: unknown): CompiledFlow {
     "appearance",
     "paths",
     "layout",
+    "maxHeight",
     "edgeStyle",
     "theme",
     "density",
@@ -362,7 +364,20 @@ export function compileFlow(input: unknown): CompiledFlow {
   if ("appearance" in source) flow.appearance = readAppearance(source.appearance, "$.appearance");
   if ("currentId" in source) flow.currentId = referencedId(source.currentId, "$.currentId", ids);
   if ("layout" in source)
-    flow.layout = readChoice(source.layout, "$.layout", ["auto", "horizontal", "vertical", "list"]);
+    flow.layout = readChoice(source.layout, "$.layout", [
+      "auto",
+      "wrap",
+      "horizontal",
+      "vertical",
+      "list",
+    ]);
+  if ("maxHeight" in source) {
+    const { maxHeight } = source;
+    if (typeof maxHeight !== "number" || !Number.isInteger(maxHeight) || maxHeight < 1) {
+      throw new FlowDslError("FIELD", "$.maxHeight", "Expected a positive integer in pixels.");
+    }
+    flow.maxHeight = maxHeight;
+  }
   if ("theme" in source)
     flow.theme = readChoice(source.theme, "$.theme", ["light", "dark", "system"]);
   if ("edgeStyle" in source)

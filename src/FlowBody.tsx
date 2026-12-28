@@ -167,7 +167,7 @@ export function FlowBody<Data>(props: BodyProps<Data>) {
     : defaultFooter;
 
   return (
-    <div className="helpful-flow-body">
+    <div className="helpful-flow-body" data-layout={layout}>
       {showHeader && (
         <header {...part("header")}>
           <span className="helpful-flow-mark">

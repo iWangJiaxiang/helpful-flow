@@ -7,6 +7,8 @@ import { useStudioLabels } from "./messages.js";
 interface AppearanceEditorProps {
   appearance: FlowAppearance;
   layout: FlowLayout;
+  maxHeight?: number;
+  onMaxHeight: (height: number | undefined) => void;
   onLayout: (layout: FlowLayout) => void;
   onStyle: (appearance: FlowAppearance) => void;
   onReset: () => void;
@@ -61,6 +63,8 @@ export function AppearanceEditor({
   appearance,
   layout,
   onLayout,
+  maxHeight,
+  onMaxHeight,
   onStyle,
   onReset,
 }: AppearanceEditorProps) {
@@ -180,11 +184,28 @@ export function AppearanceEditor({
             {labels.layout}
             <select value={layout} onChange={(event) => onLayout(event.target.value as FlowLayout)}>
               <option value="auto">{labels.auto}</option>
+              <option value="wrap">{labels.wrap}</option>
               <option value="horizontal">{labels.horizontal}</option>
               <option value="vertical">{labels.vertical}</option>
               <option value="list">{labels.list}</option>
             </select>
           </label>
+          {layout === "wrap" && (
+            <label className="studio-setting">
+              {labels.maxHeight}
+              <input
+                type="number"
+                min="1"
+                placeholder="360"
+                value={maxHeight ?? ""}
+                onChange={(event) => {
+                  const field = event.currentTarget;
+                  if (field.validity.valid)
+                    onMaxHeight(field.value ? field.valueAsNumber : undefined);
+                }}
+              />
+            </label>
+          )}
           <label className="studio-setting studio-range">
             {labels.radius}
             <input

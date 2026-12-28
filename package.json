@@ -1,6 +1,6 @@
 {
   "name": "helpful-flow",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Searchable React flowcharts for onboarding and in-app navigation. Local AI agents can use the same map to find pages, steps and branch conditions.",
   "license": "MIT",
   "keywords": [
@@ -92,7 +92,7 @@
     "build-storybook": "storybook build",
     "demo": "node scripts/build-demo.mjs",
     "demo:codex": "node scripts/build-codex-demo.mjs",
-    "check": "npm run compile:example && npm run lint && npm run typecheck && node bin/helpful-flow.mjs check examples/dsl/purchase.flow.json examples/dsl/publishing.flow.json examples/dsl/creation.flow.json examples/dsl/retry.flow.json examples/dsl/forest.appearance.json examples/dsl/archive.module.json && publint --strict",
+    "check": "npm run compile:example && npm run lint && npm run typecheck && node bin/helpful-flow.mjs check examples/dsl/purchase.flow.json examples/dsl/publishing.flow.json examples/dsl/creation.flow.json examples/dsl/retry.flow.json examples/dsl/delivery.flow.json examples/dsl/forest.appearance.json examples/dsl/archive.module.json && publint --strict",
     "prepack": "npm run build",
     "compile:example": "npm run build && node bin/helpful-flow.mjs compile examples/dsl/purchase.flow.json -o examples/generated/purchase.ts && node bin/helpful-flow.mjs agent examples/dsl/purchase.flow.json --locale zh -o examples/generated/llms.txt",
     "prestorybook": "npm run compile:example",

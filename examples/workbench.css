@@ -511,7 +511,7 @@
   justify-content: space-between;
   gap: 12px;
 }
-.studio-setting select,
+.studio-setting :is(select, input[type="number"]),
 .studio-form :is(input:not([type="checkbox"]), select, textarea) {
   display: block;
   background: #fff;
@@ -523,7 +523,7 @@
   border-radius: 7px;
   box-shadow: 0 1px 2px rgb(17 22 28 / 3%);
 }
-.studio-setting select {
+.studio-setting :is(select, input[type="number"]) {
   width: 114px;
 }
 .studio-setting output {

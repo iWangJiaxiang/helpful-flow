@@ -30,7 +30,7 @@ export interface FlowEdge {
   dashed?: boolean;
 }
 
-export type FlowLayout = "auto" | "horizontal" | "vertical" | "list";
+export type FlowLayout = "auto" | "wrap" | "horizontal" | "vertical" | "list";
 export type FlowTheme = "light" | "dark" | "system";
 export type EdgeStyle = "curve" | "step" | "straight";
 
@@ -145,6 +145,8 @@ export interface HelpfulFlowProps<Data = unknown> {
   locale?: string;
   labels?: Partial<FlowLabels>;
   layout?: FlowLayout;
+  /** Preferred height in CSS pixels for wrap layout. Content stays readable if it needs more space. */
+  maxHeight?: number;
   showViewToggle?: boolean;
   edgeStyle?: EdgeStyle;
   animateEdges?: boolean;

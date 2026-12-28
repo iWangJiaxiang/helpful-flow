@@ -77,6 +77,8 @@
   "mode": "Color mode",
   "layout": "Layout",
   "auto": "Automatic",
+  "wrap": "Wrap",
+  "maxHeight": "Target height (px)",
   "horizontal": "Horizontal",
   "vertical": "Vertical",
   "radius": "Corner radius",

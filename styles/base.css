@@ -615,3 +615,56 @@
   .helpful-flow-viewport {
   border-top: 0;
 }
+
+/* In a wide embedded map the title and search can share one line. */
+@container helpful-flow (min-width: 680px) {
+  .helpful-flow-inline
+    .helpful-flow-body[data-layout="wrap"]:has(> .helpful-flow-header + .helpful-flow-search) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 38%;
+    align-items: center;
+  }
+  .helpful-flow-inline .helpful-flow-body[data-layout="wrap"] .helpful-flow-header {
+    padding-block: 8px;
+  }
+  .helpful-flow-inline
+    .helpful-flow-body[data-layout="wrap"]
+    .helpful-flow-header
+    + .helpful-flow-search {
+    height: 36px;
+    margin: 0 12px;
+  }
+  .helpful-flow-inline
+    .helpful-flow-body[data-layout="wrap"]
+    :is(.helpful-flow-viewport, .helpful-flow-footer) {
+    grid-column: 1 / -1;
+  }
+  .helpful-flow-inline .helpful-flow-body[data-layout="wrap"] .helpful-flow-footer {
+    min-height: 34px;
+    padding-block: 6px;
+  }
+}
+.helpful-flow .helpful-flow-body[data-layout="wrap"] .helpful-flow-viewport {
+  padding: 8px 12px;
+}
+.helpful-flow-body[data-layout="wrap"]
+  .helpful-flow-viewport[data-view="diagram"]
+  .helpful-flow-node {
+  padding: 6px;
+  gap: 6px 4px;
+}
+.helpful-flow-body[data-layout="wrap"]
+  .helpful-flow-viewport[data-view="diagram"]
+  .helpful-flow-icon {
+  width: 24px;
+  height: 24px;
+}
+.helpful-flow-viewport[data-view="diagram"] .helpful-flow-node[data-single-row] {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.helpful-flow-viewport
+  .helpful-flow-node[data-single-row]
+  :is(.helpful-flow-copy, .helpful-flow-indicator) {
+  grid-column: auto;
+  grid-row: auto;
+}

@@ -1,6 +1,6 @@
 # HelpfulFlow DSL v1 规范与接入指南
 
-**适用版本**　helpful-flow 0.4.x（兼容 0.2 和 0.3 的源文件）　·　**推荐扩展名**　`.flow.json`　·　[JSON Schema](../schema/flow-v1.schema.json)
+**适用版本**　helpful-flow 0.5.x（兼容 0.2 至 0.4 的源文件）　·　**推荐扩展名**　`.flow.json`　·　[JSON Schema](../schema/flow-v1.schema.json)
 
 每个 `.flow.json` 文件描述一张流程图。把步骤、分支和文字写进文件，页面根据当前路由标出用户的位置。流程文件的 `version` 是 `1`，升级 npm 包时可以继续用它。
 
@@ -151,10 +151,13 @@ export function PublishingFlow() {
 | `$schema` | 否 | 编辑器提示地址，最多 1024 字符。运行时忽略，不发出请求 |
 | `currentId` | 否 | 填一个已有的步骤 ID。页面可以从当前路由取值，覆盖这里的设置 |
 | `paths` | 否 | 最多 128 个路径项。适用于平铺图或模块内部。省略时顺序相连，`[]` 表示并列。模块化文档顶层 paths 只追加显式连线 |
-| `layout` | 否 | `auto`、`horizontal`、`vertical`、`list` |
+| `layout` | 否 | `auto`、`wrap`、`horizontal`、`vertical`、`list` |
+| `maxHeight` | 否 | 正整数，单位为 CSS 像素。只在 `wrap` 下生效，默认 `360` |
 | `edgeStyle` | 否 | `curve`、`straight`、`step` |
 | `theme` | 否 | `system`、`light`、`dark` |
 | `density` | 否 | `comfortable`、`compact` |
+
+从 0.5.0 起，可以像[文件交付](../examples/dsl/delivery.flow.json)一样，在流程顶层写 `"layout": "wrap"` 和 `"maxHeight": 360`。工作台里的「样式 → 布局方向 → 自动折行」会保存这两个设置。组件会尽量在目标高度内排下整张图。内容过多时会增加高度，保留原字号和条件全文。见[布局说明](API.md#在固定宽度内折行)。
 
 ### 步骤
 

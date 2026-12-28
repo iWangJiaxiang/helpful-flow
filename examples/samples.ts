@@ -43,6 +43,21 @@ const english: Record<string, string> = {
   查看回执: "View receipt",
   结果不确定时重试原请求: "Retry the original request if the outcome is unclear",
   收到确认: "Confirmed",
+  文件交付: "File delivery",
+  选择文件: "Select files",
+  设置格式: "Set format",
+  检查预览: "Preview",
+  发送邮件: "Send email",
+  生成链接: "Create link",
+  归档文件: "Archive files",
+  已选择: "Selected",
+  已设置: "Ready",
+  邮件交付: "By email",
+  链接分享: "By link",
+  邮件已发出: "Email sent",
+  链接已发送: "Link shared",
+  待确认时重新查询: "Check again if pending",
+  已签收: "Received",
 };
 
 export function sampleText(sample: unknown, language: string) {
