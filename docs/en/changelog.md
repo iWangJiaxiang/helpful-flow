@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
+- DSL v1 accepts self-loops. Set `from` and `to` to the same step or write `"execution -> execution"`. In Studio, choose **Return to this step** under **Next steps** or open [Retry a request](../../examples/dsl/retry.flow.json).
+- Inline and dialog maps show the return arrow even when permissions leave just one visible step. Long conditions wrap on the map. Lists and screen readers include the full condition.
 - Open **AI navigation** in Studio to look up a step by name or alias and download `llms.txt` for a local agent. The new `helpful-flow agent` command queries the same workflow. Apps can tell an agent which tools are available at each step through `helpful-flow/agent`.
 - [Try a delivery](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en) or [watch the Codex replay](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Agent.html?lang=en&mode=codex). A fresh session found the map, posted one receipt and checked stock. Use `npm run demo:codex -- --locale en --no-instructions` to create a [sample warehouse](local-agents.md) without `AGENTS.md`.
 - Diagrams, Studio, the CLI and agent queries now recognize joined terms. For example, `manualedit` matches the alias “manual” and “edit” in **Edit by hand** on the same step.

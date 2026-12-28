@@ -32,8 +32,8 @@
 - `src/InlineHelpfulFlow.tsx` 提供常驻区域。`src/RemoteHelpfulFlow.tsx` 按打开状态或预加载设置读取配置，并复用弹层。
 - `src/FlowBody.tsx` 维护本次查询、高亮和激活顺序。数据变化后选中项必须仍可见、可用。
 - `src/model.ts` 处理词条、默认搜索、可见关系与链接协议。`src/types.ts` 是接口依据。
-- `src/layout.ts` 使用临时图节点键调用 Dagre，步骤 ID 与内部图键分开。按宽度选择方向，按内容高度调整几何。
-- `src/FlowCanvas.tsx` 使用 HTML 节点和装饰性 SVG 连接线。ResizeObserver 感知文字换行和内容变化。可读关系附在节点描述上。
+- `src/layout.ts` 使用临时图节点键调用 Dagre，步骤 ID 与内部图键分开。横排时在节点下方为自环留出空间，竖排时放在右侧。
+- `src/FlowCanvas.tsx` 使用 HTML 显示节点和条件，用 SVG 绘制箭头。ResizeObserver 测量换行后的文字和节点尺寸。读屏器从节点描述中读取条件和方向。
 - `styles.css` 与 `src/styles.ts` 定义独立部位和主题根，样式仅作用于组件内部。
 - `examples/` 提供采购、写作和团队示例。`stories/` 使用相同示例，`scripts/build-demo.mjs` 生成无外部请求的单文件演示。
 

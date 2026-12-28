@@ -1,4 +1,4 @@
-# HelpfulFlow requirements · 0.3
+# HelpfulFlow requirements · 0.4
 
 ## Goals
 
@@ -24,7 +24,7 @@ P0 items are essential to completing the task. P1 items help teams adapt the com
 | F01 | P0 | Only the trigger occupies space when closed. Opening and canceling preserve input and scroll |
 | F02 | P0 | Click opens immediately. Hover waits and cancels on exit. Touch requires a tap |
 | F03 | P0 | Escape, close, backdrop and empty canvas dismiss the dialog and restore focus |
-| F04 | P0 | Sequential, branching, joining and independent steps have readable conditions |
+| F04 | P0 | Maps support sequences, branches, joins, self-loops and independent steps. Long conditions wrap. A self-loop keeps its arrow and condition when permissions leave a single step |
 | F05 | P0 | Choose a step once to open a link or run a callback. Cancel to keep the map open |
 | F06 | P0 | Current position and highlighted selection differ. Search covers names, descriptions and aliases |
 | F07 | P0 | Hidden steps leave no visible connections. Disabled steps explain why and are skipped |

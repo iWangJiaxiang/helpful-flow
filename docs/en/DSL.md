@@ -1,6 +1,6 @@
 # Workflow DSL v1
 
-A `.flow.json` file holds the steps, wording and branches for one map. Your app decides which step is current and where links lead. Version 1 works with HelpfulFlow 0.3.x and existing 0.2 files. The file format has its own version number.
+A `.flow.json` file holds the steps, wording and branches for one map. Your app decides which step is current and where links lead. HelpfulFlow 0.4.x reads existing DSL v1 files from 0.2 and 0.3. The file format has its own version number.
 
 ## 1. Start with three steps
 
@@ -145,7 +145,24 @@ A chain uses ASCII `->`, accepts whitespace around IDs and needs at least two ID
 }
 ```
 
-The compiler expands paths in order. When two paths share the same arrow, use the same label and line style for both. Leaving out `dashed` means `false`. Each arrow needs two different steps. A route can loop back to an earlier step. If you hide B in A → B → C, both arrows disappear.
+The compiler expands paths in order. Both endpoints must exist. Duplicate arrows must have matching labels and line styles. Leaving out `dashed` means `false`. The limit is 128 distinct arrows. Long conditions wrap on the diagram. If you hide B in A → B → C, both arrows disappear.
+
+### Self-loops and retries
+
+Starting with HelpfulFlow 0.4.0, `from` and `to` can point to the same step. The arrow below tells the reader when to return to **Send request**. Your app decides whether to retry.
+
+```json
+{
+  "version": 1,
+  "title": "Retry a request",
+  "steps": [{ "id": "execution", "label": "Send request" }],
+  "paths": [
+    { "from": "execution", "to": "execution", "label": "Retry the original request if the outcome is unclear" }
+  ]
+}
+```
+
+For an unlabeled loop, use `"execution -> execution"`. Inside a module, use its local IDs. In the [example with a success branch](../../examples/dsl/retry.flow.json), set `hidden: true` on **View receipt**. Only **Send request** and its loop remain. Hiding **Send request** also hides its loop.
 
 ## 5. Validation, themes and permissions
 

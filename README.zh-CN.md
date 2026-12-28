@@ -76,6 +76,8 @@ npm install @iwangjiaxiang/helpful-flow
 
 默认按顺序连线。要画出分支或汇合，用 `edges` 里的 `source` 和 `target` 指定起点和终点。步骤互相独立时传 `edges={[]}`。屏幕较窄时，流程图会竖排或改用列表。从旧版升级可以看[迁移对照表](CHANGELOG.md#迁移到-helpfulflow)。
 
+要表示重试，把 `source` 和 `target` 设成同一个步骤 ID。在[请求重试示例](examples/dsl/retry.flow.json)里，对应的写法是让 `from` 和 `to` 相同。即使权限过滤后只剩这一步，也能看到返回箭头。长条件会换行显示全文。
+
 ## 在工作台画一张自己的图
 
 [打开 HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=zh)，从「AI 内容创作」示例开始。选中「手动编辑」或「AI 润色」，看看两条路怎么走到「发布文章」。
@@ -98,7 +100,7 @@ npm install @iwangjiaxiang/helpful-flow
 
 想知道助手能从图里读到什么？在工作台选「采购入库流程」，点 **AI 导航 → 查询步骤**，搜「验收」。结果里有收货页面 `/stock`，也能看到直接采购和合同采购这两条路。切回 **流程索引**，下载 `llms.txt`，把它的路径写进项目的助手说明。
 
-如果已安装的版本提供 `agent` 命令，也可以把[采购示例](examples/dsl/purchase.flow.json)保存为 `purchase.flow.json`，在项目目录里查询。
+从 HelpfulFlow 0.4.0 起，可以把[采购示例](examples/dsl/purchase.flow.json)保存为 `purchase.flow.json`，在项目目录里查询。
 
 ```sh
 npx --no-install helpful-flow agent purchase.flow.json --query 验收

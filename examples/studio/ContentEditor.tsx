@@ -92,6 +92,7 @@ export function ContentEditor({
   const destinations = nodes.filter(
     (node) => node.id !== step.id && !next.some((edge) => edge.target === node.id),
   );
+  const canLoop = !next.some((edge) => edge.target === step.id);
   return (
     <div className="studio-fields">
       <section>
@@ -250,7 +251,7 @@ export function ContentEditor({
             </div>
           );
         })}
-        {destinations.length > 0 && (
+        {(destinations.length > 0 || canLoop) && (
           <form
             className="studio-form"
             onSubmit={(event) => {
@@ -271,6 +272,11 @@ export function ContentEditor({
                     {node.label} · {node.id}
                   </option>
                 ))}
+                {canLoop && (
+                  <option value={step.id}>
+                    {labels.backToStep} · {step.label}
+                  </option>
+                )}
               </select>
             </label>
             <input

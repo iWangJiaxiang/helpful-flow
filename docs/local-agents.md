@@ -109,7 +109,7 @@ codex exec --ephemeral --sandbox workspace-write --skip-git-repo-check 'PO-1024 
 
 ### 从命令行查询
 
-把[采购示例](../examples/dsl/purchase.flow.json)保存为 `flows/purchase.flow.json`。在已安装支持 `agent` 命令的 HelpfulFlow 版本的项目里，可以直接查询。第一条命令会覆盖指定的索引文件，适合在流程更新时重新运行。
+把[采购示例](../examples/dsl/purchase.flow.json)保存为 `flows/purchase.flow.json`。在安装了 HelpfulFlow 0.4.0 或更新版本的项目里，可以直接查询。第一条命令会覆盖指定的索引文件，适合在流程更新时重新运行。
 
 ```sh
 npx --no-install helpful-flow agent flows/purchase.flow.json -o flows/purchase/llms.txt --locale zh

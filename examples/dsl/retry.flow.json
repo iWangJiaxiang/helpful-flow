@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schema/flow-v1.schema.json",
+  "version": 1,
+  "title": "请求重试",
+  "currentId": "execution",
+  "steps": [{ "id": "execution", "label": "发送请求" }, { "id": "receipt", "label": "查看回执" }],
+  "paths": [
+    { "from": "execution", "to": "execution", "label": "结果不确定时重试原请求" },
+    { "from": "execution", "to": "receipt", "label": "收到确认" }
+  ]
+}

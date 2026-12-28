@@ -1,4 +1,4 @@
-# HelpfulFlow API · 0.3
+# HelpfulFlow API · 0.4
 
 ```tsx
 import { HelpfulFlow, InlineHelpfulFlow, enUS, zhCN, matchesNode, prepareFlow } from "helpful-flow";
@@ -20,7 +20,7 @@ Inline adds `showHeader?: boolean` (default `true`). Hiding the header keeps the
 | --- | --- | --- |
 | `title` | Required string | Visible heading and accessible name |
 | `nodes` | Required `readonly FlowNode<Data>[]` | Order controls keyboard navigation and results. Provide a new array when updating |
-| `edges` | Optional `readonly FlowEdge[]` | Omit for a sequence. Pass `[]` for independent entries. Explicit edges allow branches and joins |
+| `edges` | Optional `readonly FlowEdge[]` | Omit for a sequence. Pass `[]` for independent entries. Explicit edges allow branches, joins and self-loops |
 | `currentId` | `string \| undefined` | Marks the current step. Opening highlights it if enabled, otherwise the first available item. Explicit `undefined` clears a spread value, even with `exactOptionalPropertyTypes` |
 | `onSelect` | `(node) => void` or `(node) => boolean` | Return `false` synchronously to stay on the page and keep the dialog open |
 | `navigate` | `(href, node) => void` | Handles regular same-window links. For nodes without a link, use `onSelect` |
@@ -43,7 +43,9 @@ Inline adds `showHeader?: boolean` (default `true`). Hiding the header keeps the
 | `status?` | `"done"` or `"warning"`. The app sets these independently of authorization |
 | `data?: Data` | Extra data passed to callbacks. Search skips this field |
 
-Give each `FlowEdge` two string IDs, `source` and `target`. Add `label?: string` for a condition or `dashed?: boolean` for a dashed line. Hiding or removing either step removes the link. The diagram shortens labels after ten characters. The text description keeps the full label.
+Give each `FlowEdge` two string IDs, `source` and `target`. Add `label?: string` for a condition or `dashed?: boolean` for a dashed line. Use the same ID twice for a self-loop, for example `{ source: "execution", target: "execution", label: "Retry if the outcome is unclear" }`. The loop stays visible if permissions leave only that step. Hiding the step removes all its links.
+
+Inline and dialog maps wrap long conditions. Lists and screen reader descriptions identify a self-loop with “Return to this step” and keep the full condition. Use `labels={{ loop: "Retry this step" }}` to change the wording. The app handles any retries.
 
 ## Opening, closing and interaction
 

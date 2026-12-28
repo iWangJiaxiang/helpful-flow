@@ -19,6 +19,7 @@ Type “Two boxes missing” in **Working notes**. Visit another step and come b
 | Check mark or exclamation mark | A step is complete or needs attention |
 | Lock | You can’t open this step. Look below its name for a reason |
 | Text on an arrow | When to take that branch |
+| Arrow back to the same step | When to repeat the step, such as retrying a request. Long conditions wrap to show the full text |
 
 Choosing **Review** takes you to the review page. In a purchasing app, you’d confirm the order there.
 
@@ -62,7 +63,7 @@ A link to a specific language opens in that language. Other links use your saved
 Open [Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en) or run `npm run dev` in a checkout. Try both editing paths in the writing example. To start from scratch, open the workflow menu at the top left and choose **New workflow**.
 
 1. Under **Content**, edit a step’s name, description, search aliases, URL or icon. Select **Set as default step** if you want the map to open at that step. Choose **Apply changes**.
-2. Select the previous step and choose **Add step**. Leave **Connect from** checked to link the two. To connect existing steps, select the first one, pick a destination under **Next steps** and choose **Add link**.
+2. Select the previous step and choose **Add step**. Leave **Connect from** checked to link the two. To connect existing steps, select the first one, pick a destination under **Next steps** and choose **Add link**. For a retry, choose **Return to this step** and enter a condition. See **Retry a request** in the workflow menu for an example.
 3. Click a step on the map to follow a branch. You’ll stay in Studio. Choose **Preview** to try the dialog.
 4. Under **Style**, compare Soft, Minimal and Bold. Adjust the colors, corners and connectors. Choose **Save style** to use the same settings on another map.
 5. Choose **Get code**, then download **Workflow JSON**. Import the file to continue editing later. Zoom, list view and the step you tried in the preview stay out of the file.

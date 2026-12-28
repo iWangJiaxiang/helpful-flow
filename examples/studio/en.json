@@ -123,6 +123,7 @@
   "removeLinkTo": "Remove link to",
   "removeLink": "Remove this link",
   "connectTo": "Connect to an existing step",
+  "backToStep": "Return to this step",
   "condition": "Branch condition",
   "addLink": "Add link",
   "removeStep": "Remove this step",

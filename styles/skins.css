@@ -101,19 +101,15 @@
   .helpful-flow-indicator {
   color: color-mix(in srgb, var(--helpful-flow-muted) 70%, var(--helpful-flow-surface));
 }
-.helpful-flow[data-skin] .helpful-flow-edge-label text {
+.helpful-flow[data-skin] .helpful-flow-edge-label {
   font-size: 12px;
   font-weight: 550;
+  border-radius: 10px;
 }
-.helpful-flow[data-skin] .helpful-flow-edge-label rect {
-  rx: 10px;
-}
-.helpful-flow[data-skin] .helpful-flow-edge-label[data-active="true"] text {
-  fill: var(--helpful-flow-accent-ink);
-}
-.helpful-flow[data-skin] .helpful-flow-edge-label[data-active="true"] rect {
-  stroke: color-mix(in srgb, var(--helpful-flow-accent) 38%, var(--helpful-flow-surface));
-  fill: var(--helpful-flow-accent-soft);
+.helpful-flow[data-skin] .helpful-flow-edge-label[data-active="true"] {
+  color: var(--helpful-flow-accent-ink);
+  border-color: color-mix(in srgb, var(--helpful-flow-accent) 38%, var(--helpful-flow-surface));
+  background: var(--helpful-flow-accent-soft);
 }
 .helpful-flow[data-skin].helpful-flow-trigger,
 .helpful-flow[data-skin] .helpful-flow-retry {

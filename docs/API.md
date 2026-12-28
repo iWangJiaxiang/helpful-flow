@@ -1,4 +1,4 @@
-# HelpfulFlow API 参考 · 0.3
+# HelpfulFlow API 参考 · 0.4
 
 ```tsx
 import { InlineHelpfulFlow, HelpfulFlow, enUS, zhCN, matchesNode, prepareFlow } from "helpful-flow";
@@ -22,7 +22,7 @@ import "helpful-flow/styles.css";
 | --- | --- | --- |
 | `title` | `string`，必填 | 可见标题与对话框的无障碍名称 |
 | `nodes` | `readonly FlowNode<Data>[]`，必填 | 顺序决定键盘遍历与搜索结果顺序。用新数组更新数据 |
-| `edges` | `readonly FlowEdge[]`，省略时顺序连接 | `[]` 表示独立入口，显式关系允许分支和汇合 |
+| `edges` | `readonly FlowEdge[]`，省略时顺序连接 | `[]` 表示独立入口，显式关系允许分支、汇合和自环 |
 | `currentId` | `string \| undefined`，可显式清除配置中的默认值 | 标记所在步骤。打开时优先高亮此项，缺失或禁用时选择第一个可用节点 |
 | `onSelect` | `(node) => void` 或 `(node) => boolean` | 打开步骤前调用，返回 `false` 阻止默认跳转与关闭 |
 | `navigate` | `(href, node) => void` | 接管普通同窗链接。没有链接的节点使用 `onSelect` |
@@ -45,7 +45,9 @@ import "helpful-flow/styles.css";
 | `status?: "done" 或 "warning"` | 根据记录标出已完成或需留意的步骤。访问权限单独设置 |
 | `data?: Data` | 随节点传给回调的数据，比如路由名称。不参与默认搜索 |
 
-`FlowEdge` 包含必填字符串 `source` 和 `target`，可选 `label?: string` 和 `dashed?: boolean`。来源或目标不可见时移除关系。标签应简短。图上超过十个字符会省略，关系文本保留完整文案。
+`FlowEdge` 包含必填字符串 `source` 和 `target`，可选 `label?: string` 和 `dashed?: boolean`。两端使用同一个 ID 就能画出自环，例如 `{ source: "execution", target: "execution", label: "结果不确定时重试原请求" }`。权限过滤后即使只剩这一步，自环也会保留。隐藏该步骤会移除它的所有连线。
+
+内嵌图和弹窗都会把长条件换行显示。列表和读屏说明用「回到本步骤」标出自环，并保留完整条件。可以传入 `labels={{ loop: "重试本步骤" }}` 修改提示。连线只说明流程，组件不会自动重试。
 
 ## 打开、关闭与交互
 

@@ -10,6 +10,7 @@ const sources = {
   purchase: "./flows/purchase.flow.json",
   creation: "./flows/creation.flow.json",
   publishing: "./flows/publishing.flow.json",
+  retry: "./flows/retry.flow.json",
   missing: "./flows/missing.flow.json",
 };
 

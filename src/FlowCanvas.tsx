@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { Glyph } from "./icons.js";
-import { computeLayout, connectionPath } from "./layout.js";
+import { computeLayout } from "./layout.js";
 import { isUnavailable } from "./model.js";
 import type { PartProps } from "./styles.js";
 import type { FlowEdge, FlowLabels, FlowNode, HelpfulFlowProps } from "./types.js";
@@ -67,19 +67,20 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
   } = props;
   const marker = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [width, setWidth] = useState(0);
-  const [heights, setHeights] = useState<ReadonlyMap<string, number>>(() => new Map());
+  const [sizes, setSizes] = useState(() => new Map<string, { width: number; height: number }>());
   const diagram = useMemo(
     () =>
       computeLayout({
         nodes: flow.nodes,
         edges: flow.edges,
-        heights,
+        sizes,
         width,
         layout,
+        edgeStyle,
         compact: density === "compact",
         spacious: Boolean(props.appearance?.skin) && width >= 920 && density !== "compact",
       }),
-    [flow, heights, width, layout, density, props.appearance?.skin],
+    [flow, sizes, width, layout, edgeStyle, density, props.appearance?.skin],
   );
   const view = diagram ? "diagram" : "list";
   const byId = useMemo(() => new Map(flow.nodes.map((node) => [node.id, node])), [flow]);
@@ -98,16 +99,19 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
   useBrowserLayoutEffect(() => {
     const frame = viewport.current;
     if (!frame || view !== "diagram" || !nodes.length) return;
-    const boxes = frame.querySelectorAll<HTMLElement>("[data-flow-box]");
+    const boxes = frame.querySelectorAll<HTMLElement>("[data-flow-box], .helpful-flow-edge-label");
     function measure() {
-      const next = new Map<string, number>();
+      const next = new Map<string, { width: number; height: number }>();
       for (const box of boxes) {
-        if (box.dataset.flowBox) next.set(box.dataset.flowBox, box.offsetHeight);
+        const id = box.dataset.flowBox;
+        const key = id ? `node:${id}` : `label:${box.textContent}`;
+        next.set(key, { width: box.offsetWidth, height: box.offsetHeight });
       }
-      setHeights((previous) => {
+      setSizes((previous) => {
         if (next.size !== previous.size) return next;
-        for (const [id, height] of next) {
-          if (previous.get(id) !== height) return next;
+        for (const [key, size] of next) {
+          const last = previous.get(key);
+          if (last?.width !== size.width || last.height !== size.height) return next;
         }
         return previous;
       });
@@ -116,7 +120,7 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
     const observer = new ResizeObserver(measure);
     for (const box of boxes) observer.observe(box);
     return () => observer.disconnect();
-  }, [viewport, view, nodes]);
+  }, [viewport, view, nodes, flow.edges]);
 
   useBrowserLayoutEffect(() => {
     if (!nodes.length || (diagram && !diagram.boxes.size)) return;
@@ -132,16 +136,26 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
     const state = disabled ? "lock" : (node.status ?? "open");
     const statusLabel = disabled ? labels.disabled : node.status && labels[node.status];
     const description = (disabled && node.disabledReason) || node.description;
-    const incoming = flow.edges
-      .filter((edge) => edge.target === node.id)
-      .map((edge) => [byId.get(edge.source)?.label, edge.label].filter(Boolean).join(" · "));
-    const outgoing = flow.edges
-      .filter((edge) => edge.source === node.id)
-      .map((edge) => [byId.get(edge.target)?.label, edge.label].filter(Boolean).join(" · "));
+    const incoming: string[] = [];
+    const outgoing: string[] = [];
+    const loops: string[] = [];
+    for (const edge of flow.edges) {
+      const condition = edge.label ? ` · ${edge.label}` : "";
+      if (edge.source === node.id && edge.target === node.id) {
+        loops.push((labels.loop ?? `${labels.to} ${node.label}`) + condition);
+      } else if (edge.target === node.id) {
+        incoming.push(byId.get(edge.source)?.label + condition);
+      } else if (edge.source === node.id) {
+        outgoing.push(byId.get(edge.target)?.label + condition);
+      }
+    }
     const from = incoming.length ? `${labels.from} ${incoming.join(" / ")}` : "";
+    const relations = [from, ...loops].filter(Boolean).join(", ");
     const to = outgoing.length ? `${labels.to} ${outgoing.join(" / ")}` : "";
     const contextId = `${viewportId}-description-${index}`;
-    const context = [statusLabel, diagram || renderNode ? from : "", to].filter(Boolean).join(", ");
+    const context = [statusLabel, diagram || renderNode ? relations : "", to]
+      .filter(Boolean)
+      .join(", ");
     const defaultContent = (
       <>
         <span
@@ -159,7 +173,7 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
         <span className="helpful-flow-copy">
           <span {...part("label")}>{node.label}</span>
           {description && <span {...part("description")}>{description}</span>}
-          {!diagram && from && <span className="helpful-flow-from">{from}</span>}
+          {!diagram && relations && <span className="helpful-flow-from">{relations}</span>}
         </span>
         <span {...part("indicator")} title={statusLabel || undefined} aria-hidden="true">
           {current && <span className="helpful-flow-current">{labels.current}</span>}
@@ -273,37 +287,35 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
                   </marker>
                 ))}
               </defs>
-              {diagram.routes.map(({ edge, name, points, x, y, width: labelWidth }) => {
+              {diagram.routes.map(({ edge, name, path }) => {
                 if (!edge) return null;
                 const active = edge.source === selectedId;
                 return (
-                  <g key={name}>
-                    <path
-                      {...part("edge")}
-                      data-active={active}
-                      data-dashed={edge.dashed || undefined}
-                      data-animated={props.animateEdges || undefined}
-                      markerEnd={`url(#${marker}-${active ? "accent-line" : "edge"})`}
-                      d={connectionPath(points, edgeStyle, diagram.horizontal)}
-                    />
-                    {edge.label && x != null && y != null && labelWidth != null && (
-                      <g
-                        className="helpful-flow-edge-label"
-                        data-active={active}
-                        transform={`translate(${x} ${y})`}
-                      >
-                        <rect x={-labelWidth / 2} y={-11} width={labelWidth} height={22} rx={6} />
-                        <text y={4} textAnchor="middle">
-                          {[...edge.label].length > 10
-                            ? `${[...edge.label].slice(0, 9).join("")}…`
-                            : edge.label}
-                        </text>
-                      </g>
-                    )}
-                  </g>
+                  <path
+                    key={name}
+                    {...part("edge")}
+                    data-active={active}
+                    data-dashed={edge.dashed || undefined}
+                    data-animated={props.animateEdges || undefined}
+                    markerEnd={`url(#${marker}-${active ? "accent-line" : "edge"})`}
+                    d={path}
+                  />
                 );
               })}
             </svg>
+          )}
+          {diagram?.routes.map(({ edge, name, x, y }) =>
+            edge?.label && x != null && y != null ? (
+              <span
+                key={name}
+                aria-hidden="true"
+                className="helpful-flow-edge-label"
+                data-active={edge.source === selectedId}
+                style={{ left: x, top: y, maxWidth: diagram.maxLabelWidth }}
+              >
+                {edge.label}
+              </span>
+            ) : null,
           )}
           {nodes.map(renderChoice)}
         </div>

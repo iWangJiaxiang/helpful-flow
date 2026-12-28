@@ -48,7 +48,7 @@
     },
     "paths": {
       "type": "array",
-      "description": "省略时顺序相连。空数组表示并列。可混合使用路径字符串与带条件的单条连线。",
+      "description": "省略时顺序相连。空数组表示并列。路径字符串和连线对象都允许起点与终点相同，表示自环。",
       "maxItems": 128,
       "items": {
         "oneOf": [
@@ -56,7 +56,7 @@
             "type": "string",
             "maxLength": 4096,
             "pattern": "^\\s*[A-Za-z0-9_\\u3400-\\u9fff][A-Za-z0-9_.:\\u3400-\\u9fff-]{0,63}(?:\\s*->\\s*[A-Za-z0-9_\\u3400-\\u9fff][A-Za-z0-9_.:\\u3400-\\u9fff-]{0,63})+\\s*$",
-            "examples": ["request -> review -> receive"]
+            "examples": ["request -> review -> receive", "execution -> execution"]
           },
           {
             "$ref": "#/$defs/link"
@@ -206,6 +206,7 @@
     },
     "link": {
       "type": "object",
+      "description": "from 和 to 使用同一个步骤 ID 时，箭头返回该步骤。",
       "additionalProperties": false,
       "required": ["from", "to"],
       "properties": {

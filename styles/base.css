@@ -270,13 +270,19 @@
 .helpful-flow-edge[data-dashed] {
   stroke-dasharray: 5 5;
 }
-.helpful-flow-edge-label rect {
-  fill: var(--helpful-flow-surface);
-  stroke: var(--helpful-flow-border);
-}
-.helpful-flow-edge-label text {
-  fill: var(--helpful-flow-muted);
-  font: 500 11px var(--helpful-flow-font);
+.helpful-flow-edge-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  padding: 2px 8px;
+  border: 1px solid var(--helpful-flow-border);
+  border-radius: 6px;
+  background: var(--helpful-flow-surface);
+  color: var(--helpful-flow-muted);
+  font: 500 11px / 16px var(--helpful-flow-font);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .helpful-flow-node {
   display: grid;

@@ -17,6 +17,7 @@ export const zhCN: FlowLabels = {
   select: "打开",
   from: "来自",
   to: "前往",
+  loop: "回到本步骤",
   steps: (count) => `${count} 个步骤`,
 };
 
@@ -37,6 +38,7 @@ export const enUS: FlowLabels = {
   select: "Open",
   from: "From",
   to: "To",
+  loop: "Return to this step",
   steps: (count) => `${count} ${count === 1 ? "step" : "steps"}`,
 };
 

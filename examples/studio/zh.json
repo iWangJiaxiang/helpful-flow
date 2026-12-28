@@ -123,6 +123,7 @@
   "removeLinkTo": "移除连线，目标为",
   "removeLink": "移除这条连线",
   "connectTo": "连接到已有步骤",
+  "backToStep": "回到本步骤",
   "condition": "分支条件",
   "addLink": "添加连线",
   "removeStep": "移除当前步骤",
