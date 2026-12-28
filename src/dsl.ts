@@ -178,9 +178,6 @@ function readGraph(source: Record<string, unknown>) {
 
   function connect(edge: FlowEdge, path: string) {
     const key = `${edge.source} -> ${edge.target}`;
-    if (edge.source === edge.target) {
-      throw new FlowDslError("PATH", path, "Self-links are not supported.");
-    }
     const previous = edges.get(key);
     if (previous) {
       if (previous.label !== edge.label || Boolean(previous.dashed) !== Boolean(edge.dashed)) {

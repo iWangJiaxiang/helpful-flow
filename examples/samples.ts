@@ -38,6 +38,11 @@ const english: Record<string, string> = {
   发布记录: "History",
   整理素材: "Collect assets",
   搜索归档: "Search the archive",
+  请求重试: "Retry a request",
+  发送请求: "Send request",
+  查看回执: "View receipt",
+  结果不确定时重试原请求: "Retry the original request if the outcome is unclear",
+  收到确认: "Confirmed",
 };
 
 export function sampleText(sample: unknown, language: string) {

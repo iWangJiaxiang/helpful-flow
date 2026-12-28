@@ -109,7 +109,7 @@ If the user asks to open a page, stop once it opens. Do not submit the form.
 
 ### Query the map from the command line
 
-Save the [purchase example](../../examples/dsl/purchase.flow.json) as `flows/purchase.flow.json` in a project with a version of HelpfulFlow that includes the `agent` command. Run the first command again whenever the workflow changes. It replaces the specified guide file.
+Save the [purchase example](../../examples/dsl/purchase.flow.json) as `flows/purchase.flow.json` in a project with HelpfulFlow 0.4.0 or later. Run the first command again whenever the workflow changes. It replaces the specified guide file.
 
 ```sh
 npx --no-install helpful-flow agent flows/purchase.flow.json -o flows/purchase/llms.txt

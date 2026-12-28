@@ -82,6 +82,8 @@ Use `@iwangjiaxiang/helpful-flow` for the components and `@iwangjiaxiang/helpful
 
 Steps connect in order by default. Use `edges` to show where paths split or meet, or `edges={[]}` to keep steps separate. On small screens the same map can run vertically or switch to a list.
 
+To show a retry, use the same step ID for `source` and `target`, or for `from` and `to` in [workflow JSON](https://helpful-flow.jiaxiang.wang/en/examples/dsl/retry.flow.json). The return arrow stays visible even when only that step is available. Long conditions wrap so readers can see the full text.
+
 ## Build a flow once and reuse it
 
 In [HelpfulFlow Studio](https://helpful-flow.jiaxiang.wang/preview/HelpfulFlow-Studio.html?lang=en), try both editing paths in the writing example. Under **Content**, rename a step and choose **Apply changes**. Under **Style**, change the accent color. Choose **Get code → Dialog → Copy** to copy the React component.
@@ -107,7 +109,7 @@ At step 4 you can retry the original Chinese phrase with today’s search. It no
 
 To see what the agent can read, choose **Purchasing → AI navigation → Find a step** in Studio and search for `stock`. Both direct and contract orders lead to **Receive goods** at `/stock`. Choose **Workflow guide** to download `llms.txt` and add its path to your project’s agent instructions.
 
-If your installed version includes the `agent` command, save the [purchase example](https://helpful-flow.jiaxiang.wang/en/examples/dsl/purchase.flow.json) as `purchase.flow.json` and query it from your project directory.
+With HelpfulFlow 0.4.0 or later, save the [purchase example](https://helpful-flow.jiaxiang.wang/en/examples/dsl/purchase.flow.json) as `purchase.flow.json` and query it from your project directory.
 
 ```sh
 npx --no-install helpful-flow agent purchase.flow.json --query stock

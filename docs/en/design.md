@@ -22,9 +22,9 @@ In an earlier app, people had to open a step, read its description and click aga
 
 ## Code organization
 
-`model.ts` works out which steps connect. `layout.ts` uses Dagre to place them. `FlowCanvas.tsx` measures the text and renders the steps. The dialog and inline map share search and keyboard handling in `FlowBody.tsx`. See `types.ts` and `styles.ts` for the props and style options.
+`model.ts` works out which steps connect. `layout.ts` uses Dagre to place them and reserves space below or beside each step for its return arrow. `FlowCanvas.tsx` measures the steps and wrapped conditions. The dialog and inline map share search and keyboard handling in `FlowBody.tsx`. See `types.ts` and `styles.ts` for the props and style options.
 
-## Reuse in 0.3
+## Reuse steps and styles
 
 Articles and course notes might share the same proofreading steps. Put those steps and their links in a [module](modules.md). Each map decides where to go after proofreading. To share the colors and spacing too, save a separate [style file](theming.md).
 

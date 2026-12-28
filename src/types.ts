@@ -24,6 +24,7 @@ export interface FlowNode<Data = unknown> {
 
 export interface FlowEdge {
   source: string;
+  /** Use the source ID again for a self-loop. */
   target: string;
   label?: string;
   dashed?: boolean;
@@ -50,6 +51,7 @@ export interface FlowLabels {
   select: string;
   from: string;
   to: string;
+  loop?: string;
   steps: (count: number) => string;
 }
 

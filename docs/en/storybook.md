@@ -19,7 +19,7 @@ Run `npm ci` and `npm run storybook` from the repository. Open port 6006. For a 
 | Customization | Branded trigger, content renderers, keyboard-only diagram and long text on narrow screens |
 | App integration | External control, focus restoration, draft protection and custom search |
 | Modules | Synchronize a dialog and inline map, then add an archive stage with a shared style |
-| DSL | Edit and export, fetch on demand and consume a precompiled module |
+| DSL | Edit and export, fetch on demand and consume a precompiled module. Set `source` to `retry` in the dynamic story to see a self-loop with a long condition |
 
 ## Compare two loading strategies
 

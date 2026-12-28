@@ -9,6 +9,7 @@ import type { FlowAppearance } from "../../src/index.js";
 import creation from "../dsl/creation.flow.json";
 import publishing from "../dsl/publishing.flow.json";
 import purchase from "../dsl/purchase.flow.json";
+import retry from "../dsl/retry.flow.json";
 
 import type { Language } from "../language.js";
 import { sampleText } from "../samples.js";
@@ -16,7 +17,7 @@ import { sampleText } from "../samples.js";
 export type Source = FlowDefinition | ModularFlowDefinition;
 
 export function examplesFor(language: Language) {
-  return Object.entries({ creation, purchase, publishing }).map(([id, example]) => {
+  return Object.entries({ creation, purchase, publishing, retry }).map(([id, example]) => {
     // The repository schema URL is not portable in exported files.
     const { $schema, ...data } = example;
     const source = sampleText(data, language);

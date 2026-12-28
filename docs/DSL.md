@@ -1,6 +1,6 @@
 # HelpfulFlow DSL v1 规范与接入指南
 
-**适用版本**　helpful-flow 0.3.x（兼容 0.2 的源文件）　·　**推荐扩展名**　`.flow.json`　·　[JSON Schema](../schema/flow-v1.schema.json)
+**适用版本**　helpful-flow 0.4.x（兼容 0.2 和 0.3 的源文件）　·　**推荐扩展名**　`.flow.json`　·　[JSON Schema](../schema/flow-v1.schema.json)
 
 每个 `.flow.json` 文件描述一张流程图。把步骤、分支和文字写进文件，页面根据当前路由标出用户的位置。流程文件的 `version` 是 `1`，升级 npm 包时可以继续用它。
 
@@ -198,7 +198,7 @@ export function PublishingFlow() {
 }
 ```
 
-需要在图上显示办理条件时，用单条连线对象替换对应路径段。`label` 最多 64 字符，建议不超过 10 字符。`dashed` 控制虚线。条件文字仅供阅读。将上例的 `paths` 换成以下数组即可。
+需要在图上显示办理条件时，用单条连线对象替换对应路径段。`label` 最多 64 个字符，较长的条件会在图上换行显示。`dashed` 控制虚线。条件文字仅供阅读。将上例的 `paths` 换成以下数组即可。
 
 ```json
 [
@@ -210,7 +210,24 @@ export function PublishingFlow() {
 ]
 ```
 
-编译时按声明顺序展开，去重后最多 128 条有向边。相同方向的重复边必须具有一致的标签和虚线属性，省略虚线等同于 `false`。拒绝自连和缺失端点。不同节点可以构成回路。较复杂的返工流程建议拆图。隐藏规则在建边后执行，例如隐藏 `A -> B -> C` 的 B 不会产生 `A -> C`。
+编译器按声明顺序展开路径。起点和终点都必须存在。相同起点和终点的连线会合并，标签和虚线设置必须一致，省略 `dashed` 等同于 `false`。去重后最多 128 条有向边。隐藏 `A -> B -> C` 的 B 会移除经过它的两条线，不会产生 `A -> C`。
+
+### 自环与重试
+
+从 HelpfulFlow 0.4.0 起，`from` 和 `to` 可以指向同一个步骤。下面的箭头表示在结果不确定时回到「发送请求」。实际重试由应用处理。
+
+```json
+{
+  "version": 1,
+  "title": "请求重试",
+  "steps": [{ "id": "execution", "label": "发送请求" }],
+  "paths": [
+    { "from": "execution", "to": "execution", "label": "结果不确定时重试原请求" }
+  ]
+}
+```
+
+不需要条件文字时，可写成 `"execution -> execution"`。模块内部也可以用本地 ID 声明自环。试试[带成功分支的示例](../examples/dsl/retry.flow.json)，把「查看回执」设为 `hidden: true`。图中只剩「发送请求」和它的自环。隐藏「发送请求」时，自环也会消失。
 
 ## 5. 校验、主题与权限
 
