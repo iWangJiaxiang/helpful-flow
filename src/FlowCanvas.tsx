@@ -30,6 +30,15 @@ interface CanvasProps<Data> extends HelpfulFlowProps<Data> {
 
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+function verticalInsets(style: CSSStyleDeclaration) {
+  return (
+    parseFloat(style.paddingTop) +
+    parseFloat(style.paddingBottom) +
+    parseFloat(style.borderTopWidth) +
+    parseFloat(style.borderBottomWidth)
+  );
+}
+
 // Scrolling a nested map must never scroll the product page or an outer dialog.
 export function revealNode(frame: HTMLElement, node: HTMLElement) {
   const bounds = frame.getBoundingClientRect();
@@ -106,21 +115,22 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
     const resize = () => {
       let width = frame.clientWidth;
       let height = 0;
-      if (layout === "wrap" || props.onOverflowChange) {
-        const style = getComputedStyle(frame);
-        const padding = Math.ceil(parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
-        const rootStyle = getComputedStyle(root);
-        const outerSpace =
-          parseFloat(rootStyle.paddingTop) +
-          parseFloat(rootStyle.paddingBottom) +
-          parseFloat(rootStyle.borderTopWidth) +
-          parseFloat(rootStyle.borderBottomWidth);
+      if (width > 0 && (layout === "wrap" || props.onOverflowChange)) {
+        const frameStyle = getComputedStyle(frame);
+        const outerSpace = verticalInsets(getComputedStyle(root));
+        // Subtract both border boxes before rounding. Using clientHeight here
+        // can make the available height oscillate by one pixel between layouts.
         const bodyHeight = parseFloat(getComputedStyle(body).height);
-        const controls = Math.ceil(bodyHeight - frame.clientHeight + outerSpace);
-        width -= Math.ceil(parseFloat(style.paddingLeft) + parseFloat(style.paddingRight));
-        const limit = (props.maxHeight ?? Infinity) - controls - padding;
+        const frameHeight = parseFloat(frameStyle.height);
+        const reservedHeight = Math.ceil(
+          bodyHeight - frameHeight + outerSpace + verticalInsets(frameStyle),
+        );
+        width -= Math.ceil(
+          parseFloat(frameStyle.paddingLeft) + parseFloat(frameStyle.paddingRight),
+        );
+        const limit = (props.maxHeight ?? Infinity) - reservedHeight;
         const target = props.targetHeight ?? props.maxHeight ?? 360;
-        height = Math.min(limit, target - (inDialog ? 0 : controls + padding));
+        height = Math.min(limit, target - (inDialog ? 0 : reservedHeight));
         if (!pending && props.onOverflowChange && props.maxHeight != null) {
           const available = props.maxHeight - outerSpace;
           const tooTall = bodyHeight > available;

@@ -1,5 +1,11 @@
 # 更新记录
 
+## 未发布
+
+Fixed a React update loop that could leave a wrapped workflow blank when a row had a fractional pixel height.
+
+修复了折行布局在高度带小数像素时可能反复更新、导致流程图无法显示的问题。
+
 ## 0.6.0
 
 Use `layout="wrap" targetHeight={300} maxHeight={360}` to aim for 300px with a 360px limit including controls. **Upgrading from 0.5**  Rename the old `maxHeight` to `targetHeight` to keep flexible height. See the [React example](https://helpful-flow.jiaxiang.wang/en/api/#fit-a-long-map-into-a-fixed-width).
