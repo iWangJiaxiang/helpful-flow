@@ -22,7 +22,7 @@ If the map already has an `edit` module, give the imported copy a fresh ID to ke
 
 - Use either `steps` or `modules`. IDs are local inside a module. Module IDs must be unique and contain no colon. A fully qualified ID such as `write:draft` must fit 64 characters.
 - Omit a module’s `paths` to connect adjacent steps. Use `[]` for independent entries. The top-level `paths` of a modular workflow adds only explicit connections. Always qualify both ends.
-- The entire workflow can contain up to 64 steps and 128 unique directed links. Set the title, starting step, `layout`, `maxHeight` and [appearance](theming.md) on the main workflow.
+- The entire workflow can contain up to 64 steps and 128 unique directed links. Set the title, starting step, `layout`, `targetHeight`, `maxHeight` and [appearance](theming.md) on the main workflow.
 - Exporting a module keeps internal links, including those declared in the main workflow. Links between modules stay in the main workflow. Download the file before refreshing.
 
 ## Compose in code

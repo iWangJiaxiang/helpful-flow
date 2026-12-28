@@ -616,30 +616,34 @@
   border-top: 0;
 }
 
-/* In a wide embedded map the title and search can share one line. */
+/* In wide inline or height-limited maps the title and search can share one line. */
 @container helpful-flow (min-width: 680px) {
-  .helpful-flow-inline
+  :is(.helpful-flow-inline, .helpful-flow-fit)
     .helpful-flow-body[data-layout="wrap"]:has(> .helpful-flow-header + .helpful-flow-search) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 38%;
     align-items: center;
   }
-  .helpful-flow-inline .helpful-flow-body[data-layout="wrap"] .helpful-flow-header {
+  :is(.helpful-flow-inline, .helpful-flow-fit)
+    .helpful-flow-body[data-layout="wrap"]
+    .helpful-flow-header {
     padding-block: 8px;
   }
-  .helpful-flow-inline
+  :is(.helpful-flow-inline, .helpful-flow-fit)
     .helpful-flow-body[data-layout="wrap"]
     .helpful-flow-header
     + .helpful-flow-search {
     height: 36px;
     margin: 0 12px;
   }
-  .helpful-flow-inline
+  :is(.helpful-flow-inline, .helpful-flow-fit)
     .helpful-flow-body[data-layout="wrap"]
     :is(.helpful-flow-viewport, .helpful-flow-footer) {
     grid-column: 1 / -1;
   }
-  .helpful-flow-inline .helpful-flow-body[data-layout="wrap"] .helpful-flow-footer {
+  :is(.helpful-flow-inline, .helpful-flow-fit)
+    .helpful-flow-body[data-layout="wrap"]
+    .helpful-flow-footer {
     min-height: 34px;
     padding-block: 6px;
   }
@@ -667,4 +671,51 @@
   :is(.helpful-flow-copy, .helpful-flow-indicator) {
   grid-column: auto;
   grid-row: auto;
+}
+
+.helpful-flow-fit {
+  position: relative;
+}
+.helpful-flow-fit[data-fit="overflow"] {
+  height: 0;
+  overflow: clip;
+  visibility: hidden;
+}
+.helpful-flow-overflow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.helpful-flow-overflow button {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--helpful-flow-accent-soft);
+  border: 1px solid var(--helpful-flow-border);
+  color: var(--helpful-flow-accent-ink);
+}
+.helpful-flow-overflow[data-compact="true"] {
+  padding: 0;
+}
+.helpful-flow .helpful-flow-overflow[data-compact="true"] button {
+  padding: 0 4px;
+  min-height: 0;
+  line-height: 20px;
+  outline-offset: -2px;
+}
+.helpful-flow-fit .helpful-flow-viewport[data-view="list"] .helpful-flow-canvas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 6px;
+}
+.helpful-flow-fit .helpful-flow-body .helpful-flow-viewport[data-view="list"] .helpful-flow-node {
+  padding: 6px;
+  gap: 6px;
+}
+@container helpful-flow (max-width: 420px) {
+  .helpful-flow-body[data-layout="wrap"] .helpful-flow-edge-label {
+    padding-inline: 4px;
+  }
 }

@@ -3,6 +3,7 @@
   "version": 1,
   "title": "文件交付",
   "layout": "wrap",
+  "targetHeight": 300,
   "maxHeight": 360,
   "appearance": { "density": "compact" },
   "steps": [

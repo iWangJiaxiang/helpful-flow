@@ -5,7 +5,7 @@ interface Column {
   right: number;
   top: number;
   bottom: number;
-  items: Partial<Point>[];
+  items: (Partial<Point> & { height?: number })[];
   crossings: { from: Point; to: Point; lane: number }[];
 }
 
@@ -18,7 +18,6 @@ interface Row {
   width: number;
 }
 
-const minimumGap = 16;
 const laneWidth = 8;
 
 function gutter(column: Column | undefined) {
@@ -27,7 +26,7 @@ function gutter(column: Column | undefined) {
 
 // Keep the best way to reach each column, so one wide fork needn't force
 // every row to be as tall as the fork. Prefer breaks outside branches.
-function planRows(columns: Column[], width: number, balance: boolean) {
+function planRows(columns: Column[], width: number, minimumGap: number, balance: boolean) {
   const empty = { rows: [] as Row[], height: 0, cost: 0 };
   const plans = [empty];
   for (const [last, end] of columns.entries()) {
@@ -68,12 +67,35 @@ function faceBend(point: Point, node: NodeLabel, turnX: number) {
   point.y = Math.max(node.y - limit, Math.min(point.y, node.y + limit));
 }
 
+// A return link can leave room for a branch that now lives on a different row.
+// Remove only empty horizontal strips. Move ports and labels with their nodes.
+function closeGaps(row: Row, columns: Column[], gap: number) {
+  const bands = columns.flatMap((column) =>
+    column.items.map((item) => {
+      const center = item.y ?? 0;
+      const radius = (item.height ?? 4) / 2;
+      return { item, top: center - radius, bottom: center + radius };
+    }),
+  );
+  bands.sort((left, right) => left.top - right.top);
+  let bottom = row.top;
+  let removed = 0;
+  for (const band of bands) {
+    removed += Math.max(0, band.top - bottom - gap);
+    bottom = Math.max(bottom, band.bottom);
+    if (band.item.y != null) band.item.y -= removed;
+  }
+  row.bottom -= removed;
+  return removed;
+}
+
 // Fold the measured LR graph at rank boundaries. A condition and its
 // incoming line travel with the column to the left of the break.
 export function wrapGraph(
   graph: Graph<GraphLabel, NodeLabel, EdgeLabel>,
   width: number,
   height: number,
+  minimumGap: number,
 ) {
   const nodes = graph.nodes().map((key) => graph.node(key));
   const columns: Column[] = [];
@@ -135,8 +157,13 @@ export function wrapGraph(
     }
   }
 
-  let plan = planRows(columns, width, true);
-  if (plan.height > height) plan = planRows(columns, width, false);
+  let plan = planRows(columns, width, minimumGap, true);
+  if (plan.height > height) plan = planRows(columns, width, minimumGap, false);
+  if (plan.height > height) {
+    for (const row of plan.rows) {
+      plan.height -= closeGaps(row, columns.slice(row.first, row.last + 1), minimumGap);
+    }
+  }
   const canvasWidth = Math.max(...plan.rows.map((row) => row.width));
   const spare = Math.max(0, height - plan.height);
   const gap = minimumGap + Math.min(24, Math.floor(spare / Math.max(1, plan.rows.length - 1)));

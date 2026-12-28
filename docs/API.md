@@ -1,4 +1,4 @@
-# HelpfulFlow API 参考 · 0.5
+# HelpfulFlow API 参考 · 0.6
 
 ```tsx
 import { InlineHelpfulFlow, HelpfulFlow, enUS, zhCN, matchesNode, prepareFlow } from "helpful-flow";
@@ -83,7 +83,8 @@ import "helpful-flow/styles.css";
 | 属性 | 可选值或类型 | 默认值 |
 | --- | --- | --- |
 | `layout` | `auto`、`wrap`、`horizontal`、`vertical`、`list` | `auto` |
-| `maxHeight` | 折行时的目标高度，正整数，单位为 CSS 像素。仅 `wrap` 使用 | `360` |
+| `targetHeight` | 折行时尽量达到的高度，正整数，单位为 CSS 像素 | `maxHeight` 的值，未设上限时为 `360` |
+| `maxHeight` | 折行时整个组件的高度上限，正整数，单位为 CSS 像素 | 不限 |
 | `showViewToggle` | 布尔值，搜索中、无关系、强制列表或自动回退时隐藏 | `true` |
 | `edgeStyle` | `curve`、`step`、`straight`，控制相邻层的连线，跨层保留路由折点 | `curve` |
 | `animateEdges` | 布尔值，启用流动虚线，尊重减少动态效果 | `false` |
@@ -108,6 +109,7 @@ import "helpful-flow/styles.css";
 <InlineHelpfulFlow
   {...compileFlow(definition)}
   layout="wrap"
+  targetHeight={300}
   maxHeight={360}
   showHeader={false}
   searchable={false}
@@ -117,7 +119,15 @@ import "helpful-flow/styles.css";
 
 `wrap` 根据容器宽度和实际文字尺寸分行。第一行从左往右，下一行沿箭头从右往左。分支、汇合、跨行返回和自环保留各自的条件。调整容器宽度会重新排版，键盘顺序仍由步骤数组决定。
 
-内嵌图会从目标高度中扣除标题、搜索、底栏、边框和内边距。弹窗按画布计算，并保留弹窗本身的屏幕高度限制。如果内容仍放不下，组件会保留字号和完整文字，让图自然增高。极窄时连一列和箭头也放不下，就显示带前序信息的列表。需要严格限高时，请用实际字体和最长文案核对尺寸。
+上例优先按 300px 排版，必要时可用到 360px。组件会试排不同的节点宽度和条件宽度，收紧间距，调整分行位置。文字保持原字号，长条件换行显示。两个高度只对 `wrap` 生效。
+
+- `targetHeight` 是布局目标。只设目标时，内容多的图可以自然增高。内嵌图按整个组件计算目标，弹窗按画布计算。
+- `maxHeight` 是硬上限。标题、搜索、底栏、边框和内边距都算在内。只传 `maxHeight={360}` 即可把目标和上限都设为 360px。目标高于上限时，以上限为准。
+- 在上限内仍无法排下时，组件会提示空间不足。内嵌图可点「查看完整流程」，在独立弹窗中查看，原区域保持限高。容器变宽后组件会重新尝试排版。用 `labels.insufficientSpace` 和 `labels.openFull` 可以修改提示和按钮文案。
+
+验收时用实际字体和最长文案检查。设了上限后，测量完成的 `.helpful-flow-fit` 上会有 `data-fit="fit"` 或 `data-fit="overflow"`。要确认整图可见，同时检查前者和 `data-view="diagram"`，并核对节点与连线。提示状态不算整图显示成功。
+
+**从 0.5 升级**　原先的 `maxHeight` 表示布局目标。要保留自然增高的行为，请把它改为 `targetHeight`，省略 `maxHeight`。
 
 ## 工具导出
 

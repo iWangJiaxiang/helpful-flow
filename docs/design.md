@@ -34,6 +34,7 @@
 - `src/model.ts` 处理词条、默认搜索、可见关系与链接协议。`src/types.ts` 是接口依据。
 - `src/layout.ts` 使用临时图节点键调用 Dagre，步骤 ID 与内部图键分开。横排时在节点下方为自环留出空间，竖排时放在右侧。
 - 选择 `wrap` 时，`src/wrap.ts` 按列计算分行位置，优先让分支留在同一行。目标高度不足时选用总高度更小的排法。相邻两行的箭头方向相反，转弯时为每条线留出空间，文字保持正向。
+- `targetHeight` 决定试排目标，`maxHeight` 限制组件总高。`FlowCanvas.tsx` 测量工具栏和边距，再按候选宽度实测文字换行。折行后可以收紧空白区域，保留节点、箭头和完整条件。超出上限时保留测量区域，宽度或字体变化后可自动恢复。
 - `src/FlowCanvas.tsx` 使用 HTML 显示节点和条件，用 SVG 绘制箭头。ResizeObserver 测量换行后的文字和节点尺寸。读屏器从节点描述中读取条件和方向。
 - `styles.css` 与 `src/styles.ts` 定义独立部位和主题根，样式仅作用于组件内部。
 - `examples/` 提供采购、写作和团队示例。`stories/` 使用相同示例，`scripts/build-demo.mjs` 生成无外部请求的单文件演示。

@@ -21,6 +21,7 @@ Type “Two boxes missing” in **Working notes**. Visit another step and come b
 | Text on an arrow | When to take that branch |
 | Arrow turns at the edge | Follow it down to the next row. Read the first row to the right and the next to the left. Try **File delivery** in Studio |
 | Arrow back to the same step | When to repeat the step, such as retrying a request. Long conditions wrap to show the full text |
+| Open full workflow | The map needs more space. Open it in a dialog and press Escape to return |
 
 Choosing **Review** takes you to the review page. In a purchasing app, you’d confirm the order there.
 

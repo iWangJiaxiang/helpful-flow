@@ -1,4 +1,4 @@
-# HelpfulFlow API · 0.5
+# HelpfulFlow API · 0.6
 
 ```tsx
 import { HelpfulFlow, InlineHelpfulFlow, enUS, zhCN, matchesNode, prepareFlow } from "helpful-flow";
@@ -84,7 +84,8 @@ In an inline form, Enter selects an available result. Missing matches, disabled 
 | Prop | Options | Default |
 | --- | --- | --- |
 | `layout` | `auto`, `wrap`, `horizontal`, `vertical`, `list` | `auto` |
-| `maxHeight` | Target height in CSS pixels. Positive integer, used only with `wrap` | `360` |
+| `targetHeight` | Preferred height for `wrap`, a positive integer in CSS pixels | `maxHeight` if set, otherwise `360` |
+| `maxHeight` | Hard limit on the entire component for `wrap`, a positive integer in CSS pixels | No limit |
 | `showViewToggle` | Boolean. Hidden during search, with no edges or when only a list fits | `true` |
 | `edgeStyle` | `curve`, `step`, `straight`. Long routes retain their bends | `curve` |
 | `animateEdges` | Moving dashes that respect reduced motion | `false` |
@@ -108,6 +109,7 @@ For a 960 × 360 pixel slot, try the [file delivery example](../../examples/dsl/
 <InlineHelpfulFlow
   {...compileFlow(definition)}
   layout="wrap"
+  targetHeight={300}
   maxHeight={360}
   showHeader={false}
   searchable={false}
@@ -117,7 +119,15 @@ For a 960 × 360 pixel slot, try the [file delivery example](../../examples/dsl/
 
 `wrap` measures the container and rendered text. Follow the arrows from left to right on the first row and right to left on the next. Branches, joins, return paths and self-loops keep their conditions. Resizing the container reflows the diagram. Keyboard navigation still follows the step array.
 
-Inline maps count the title, search, footer, border and padding toward the target. Dialogs apply the target to the canvas and keep their screen height limit. If the content needs more room, the map grows taller to keep text at its original size and show every condition. A container too narrow for one column and its arrows gets a list with incoming steps. For a strict height limit, measure with your actual fonts and longest translations.
+This example aims for 300px and can use up to 360px. The map measures several widths for steps and labels, tightens gaps and tries different row breaks. Text stays at its original font size and long conditions wrap. Both settings apply only to `wrap`.
+
+- `targetHeight` sets the preferred height. With only a target, the map can grow taller. Inline maps include controls in the target. Dialogs apply it to the canvas.
+- `maxHeight` caps the whole component, including the title, search, footer, borders and padding. Set just `maxHeight={360}` to use 360px for both values. The limit takes precedence over a higher target.
+- If no arrangement fits, the map shows a notice. On an inline map, choose **Open full workflow** to view it in a separate dialog. The original slot keeps its limit. The map retries when the container widens. Customize the wording with `labels.insufficientSpace` and `labels.openFull`.
+
+Check the result with your actual fonts and longest translations. After measurement, a map with a limit sets `data-fit="fit"` or `data-fit="overflow"` on `.helpful-flow-fit`. To verify that the whole diagram fits, check for `fit` together with `data-view="diagram"` and count the visible steps and arrows. An overflow notice means the diagram did not fit.
+
+**Upgrading from 0.5**  To keep the former behavior where maps can grow taller, rename `maxHeight` to `targetHeight` and leave `maxHeight` unset.
 
 ## Utilities
 

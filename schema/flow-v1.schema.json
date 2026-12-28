@@ -29,10 +29,15 @@
     "layout": {
       "enum": ["auto", "wrap", "horizontal", "vertical", "list"]
     },
+    "targetHeight": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "折行布局的目标高度，单位为 CSS 像素。空间不足时可以超过这个目标。"
+    },
     "maxHeight": {
       "type": "integer",
       "minimum": 1,
-      "description": "折行布局的目标高度，单位为 CSS 像素。内容无法放下时保留完整文字。"
+      "description": "折行布局的组件高度硬上限，单位为 CSS 像素，包含标题、搜索、底栏和内边距。"
     },
     "theme": {
       "enum": ["light", "dark", "system"]

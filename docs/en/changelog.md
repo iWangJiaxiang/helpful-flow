@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Use `targetHeight` for the preferred height and `maxHeight` to cap the whole wrapped map, including controls. Rename the old `maxHeight` to `targetHeight` to retain the flexible height behavior from 0.5.
+- Wrapping now adjusts step widths, spacing and row breaks while preserving font size and full conditions. If space runs out, inline maps offer **Open full workflow**.
+- Both settings work in React, DSL v1, the schema, the CLI and Studio. Try [File delivery](../../examples/dsl/delivery.flow.json) or see the [React example](API.md#fit-a-long-map-into-a-fixed-width).
+
 ## 0.5.0
 
 - Use `layout="wrap"` to reflow a map when its container changes width. Branches, joins, return paths and self-loops keep their arrows and full conditions. Other layouts keep their existing behavior.

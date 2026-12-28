@@ -7,6 +7,11 @@ import { createParts } from "./styles.js";
 import type { HelpfulFlowProps } from "./types.js";
 
 function focusInitialControl(element: HTMLElement) {
+  const noticeButton = element.querySelector<HTMLButtonElement>(".helpful-flow-overflow button");
+  if (noticeButton) {
+    noticeButton.focus({ preventScroll: true });
+    return;
+  }
   const input = element.querySelector("input");
   const avoidTouchKeyboard = window.matchMedia("(pointer: coarse)").matches;
   (input && !avoidTouchKeyboard
