@@ -52,6 +52,8 @@ export interface FlowLabels {
   from: string;
   to: string;
   loop?: string;
+  insufficientSpace?: string;
+  openFull?: string;
   steps: (count: number) => string;
 }
 
@@ -146,6 +148,8 @@ export interface HelpfulFlowProps<Data = unknown> {
   labels?: Partial<FlowLabels>;
   layout?: FlowLayout;
   /** Preferred height in CSS pixels for wrap layout. Content stays readable if it needs more space. */
+  targetHeight?: number;
+  /** Hard outer height limit in CSS pixels for wrap layout. */
   maxHeight?: number;
   showViewToggle?: boolean;
   edgeStyle?: EdgeStyle;
@@ -162,7 +166,7 @@ export interface HelpfulFlowProps<Data = unknown> {
   renderFooter?: (context: FooterContext<Data>) => ReactNode;
 }
 
-/** Inline navigation has no portal, modal lifecycle or global shortcut. */
+/** Embedded navigation. A height limit can offer the full map in a separate dialog. */
 export interface InlineHelpfulFlowProps<Data = unknown>
   extends Omit<
     HelpfulFlowProps<Data>,

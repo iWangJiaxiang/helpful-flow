@@ -26,6 +26,8 @@ In an earlier app, people had to open a step, read its description and click aga
 
 With `wrap`, `wrap.ts` groups columns into rows, keeping branches together when space permits. If the result exceeds the target height, it chooses the shortest arrangement. Alternate rows reverse direction so parallel arrows can turn in separate lanes. The text stays upright.
 
+`targetHeight` guides layout and `maxHeight` caps the component. `FlowCanvas.tsx` accounts for controls and padding, then measures the text at different widths. Rows can give up empty space while keeping each step, arrow and condition. The measuring surface stays mounted during overflow so the map can recover after a resize or font change.
+
 ## Reuse steps and styles
 
 Articles and course notes might share the same proofreading steps. Put those steps and their links in a [module](modules.md). Each map decides where to go after proofreading. To share the colors and spacing too, save a separate [style file](theming.md).

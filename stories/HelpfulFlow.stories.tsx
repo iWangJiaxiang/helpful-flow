@@ -102,6 +102,10 @@ const meta = {
     layout: { control: "select", options: ["auto", "wrap", "horizontal", "vertical", "list"] },
     maxHeight: {
       control: { type: "number", min: 1, step: 1 },
+      description: "折行时整个组件的高度上限，单位 px",
+    },
+    targetHeight: {
+      control: { type: "number", min: 1, step: 1 },
       description: "折行布局的目标高度，单位 px",
     },
     edgeStyle: { control: "radio", options: ["curve", "step", "straight"] },

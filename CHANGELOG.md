@@ -1,5 +1,13 @@
 # 更新记录
 
+## 0.6.0
+
+Use `layout="wrap" targetHeight={300} maxHeight={360}` to aim for 300px with a 360px limit including controls. **Upgrading from 0.5**  Rename the old `maxHeight` to `targetHeight` to keep flexible height. See the [React example](https://helpful-flow.jiaxiang.wang/en/api/#fit-a-long-map-into-a-fixed-width).
+
+- `targetHeight` 表示折行目标，`maxHeight` 现在是整个组件的硬上限。原来使用 0.5 且希望自然增高时，请将 `maxHeight` 改名为 `targetHeight`。
+- 根据实际文字调整节点宽度、间距和分行位置，保留字号与条件全文。限高内排不下时会提示空间不足，内嵌图可点「查看完整流程」。
+- React、DSL v1、Schema、命令行和工作台均支持这两个设置。可在工作台打开[文件交付](https://helpful-flow.jiaxiang.wang/zh/examples/dsl/delivery.flow.json)试用。
+
 ## 0.5.0
 
 Set `layout="wrap"` on a long map to follow arrows across rows. The default height target is 360 CSS pixels. See the [React example](https://helpful-flow.jiaxiang.wang/en/api/#fit-a-long-map-into-a-fixed-width) or open [File delivery](https://helpful-flow.jiaxiang.wang/en/examples/dsl/delivery.flow.json) in Studio.

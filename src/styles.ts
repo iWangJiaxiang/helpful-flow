@@ -3,7 +3,7 @@ import type { FlowPart, HelpfulFlowProps } from "./types.js";
 
 type Appearance = Pick<
   HelpfulFlowProps,
-  "appearance" | "theme" | "density" | "tokens" | "classNames" | "styles"
+  "appearance" | "theme" | "density" | "tokens" | "classNames" | "styles" | "layout" | "maxHeight"
 >;
 
 export function createParts({
@@ -11,6 +11,8 @@ export function createParts({
   theme,
   density,
   tokens,
+  layout,
+  maxHeight,
   classNames,
   styles,
 }: Appearance) {
@@ -37,6 +39,14 @@ export function createParts({
     const style: CSSProperties | undefined = root
       ? { ...variables, ...styles?.[part] }
       : styles?.[part];
+    if (
+      style &&
+      layout === "wrap" &&
+      maxHeight != null &&
+      (part === "inline" || part === "panel")
+    ) {
+      style.maxHeight = maxHeight;
+    }
     return {
       className,
       style,

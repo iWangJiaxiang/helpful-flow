@@ -7,8 +7,9 @@ import { useStudioLabels } from "./messages.js";
 interface AppearanceEditorProps {
   appearance: FlowAppearance;
   layout: FlowLayout;
+  targetHeight?: number;
   maxHeight?: number;
-  onMaxHeight: (height: number | undefined) => void;
+  onHeight: (field: "targetHeight" | "maxHeight", height: number | undefined) => void;
   onLayout: (layout: FlowLayout) => void;
   onStyle: (appearance: FlowAppearance) => void;
   onReset: () => void;
@@ -63,8 +64,9 @@ export function AppearanceEditor({
   appearance,
   layout,
   onLayout,
+  targetHeight,
   maxHeight,
-  onMaxHeight,
+  onHeight,
   onStyle,
   onReset,
 }: AppearanceEditorProps) {
@@ -190,22 +192,26 @@ export function AppearanceEditor({
               <option value="list">{labels.list}</option>
             </select>
           </label>
-          {layout === "wrap" && (
-            <label className="studio-setting">
-              {labels.maxHeight}
-              <input
-                type="number"
-                min="1"
-                placeholder="360"
-                value={maxHeight ?? ""}
-                onChange={(event) => {
-                  const field = event.currentTarget;
-                  if (field.validity.valid)
-                    onMaxHeight(field.value ? field.valueAsNumber : undefined);
-                }}
-              />
-            </label>
-          )}
+          {layout === "wrap" &&
+            (["targetHeight", "maxHeight"] as const).map((field) => (
+              <label key={field} className="studio-setting">
+                {labels[field]}
+                <input
+                  type="number"
+                  name={field}
+                  min="1"
+                  placeholder={
+                    field === "targetHeight" ? String(maxHeight ?? 360) : labels.unlimited
+                  }
+                  value={(field === "targetHeight" ? targetHeight : maxHeight) ?? ""}
+                  onChange={(event) => {
+                    const input = event.currentTarget;
+                    if (input.validity.valid)
+                      onHeight(field, input.value ? input.valueAsNumber : undefined);
+                  }}
+                />
+              </label>
+            ))}
           <label className="studio-setting studio-range">
             {labels.radius}
             <input

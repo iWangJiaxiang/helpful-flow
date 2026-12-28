@@ -82,7 +82,7 @@ Use `@iwangjiaxiang/helpful-flow` for the components and `@iwangjiaxiang/helpful
 
 Steps connect in order by default. Use `edges` to show where paths split or meet, or `edges={[]}` to keep steps separate. On small screens the same map can run vertically or switch to a list.
 
-For a long workflow, use `<InlineHelpfulFlow {...flow} layout="wrap" maxHeight={360} />`. Rows follow the container width and keep the arrows and conditions. The map can grow taller to keep text readable. Try [File delivery](https://helpful-flow.jiaxiang.wang/en/examples/dsl/delivery.flow.json) or see [layout details](https://helpful-flow.jiaxiang.wang/en/api/#fit-a-long-map-into-a-fixed-width).
+For a long workflow, use `<InlineHelpfulFlow {...flow} layout="wrap" targetHeight={300} maxHeight={360} />`. The map aims for 300px and stays within 360px including controls. It adjusts widths, spacing and row breaks while keeping the text size and full conditions. If space runs out, choose **Open full workflow**. Omit `maxHeight` to let the map grow. Try [File delivery](https://helpful-flow.jiaxiang.wang/en/examples/dsl/delivery.flow.json) or see [layout details](https://helpful-flow.jiaxiang.wang/en/api/#fit-a-long-map-into-a-fixed-width).
 
 To show a retry, use the same step ID for `source` and `target`, or for `from` and `to` in [workflow JSON](https://helpful-flow.jiaxiang.wang/en/examples/dsl/retry.flow.json). The return arrow stays visible even when only that step is available. Long conditions wrap so readers can see the full text.
 

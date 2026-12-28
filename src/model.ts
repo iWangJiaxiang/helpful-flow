@@ -18,6 +18,8 @@ export const zhCN: FlowLabels = {
   from: "来自",
   to: "前往",
   loop: "回到本步骤",
+  insufficientSpace: "当前空间无法放下完整流程。",
+  openFull: "查看完整流程",
   steps: (count) => `${count} 个步骤`,
 };
 
@@ -39,6 +41,8 @@ export const enUS: FlowLabels = {
   from: "From",
   to: "To",
   loop: "Return to this step",
+  insufficientSpace: "The full workflow needs more space.",
+  openFull: "Open full workflow",
   steps: (count) => `${count} ${count === 1 ? "step" : "steps"}`,
 };
 

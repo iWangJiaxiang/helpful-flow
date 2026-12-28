@@ -1,5 +1,14 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { type KeyboardEvent, type MouseEvent, useId, useMemo, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { FlowCanvas, revealNode } from "./FlowCanvas.js";
 import { Glyph } from "./icons.js";
 import { isUnavailable, matchesNode, prepareFlow } from "./model.js";
@@ -11,6 +20,7 @@ interface BodyProps<Data> extends HelpfulFlowProps<Data> {
   part: PartProps;
   close?: () => void;
   showHeader?: boolean;
+  overflowAction?: ReactNode;
 }
 
 export function FlowBody<Data>(props: BodyProps<Data>) {
@@ -43,6 +53,11 @@ export function FlowBody<Data>(props: BodyProps<Data>) {
     setSelection(undefined);
   }
   const [listMode, setListMode] = useState(false);
+  const [overflowHeight, setOverflowHeight] = useState<number>();
+  const constrained = layout === "wrap" && props.maxHeight != null;
+  const overflow = constrained && overflowHeight != null;
+  const compactNotice = overflow && overflowHeight < 96;
+  const notice = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const viewportId = useId();
@@ -57,6 +72,12 @@ export function FlowBody<Data>(props: BodyProps<Data>) {
   const selected = enabled.find((node) => node.id === preferredId) ?? enabled[0];
   const useList = listMode || layout === "list" || !flow.edges.length || Boolean(search);
   const canToggle = showViewToggle && layout !== "list" && flow.edges.length > 0 && !search;
+  const inDialog = Boolean(close);
+  useEffect(() => {
+    if (inDialog && overflow) {
+      notice.current?.querySelector("button")?.focus({ preventScroll: true });
+    }
+  }, [inDialog, overflow]);
 
   function updateQuery(value: string) {
     setQuery(value);
@@ -166,7 +187,7 @@ export function FlowBody<Data>(props: BodyProps<Data>) {
       })
     : defaultFooter;
 
-  return (
+  const body = (
     <div className="helpful-flow-body" data-layout={layout}>
       {showHeader && (
         <header {...part("header")}>
@@ -240,6 +261,7 @@ export function FlowBody<Data>(props: BodyProps<Data>) {
         nodes={results}
         flow={flow}
         layout={useList ? "list" : layout}
+        onOverflowChange={constrained ? setOverflowHeight : undefined}
         viewport={viewport}
         viewportId={viewportId}
         selectedId={selected?.id}
@@ -250,5 +272,39 @@ export function FlowBody<Data>(props: BodyProps<Data>) {
       />
       {footer != null && <footer {...part("footer")}>{footer}</footer>}
     </div>
+  );
+  if (!constrained) return body;
+
+  // Keep the measuring surface mounted so resizing or a late font can restore the diagram.
+  return (
+    <>
+      <div className="helpful-flow-fit" data-fit={overflow ? "overflow" : "fit"}>
+        {body}
+      </div>
+      {overflow && (
+        <div ref={notice} className="helpful-flow-overflow" data-compact={compactNotice}>
+          <span role="status" className={compactNotice ? "helpful-flow-sr" : undefined}>
+            {labels.insufficientSpace}
+          </span>
+          {(search || listMode || (close && canToggle && !compactNotice)) && (
+            <button
+              type="button"
+              onClick={() => {
+                if (search) updateQuery("");
+                setListMode(!useList);
+              }}
+            >
+              {useList ? labels.diagram : labels.list}
+            </button>
+          )}
+          {props.overflowAction}
+          {close && (
+            <button type="button" onClick={close}>
+              {labels.close}
+            </button>
+          )}
+        </div>
+      )}
+    </>
   );
 }

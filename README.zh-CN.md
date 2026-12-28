@@ -76,7 +76,7 @@ npm install @iwangjiaxiang/helpful-flow
 
 默认按顺序连线。要画出分支或汇合，用 `edges` 里的 `source` 和 `target` 指定起点和终点。步骤互相独立时传 `edges={[]}`。屏幕较窄时，流程图会竖排或改用列表。从旧版升级可以看[迁移对照表](CHANGELOG.md#迁移到-helpfulflow)。
 
-长流程可以用 `<InlineHelpfulFlow {...flow} layout="wrap" maxHeight={360} />`。组件会按容器宽度折行，保留箭头和条件文字。内容过多时会自然增高。试试[文件交付示例](examples/dsl/delivery.flow.json)，或查看[布局说明](docs/API.md#在固定宽度内折行)。
+长流程可以用 `<InlineHelpfulFlow {...flow} layout="wrap" targetHeight={300} maxHeight={360} />`。组件会调整节点宽度、间距和折行位置，尽量排在 300px 内，连同工具栏最多占 360px。字号和条件全文保持不变。空间不足时可点「查看完整流程」。希望自然增高时省略 `maxHeight`。试试[文件交付示例](examples/dsl/delivery.flow.json)，或查看[布局说明](docs/API.md#在固定宽度内折行)。
 
 要表示重试，把 `source` 和 `target` 设成同一个步骤 ID。在[请求重试示例](examples/dsl/retry.flow.json)里，对应的写法是让 `from` 和 `to` 相同。即使权限过滤后只剩这一步，也能看到返回箭头。长条件会换行显示全文。
 

@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { Glyph } from "./icons.js";
-import { computeLayout } from "./layout.js";
+import { type BoxSizes, computeLayout, fitWrap } from "./layout.js";
 import { isUnavailable } from "./model.js";
 import type { PartProps } from "./styles.js";
 import type { FlowEdge, FlowLabels, FlowNode, HelpfulFlowProps } from "./types.js";
@@ -25,6 +25,7 @@ interface CanvasProps<Data> extends HelpfulFlowProps<Data> {
   select: (id: string) => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void;
   close?: () => void;
+  onOverflowChange?: (availableHeight: number | undefined) => void;
 }
 
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -67,41 +68,66 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
   } = props;
   const marker = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [{ width, height }, setBounds] = useState({ width: 0, height: 0 });
-  const [sizes, setSizes] = useState(() => new Map<string, { width: number; height: number }>());
-  const diagram = useMemo(
-    () =>
-      computeLayout({
-        nodes: flow.nodes,
-        edges: flow.edges,
-        sizes,
-        width,
-        height,
-        layout,
-        edgeStyle,
-        compact: density === "compact",
-        spacious: Boolean(props.appearance?.skin) && width >= 920 && density !== "compact",
-      }),
-    [flow, sizes, width, height, layout, edgeStyle, density, props.appearance?.skin],
+  const [sizes, setSizes] = useState<BoxSizes>(() => new Map());
+  const settings = useMemo(
+    () => ({
+      nodes: flow.nodes,
+      edges: flow.edges,
+      width,
+      height,
+      layout,
+      edgeStyle,
+      compact: density === "compact",
+      spacious: Boolean(props.appearance?.skin) && width >= 920 && density !== "compact",
+    }),
+    [flow, width, height, layout, edgeStyle, density, props.appearance?.skin],
   );
+  const [measured, setMeasured] = useState<{
+    settings: typeof settings;
+    diagram: ReturnType<typeof fitWrap>;
+  }>();
+  const diagram = useMemo(() => {
+    if (measured?.settings === settings) return measured.diagram;
+    return computeLayout({ ...settings, sizes });
+  }, [measured, settings, sizes]);
   const view = diagram ? "diagram" : "list";
+  const pending = layout === "wrap" && measured?.settings !== settings;
+  const inDialog = Boolean(close);
   const byId = useMemo(() => new Map(flow.nodes.map((node) => [node.id, node])), [flow]);
 
   useBrowserLayoutEffect(() => {
     const frame = viewport.current;
     if (!frame) return;
-    const inline = frame.closest<HTMLElement>("[data-helpful-flow=inline]");
+    const body = frame.parentElement;
+    const root = frame.closest<HTMLElement>(
+      "[data-helpful-flow=inline], [data-helpful-flow=panel]",
+    );
+    if (!body || !root) return;
     const resize = () => {
       let width = frame.clientWidth;
       let height = 0;
-      if (layout === "wrap") {
-        // Account for host padding, title, search and footer in the inline height budget.
+      if (layout === "wrap" || props.onOverflowChange) {
         const style = getComputedStyle(frame);
-        const siblings = inline ? inline.offsetHeight - frame.clientHeight : 0;
+        const padding = Math.ceil(parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+        const rootStyle = getComputedStyle(root);
+        const outerSpace =
+          parseFloat(rootStyle.paddingTop) +
+          parseFloat(rootStyle.paddingBottom) +
+          parseFloat(rootStyle.borderTopWidth) +
+          parseFloat(rootStyle.borderBottomWidth);
+        const bodyHeight = parseFloat(getComputedStyle(body).height);
+        const controls = Math.ceil(bodyHeight - frame.clientHeight + outerSpace);
         width -= Math.ceil(parseFloat(style.paddingLeft) + parseFloat(style.paddingRight));
-        height =
-          (props.maxHeight ?? 360) -
-          siblings -
-          Math.ceil(parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+        const limit = (props.maxHeight ?? Infinity) - controls - padding;
+        const target = props.targetHeight ?? props.maxHeight ?? 360;
+        height = Math.min(limit, target - (inDialog ? 0 : controls + padding));
+        if (!pending && props.onOverflowChange && props.maxHeight != null) {
+          const available = props.maxHeight - outerSpace;
+          const tooTall = bodyHeight > available;
+          const scrolls =
+            frame.scrollWidth > frame.clientWidth || frame.scrollHeight > frame.clientHeight;
+          props.onOverflowChange(tooTall || scrolls ? available : undefined);
+        }
       }
       setBounds((previous) =>
         previous.width === width && previous.height === height ? previous : { width, height },
@@ -110,22 +136,61 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(frame);
-    if (layout === "wrap" && inline) observer.observe(inline);
+    if (layout === "wrap" || props.onOverflowChange) {
+      observer.observe(body);
+      observer.observe(root);
+    }
     return () => observer.disconnect();
-  }, [viewport, layout, props.maxHeight]);
+  }, [
+    viewport,
+    layout,
+    props.maxHeight,
+    props.targetHeight,
+    inDialog,
+    props.onOverflowChange,
+    pending,
+    diagram,
+  ]);
 
   // Measure the real content, including custom renderers, wrapped text and late-loading fonts.
   useBrowserLayoutEffect(() => {
     const frame = viewport.current;
     if (!frame || view !== "diagram" || !nodes.length) return;
-    const boxes = frame.querySelectorAll<HTMLElement>("[data-flow-box], .helpful-flow-edge-label");
-    function measure() {
-      const next = new Map<string, { width: number; height: number }>();
+    const boxes = Array.from(
+      frame.querySelectorAll<HTMLElement>("[data-flow-box], .helpful-flow-edge-label"),
+    );
+    function readSizes() {
+      const next: BoxSizes = new Map();
       for (const box of boxes) {
         const id = box.dataset.flowBox;
         const key = id ? `node:${id}` : `label:${box.textContent}`;
         next.set(key, { width: box.offsetWidth, height: box.offsetHeight });
       }
+      return next;
+    }
+    function measure() {
+      if (layout === "wrap") {
+        // Batch width changes before reading. Restore React's styles before paint,
+        // including when the last candidate is not the selected one.
+        const saved = boxes.map((box) => box.style.cssText);
+        try {
+          const diagram = fitWrap(settings, (stepWidth, labelWidth) => {
+            for (const box of boxes) {
+              if (box.dataset.flowBox) box.style.width = `${stepWidth}px`;
+              else box.style.maxWidth = `${labelWidth}px`;
+            }
+            return readSizes();
+          });
+          const tooWide = diagram && diagram.width > settings.width;
+          setMeasured({ settings, diagram: tooWide && !props.onOverflowChange ? null : diagram });
+        } finally {
+          boxes.forEach((box, index) => {
+            box.style.cssText = saved[index] ?? "";
+          });
+        }
+        return;
+      }
+      const next = readSizes();
       setSizes((previous) => {
         if (next.size !== previous.size) return next;
         for (const [key, size] of next) {
@@ -139,7 +204,7 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
     const observer = new ResizeObserver(measure);
     for (const box of boxes) observer.observe(box);
     return () => observer.disconnect();
-  }, [viewport, view, nodes, flow.edges]);
+  }, [viewport, view, nodes, layout, settings, props.onOverflowChange]);
 
   useBrowserLayoutEffect(() => {
     if (!nodes.length || (diagram && !diagram.boxes.size)) return;

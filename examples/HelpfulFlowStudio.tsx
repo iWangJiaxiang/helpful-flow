@@ -118,11 +118,11 @@ export function HelpfulFlowStudio() {
         if (draft.source === draft.original) return sample;
         if (draft.customContent) return { ...draft, name: sample.name };
         // Style changes do not change the wording. Carry them over to the translated sample.
-        const { appearance, layout, maxHeight } = JSON.parse(draft.source);
+        const { appearance, layout, targetHeight, maxHeight } = JSON.parse(draft.source);
         const translated = JSON.parse(sample.source);
         return {
           ...sample,
-          source: formatSource({ ...translated, appearance, layout, maxHeight }),
+          source: formatSource({ ...translated, appearance, layout, targetHeight, maxHeight }),
         };
       }),
     );
@@ -504,11 +504,12 @@ export function HelpfulFlowStudio() {
             <AppearanceEditor
               appearance={appearance}
               layout={flow.layout ?? "auto"}
+              targetHeight={flow.targetHeight}
               maxHeight={flow.maxHeight}
-              onMaxHeight={(maxHeight) => {
+              onHeight={(field, height) => {
                 setFit(false);
                 setList(false);
-                apply({ ...document, maxHeight }, true);
+                apply({ ...document, [field]: height }, true);
               }}
               onStyle={(value) => apply(withStyle(document, value), true)}
               onLayout={(layout) => {
@@ -523,7 +524,12 @@ export function HelpfulFlowStudio() {
                 setList(false);
                 apply(
                   withStyle(
-                    { ...document, layout: original?.layout, maxHeight: original?.maxHeight },
+                    {
+                      ...document,
+                      layout: original?.layout,
+                      targetHeight: original?.targetHeight,
+                      maxHeight: original?.maxHeight,
+                    },
                     defaults,
                   ),
                   true,
