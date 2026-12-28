@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.6.2
+
+Wrapped branches keep their lane order around both left and right turns. Arrows that meet the same step across a turn now land on separate points.
+
+修复分支向左折行时连线交叉的问题。多条线跨行汇入同一步骤时，箭头分开显示。
+
 ## 0.6.1
 
 Fixed a React update loop that could leave a wrapped workflow blank when a row had a fractional pixel height.

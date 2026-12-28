@@ -1,12 +1,19 @@
 import type { EdgeLabel, Graph, GraphLabel, NodeLabel, Point } from "@dagrejs/dagre";
 
+interface Crossing {
+  from: Point;
+  to: Point;
+  upper: Point;
+  lower: Point;
+}
+
 interface Column {
   left: number;
   right: number;
   top: number;
   bottom: number;
   items: (Partial<Point> & { height?: number })[];
-  crossings: { from: Point; to: Point; lane: number }[];
+  crossings: Crossing[];
 }
 
 interface Row {
@@ -59,12 +66,39 @@ function planRows(columns: Column[], width: number, minimumGap: number, balance:
 
 // A long link may originally meet the top or bottom edge. After a turn
 // it approaches horizontally and must meet the side facing the bend.
-function faceBend(point: Point, node: NodeLabel, turnX: number) {
+function faceBend(point: Point, node: NodeLabel, turnX: number, offset?: number) {
   if (node.x == null || node.y == null) return;
   const direction = Math.sign(turnX - node.x);
   point.x = node.x + direction * (node.width / 2 + 2);
+  if (offset != null) {
+    point.y = node.y + offset;
+    return;
+  }
   const limit = node.height / 4;
   point.y = Math.max(node.y - limit, Math.min(point.y, node.y + limit));
+}
+
+// The outer lane leaves first and arrives last. Give connectors on the
+// same side of a node separate ports in that order, including return paths.
+function spreadPorts(
+  points: Point[],
+  endpoints: Map<Point, NodeLabel>,
+  offsets: Map<Point, number>,
+) {
+  const groups = new Map<NodeLabel, Point[]>();
+  for (const point of points) {
+    const node = endpoints.get(point);
+    if (!node) continue;
+    const group = groups.get(node);
+    if (group) group.push(point);
+    else groups.set(node, [point]);
+  }
+  for (const [node, group] of groups) {
+    if (group.length < 2) continue;
+    const spacing = Math.min(12, (node.height * 0.6) / (group.length - 1));
+    const middle = (group.length - 1) / 2;
+    for (const [index, point] of group.entries()) offsets.set(point, (index - middle) * spacing);
+  }
 }
 
 // A return link can leave room for a branch that now lives on a different row.
@@ -135,10 +169,15 @@ export function wrapGraph(
     return column;
   }
 
+  const endpoints = new Map<Point, NodeLabel>();
   for (const reference of graph.edges()) {
     const route = graph.edge(reference);
     include(route);
     if (reference.v === reference.w) continue;
+    const first = route.points?.[0];
+    const last = route.points?.at(-1);
+    if (first) endpoints.set(first, graph.node(reference.v));
+    if (last) endpoints.set(last, graph.node(reference.w));
     let previous: Point | undefined;
     let previousColumn: Column | undefined;
     for (const point of route.points ?? []) {
@@ -149,7 +188,8 @@ export function wrapGraph(
         boundary.crossings.push({
           from: previous,
           to: point,
-          lane: forward ? previous.y : point.y,
+          upper: forward ? previous : point,
+          lower: forward ? point : previous,
         });
       }
       previous = point;
@@ -172,8 +212,7 @@ export function wrapGraph(
   for (const [index, row] of plan.rows.entries()) {
     const reverse = index % 2 === 1;
     const start = columns[row.first];
-    const end = columns[row.last];
-    if (!start || !end) continue;
+    if (!start) continue;
     const indent = (canvasWidth - row.width) / 2;
     // Rotate alternate rows to keep parallel lanes in order around the bend.
     for (const column of columns.slice(row.first, row.last + 1)) {
@@ -183,12 +222,26 @@ export function wrapGraph(
         item.y = offset + (reverse ? row.bottom - (item.y ?? 0) : (item.y ?? 0) - row.top);
       }
     }
-    end.crossings.sort((left, right) => left.lane - right.lane);
-    for (const [lane, { from, to }] of end.crossings.entries()) {
+    offset += row.bottom - row.top + gap;
+  }
+
+  // Both rows must be rotated before comparing their vertical lane order.
+  const portOffsets = new Map<Point, number>();
+  for (const [index, row] of plan.rows.entries()) {
+    const crossings = columns[row.last]?.crossings;
+    if (!crossings?.length) continue;
+    const reverse = index % 2 === 1;
+    crossings.sort((left, right) => left.upper.y - right.upper.y || right.lower.y - left.lower.y);
+    spreadPorts(
+      crossings.map((turn) => turn.upper),
+      endpoints,
+      portOffsets,
+    );
+    spreadPorts(crossings.map((turn) => turn.lower).reverse(), endpoints, portOffsets);
+    for (const [lane, { from, to }] of crossings.entries()) {
       const margin = 2 + lane * laneWidth;
       bends.set(from, { x: reverse ? margin : canvasWidth - margin, to });
     }
-    offset += row.bottom - row.top + gap;
   }
   for (const reference of graph.edges()) {
     const route = graph.edge(reference);
@@ -196,8 +249,9 @@ export function wrapGraph(
     route.points = route.points?.flatMap((point, index, points) => {
       const bend = bends.get(point);
       if (!bend) return point;
-      if (index === 0) faceBend(point, graph.node(reference.v), bend.x);
-      if (index === points.length - 2) faceBend(bend.to, graph.node(reference.w), bend.x);
+      if (index === 0) faceBend(point, graph.node(reference.v), bend.x, portOffsets.get(point));
+      if (index === points.length - 2)
+        faceBend(bend.to, graph.node(reference.w), bend.x, portOffsets.get(bend.to));
       // Approach a condition at its near edge so a steep fork clears the other labels.
       for (const anchor of [point, bend.to]) {
         if (route.width && anchor.x === route.x && anchor.y === route.y) {
