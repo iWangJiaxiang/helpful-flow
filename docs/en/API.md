@@ -117,7 +117,7 @@ For a 960 × 360 pixel slot, try the [file delivery example](../../examples/dsl/
 />
 ```
 
-`wrap` measures the container and rendered text. Follow the arrows from left to right on the first row and right to left on the next. Branches, joins, return paths and self-loops keep their conditions. Resizing the container reflows the diagram. Keyboard navigation still follows the step array.
+`wrap` measures the container and rendered text. Follow the arrows from left to right on the first row and right to left on the next. Branches, joins, return paths and self-loops keep their conditions. When branches join across a row break, each arrow lands at a separate point on the step. Resizing the container reflows the diagram. Keyboard navigation still follows the step array.
 
 This example aims for 300px and can use up to 360px. The map measures several widths for steps and labels, tightens gaps and tries different row breaks. Text stays at its original font size and long conditions wrap. Both settings apply only to `wrap`.
 

@@ -1,6 +1,6 @@
 {
   "name": "helpful-flow",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Searchable React flowcharts for onboarding and in-app navigation. Local AI agents can use the same map to find pages, steps and branch conditions.",
   "license": "MIT",
   "keywords": [
