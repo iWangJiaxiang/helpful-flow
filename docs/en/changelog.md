@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+Fixed a React update loop that could leave a wrapped workflow blank when a row had a fractional pixel height.
+
 ## 0.6.0
 
 - Use `targetHeight` for the preferred height and `maxHeight` to cap the whole wrapped map, including controls. Rename the old `maxHeight` to `targetHeight` to retain the flexible height behavior from 0.5.

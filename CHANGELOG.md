@@ -1,6 +1,6 @@
 # 更新记录
 
-## 未发布
+## 0.6.1
 
 Fixed a React update loop that could leave a wrapped workflow blank when a row had a fractional pixel height.
 
