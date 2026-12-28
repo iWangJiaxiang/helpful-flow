@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/flow-v1.schema.json",
+  "version": 1,
+  "title": "文件交付",
+  "layout": "wrap",
+  "maxHeight": 360,
+  "appearance": { "density": "compact" },
+  "steps": [
+    { "id": "select", "label": "选择文件" },
+    { "id": "format", "label": "设置格式" },
+    { "id": "preview", "label": "检查预览" },
+    { "id": "email", "label": "发送邮件" },
+    { "id": "link", "label": "生成链接" },
+    { "id": "receipt", "label": "查看回执" },
+    { "id": "archive", "label": "归档文件" }
+  ],
+  "paths": [
+    { "from": "select", "to": "format", "label": "已选择" },
+    { "from": "format", "to": "preview", "label": "已设置" },
+    { "from": "preview", "to": "email", "label": "邮件交付" },
+    { "from": "preview", "to": "link", "label": "链接分享" },
+    { "from": "email", "to": "receipt", "label": "邮件已发出" },
+    { "from": "link", "to": "receipt", "label": "链接已发送" },
+    { "from": "receipt", "to": "receipt", "label": "待确认时重新查询" },
+    { "from": "receipt", "to": "archive", "label": "已签收" }
+  ]
+}

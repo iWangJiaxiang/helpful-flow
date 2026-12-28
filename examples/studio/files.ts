@@ -7,6 +7,7 @@ import {
 } from "../../src/dsl.js";
 import type { FlowAppearance } from "../../src/index.js";
 import creation from "../dsl/creation.flow.json";
+import delivery from "../dsl/delivery.flow.json";
 import publishing from "../dsl/publishing.flow.json";
 import purchase from "../dsl/purchase.flow.json";
 import retry from "../dsl/retry.flow.json";
@@ -17,13 +18,15 @@ import { sampleText } from "../samples.js";
 export type Source = FlowDefinition | ModularFlowDefinition;
 
 export function examplesFor(language: Language) {
-  return Object.entries({ creation, purchase, publishing, retry }).map(([id, example]) => {
-    // The repository schema URL is not portable in exported files.
-    const { $schema, ...data } = example;
-    const source = sampleText(data, language);
-    const name: string = JSON.parse(source).title;
-    return { id, name, source, original: source, customContent: false };
-  });
+  return Object.entries({ creation, purchase, publishing, retry, delivery }).map(
+    ([id, example]) => {
+      // The repository schema URL is not portable in exported files.
+      const { $schema, ...data } = example;
+      const source = sampleText(data, language);
+      const name: string = JSON.parse(source).title;
+      return { id, name, source, original: source, customContent: false };
+    },
+  );
 }
 
 export const maxSourceBytes = 256 * 1024;

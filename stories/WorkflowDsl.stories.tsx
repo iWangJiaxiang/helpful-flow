@@ -11,6 +11,7 @@ const sources = {
   creation: "./flows/creation.flow.json",
   publishing: "./flows/publishing.flow.json",
   retry: "./flows/retry.flow.json",
+  delivery: "./flows/delivery.flow.json",
   missing: "./flows/missing.flow.json",
 };
 

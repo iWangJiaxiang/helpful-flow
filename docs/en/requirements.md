@@ -1,4 +1,4 @@
-# HelpfulFlow requirements · 0.4
+# HelpfulFlow requirements · 0.5
 
 ## Goals
 
@@ -44,6 +44,7 @@ P0 items are essential to completing the task. P1 items help teams adapt the com
 | F21 | P0 | Build a blank workflow and edit links. Reuse or update modules in a new draft. Zoom and preview choices stay out of exported files |
 | F22 | P0 | A new project can import components, styles, types, CLI and schema from the package |
 | F23 | P0 | [Local AI navigation](local-agents.md) finds visible neighbors and conditions by ID or alias. Hidden links disappear. Disabled steps omit routes and tools. Studio and CLI guides match in the same language |
+| F24 | P0 | With wrapping on, the seven steps of [File delivery](../../examples/dsl/delivery.flow.json) fit a 960 × 360 inline slot in English and Chinese without internal scrolling. Resizing preserves font sizes, branches, joins, self-loops, arrow direction and conditions |
 
 ## Data ownership
 

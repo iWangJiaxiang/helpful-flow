@@ -1,4 +1,4 @@
-# HelpfulFlow API 参考 · 0.4
+# HelpfulFlow API 参考 · 0.5
 
 ```tsx
 import { InlineHelpfulFlow, HelpfulFlow, enUS, zhCN, matchesNode, prepareFlow } from "helpful-flow";
@@ -82,7 +82,8 @@ import "helpful-flow/styles.css";
 
 | 属性 | 可选值或类型 | 默认值 |
 | --- | --- | --- |
-| `layout` | `auto`、`horizontal`、`vertical`、`list` | `auto` |
+| `layout` | `auto`、`wrap`、`horizontal`、`vertical`、`list` | `auto` |
+| `maxHeight` | 折行时的目标高度，正整数，单位为 CSS 像素。仅 `wrap` 使用 | `360` |
 | `showViewToggle` | 布尔值，搜索中、无关系、强制列表或自动回退时隐藏 | `true` |
 | `edgeStyle` | `curve`、`step`、`straight`，控制相邻层的连线，跨层保留路由折点 | `curve` |
 | `animateEdges` | 布尔值，启用流动虚线，尊重减少动态效果 | `false` |
@@ -98,6 +99,25 @@ import "helpful-flow/styles.css";
 `NodeContext` 包含 `node`、`active`、`current`、`view`（`diagram` 或 `list`）及 `defaultContent`。步骤本身已经是链接或按钮，在里面放上能读出名称的文字即可。`FooterContext` 提供 `activeNode`（可能为空）、`query`、`count` 和 `defaultContent`。
 
 自动布局会按画布实际宽度和节点实测高度选择横向或纵向。放不下时用带前序信息的列表。强制方向允许画布内部滚动。搜索结果始终使用列表。无连线时不绘制假箭头。
+
+### 在固定宽度内折行
+
+如果帮助页给流程图留了 960 × 360 像素，先试试[文件交付示例](../examples/dsl/delivery.flow.json)。把源文件作为 `definition` 传入。页面已有标题时，可以把空间留给流程图。
+
+```tsx
+<InlineHelpfulFlow
+  {...compileFlow(definition)}
+  layout="wrap"
+  maxHeight={360}
+  showHeader={false}
+  searchable={false}
+  renderFooter={() => null}
+/>
+```
+
+`wrap` 根据容器宽度和实际文字尺寸分行。第一行从左往右，下一行沿箭头从右往左。分支、汇合、跨行返回和自环保留各自的条件。调整容器宽度会重新排版，键盘顺序仍由步骤数组决定。
+
+内嵌图会从目标高度中扣除标题、搜索、底栏、边框和内边距。弹窗按画布计算，并保留弹窗本身的屏幕高度限制。如果内容仍放不下，组件会保留字号和完整文字，让图自然增高。极窄时连一列和箭头也放不下，就显示带前序信息的列表。需要严格限高时，请用实际字体和最长文案核对尺寸。
 
 ## 工具导出
 

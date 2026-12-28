@@ -116,12 +116,16 @@
   color: var(--helpful-flow-accent-ink);
 }
 @container helpful-flow (min-width: 600px) and (max-width: 839px) {
-  .helpful-flow[data-skin] .helpful-flow-viewport[data-view="diagram"] .helpful-flow-node {
+  .helpful-flow[data-skin]
+    :where(.helpful-flow-body:not([data-layout="wrap"]))
+    .helpful-flow-viewport[data-view="diagram"]
+    .helpful-flow-node {
     padding: 11px;
   }
 }
 @container helpful-flow (min-width: 840px) {
   .helpful-flow[data-skin][data-density="comfortable"]
+    :where(.helpful-flow-body:not([data-layout="wrap"]))
     .helpful-flow-viewport[data-view="diagram"]
     .helpful-flow-node {
     padding: 18px;

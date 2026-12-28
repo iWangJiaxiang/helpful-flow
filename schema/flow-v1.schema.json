@@ -27,7 +27,12 @@
       "description": "当前步骤，宿主页面可覆盖。"
     },
     "layout": {
-      "enum": ["auto", "horizontal", "vertical", "list"]
+      "enum": ["auto", "wrap", "horizontal", "vertical", "list"]
+    },
+    "maxHeight": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "折行布局的目标高度，单位为 CSS 像素。内容无法放下时保留完整文字。"
     },
     "theme": {
       "enum": ["light", "dark", "system"]

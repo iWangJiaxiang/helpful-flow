@@ -99,7 +99,11 @@ const meta = {
     theme: { control: "radio", options: ["system", "light", "dark"] },
     locale: { control: "radio", options: ["zh-CN", "en"] },
     density: { control: "radio", options: ["comfortable", "compact"] },
-    layout: { control: "select", options: ["auto", "horizontal", "vertical", "list"] },
+    layout: { control: "select", options: ["auto", "wrap", "horizontal", "vertical", "list"] },
+    maxHeight: {
+      control: { type: "number", min: 1, step: 1 },
+      description: "折行布局的目标高度，单位 px",
+    },
     edgeStyle: { control: "radio", options: ["curve", "step", "straight"] },
     accent: { control: "color", description: "设置 tokens.accent，留空时跟随主题" },
     cornerRadius: {

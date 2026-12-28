@@ -1,4 +1,4 @@
-# HelpfulFlow API · 0.4
+# HelpfulFlow API · 0.5
 
 ```tsx
 import { HelpfulFlow, InlineHelpfulFlow, enUS, zhCN, matchesNode, prepareFlow } from "helpful-flow";
@@ -83,7 +83,8 @@ In an inline form, Enter selects an available result. Missing matches, disabled 
 
 | Prop | Options | Default |
 | --- | --- | --- |
-| `layout` | `auto`, `horizontal`, `vertical`, `list` | `auto` |
+| `layout` | `auto`, `wrap`, `horizontal`, `vertical`, `list` | `auto` |
+| `maxHeight` | Target height in CSS pixels. Positive integer, used only with `wrap` | `360` |
 | `showViewToggle` | Boolean. Hidden during search, with no edges or when only a list fits | `true` |
 | `edgeStyle` | `curve`, `step`, `straight`. Long routes retain their bends | `curve` |
 | `animateEdges` | Moving dashes that respect reduced motion | `false` |
@@ -98,6 +99,25 @@ In an inline form, Enter selects an available result. Missing matches, disabled 
 Node context contains `node`, `active`, `current`, `view` (diagram or list) and `defaultContent`. Include a readable name. The outer element is already a button or link. Footer context contains optional `activeNode`, `query`, `count` and `defaultContent`.
 
 Automatic layout measures the viewport and content. It tries horizontal, then vertical, then a list with the previous steps. Forced directions may scroll inside the viewport. Search always returns a list.
+
+### Fit a long map into a fixed width
+
+For a 960 × 360 pixel slot, try the [file delivery example](../../examples/dsl/delivery.flow.json) as `definition`. If the page already has a heading, give that space to the diagram.
+
+```tsx
+<InlineHelpfulFlow
+  {...compileFlow(definition)}
+  layout="wrap"
+  maxHeight={360}
+  showHeader={false}
+  searchable={false}
+  renderFooter={() => null}
+/>
+```
+
+`wrap` measures the container and rendered text. Follow the arrows from left to right on the first row and right to left on the next. Branches, joins, return paths and self-loops keep their conditions. Resizing the container reflows the diagram. Keyboard navigation still follows the step array.
+
+Inline maps count the title, search, footer, border and padding toward the target. Dialogs apply the target to the canvas and keep their screen height limit. If the content needs more room, the map grows taller to keep text at its original size and show every condition. A container too narrow for one column and its arrows gets a list with incoming steps. For a strict height limit, measure with your actual fonts and longest translations.
 
 ## Utilities
 

@@ -7,12 +7,14 @@ import {
   type Point,
 } from "@dagrejs/dagre";
 import type { EdgeStyle, FlowEdge, FlowLayout, FlowNode } from "./types.js";
+import { wrapGraph } from "./wrap.js";
 
 interface LayoutInput {
   nodes: readonly FlowNode[];
   edges: readonly FlowEdge[];
   sizes: ReadonlyMap<string, { width: number; height: number }>;
   width: number;
+  height: number;
   layout: FlowLayout;
   edgeStyle: EdgeStyle;
   compact: boolean;
@@ -22,18 +24,23 @@ interface LayoutInput {
 // Leave the sides used by ordinary links free. The label sits outside the bend.
 const loopDepth = 30;
 
-function loopPath(node: NodeLabel, horizontal: boolean, style: EdgeStyle) {
+// A narrow row still needs space for a step, its condition and the bends on both sides.
+const wrapMinNodeWidth = 120;
+const wrapLabelWidth = 112;
+const wrapLinkSpace = 84;
+
+function loopPath(node: NodeLabel, horizontal: boolean, style: EdgeStyle, direction: number) {
   const centerX = node.x ?? 0;
   const centerY = node.y ?? 0;
   if (horizontal) {
-    const bottom = centerY + node.height / 2;
+    const side = centerY + (direction * node.height) / 2;
     const left = centerX - node.width / 4;
     const right = centerX + node.width / 4;
-    const bend = bottom + loopDepth;
-    const start = `M ${right} ${bottom}`;
+    const bend = side + direction * loopDepth;
+    const start = `M ${right} ${side}`;
     return style === "curve"
-      ? `${start} Q ${right} ${bend} ${centerX} ${bend} T ${left} ${bottom + 3}`
-      : `${start} V ${bend} H ${left} V ${bottom + 3}`;
+      ? `${start} Q ${right} ${bend} ${centerX} ${bend} T ${left} ${side + direction * 3}`
+      : `${start} V ${bend} H ${left} V ${side + direction * 3}`;
   }
   const right = centerX + node.width / 2;
   const top = centerY - node.height / 4;
@@ -46,13 +53,21 @@ function loopPath(node: NodeLabel, horizontal: boolean, style: EdgeStyle) {
 }
 
 function arrange(input: LayoutInput, horizontal: boolean, nodeWidth: number) {
-  // On narrow vertical maps keep space for the step, return arrow and padding.
-  const maxLabelWidth = horizontal ? 128 : Math.min(128, Math.max(72, input.width - 200));
+  const wrap = input.layout === "wrap";
+  let maxLabelWidth = 128;
+  if (wrap) {
+    const remaining = input.width - wrapMinNodeWidth - wrapLinkSpace;
+    maxLabelWidth = Math.min(wrapLabelWidth, Math.max(64, remaining));
+  } else if (!horizontal) {
+    // Leave space for the step and the return arrow in a narrow vertical map.
+    maxLabelWidth = Math.min(128, Math.max(72, input.width - 200));
+  }
+  const horizontalGap = input.spacious ? 68 : input.width < 840 ? 33 : 46;
   const graph = new Graph<GraphLabel, NodeLabel, EdgeLabel>({ multigraph: true });
   graph.setGraph({
     rankdir: horizontal ? "LR" : "TB",
-    ranksep: horizontal ? (input.spacious ? 68 : input.width < 840 ? 33 : 46) : 32,
-    nodesep: input.compact ? 14 : horizontal && input.spacious ? 68 : 20,
+    ranksep: horizontal && !wrap ? horizontalGap : 32,
+    nodesep: wrap || input.compact ? 14 : horizontal && input.spacious ? 68 : 20,
     edgesep: 12,
   });
   const keys = new Map<string, string>();
@@ -89,29 +104,12 @@ function arrange(input: LayoutInput, horizontal: boolean, nodeWidth: number) {
   });
   layout(graph);
 
-  const boxes = new Map<string, { left: number; top: number; width: number }>();
-  for (const [id, key] of keys) {
-    const node = graph.node(key);
-    boxes.set(id, {
-      left: (node.x ?? 0) - node.width / 2,
-      top: (node.y ?? 0) - node.height / 2,
-      width: node.width,
-    });
-  }
-  const routes = graph.edges().map((reference) => {
+  for (const reference of graph.edges()) {
+    if (reference.v === reference.w) continue;
     const route = graph.edge(reference);
     const edge = input.edges[Number(reference.name)];
     const source = graph.node(reference.v);
     const target = graph.node(reference.w);
-    if (reference.v === reference.w) {
-      return {
-        edge,
-        name: reference.name,
-        path: loopPath(source, horizontal, input.edgeStyle),
-        x: (route.x ?? 0) + (horizontal ? 0 : loopDepth / 2),
-        y: (route.y ?? 0) + (horizontal ? loopDepth / 2 : 0),
-      };
-    }
     const points = route.points ?? [];
     // Adjacent ranks share a central port. Preserve Dagre's detours around intermediate nodes.
     if (
@@ -129,6 +127,34 @@ function arrange(input: LayoutInput, horizontal: boolean, nodeWidth: number) {
         points[0] = { x: source.x, y: source.y + source.height / 2 };
         points[2] = { x: target.x, y: target.y - target.height / 2 - 2 };
       }
+    }
+  }
+  if (wrap && (graph.graph().width ?? 0) > input.width) {
+    wrapGraph(graph, input.width, input.height);
+  }
+
+  const boxes = new Map<string, { left: number; top: number; width: number }>();
+  for (const [id, key] of keys) {
+    const node = graph.node(key);
+    boxes.set(id, {
+      left: (node.x ?? 0) - node.width / 2,
+      top: (node.y ?? 0) - node.height / 2,
+      width: node.width,
+    });
+  }
+  const routes = graph.edges().map((reference) => {
+    const route = graph.edge(reference);
+    const edge = input.edges[Number(reference.name)];
+    const source = graph.node(reference.v);
+    if (reference.v === reference.w) {
+      const direction = wrap && (route.y ?? 0) < (source.y ?? 0) ? -1 : 1;
+      return {
+        edge,
+        name: reference.name,
+        path: loopPath(source, horizontal, input.edgeStyle, direction),
+        x: (route.x ?? 0) + (horizontal ? 0 : loopDepth / 2),
+        y: (route.y ?? 0) + (horizontal ? (direction * loopDepth) / 2 : 0),
+      };
     }
     return {
       edge,
@@ -149,7 +175,18 @@ function arrange(input: LayoutInput, horizontal: boolean, nodeWidth: number) {
 
 // Try to fit the diagram without making text tiny. A list retains explicit relationships.
 export function computeLayout(input: LayoutInput) {
-  if (!input.edges.length || !input.width || input.layout === "list") return null;
+  if (!input.edges.length || input.width <= 0 || input.layout === "list") return null;
+  if (input.layout === "wrap") {
+    const stepSpace = input.width - wrapLabelWidth - wrapLinkSpace;
+    const nodeWidth = Math.min(160, Math.max(wrapMinNodeWidth, stepSpace));
+    let diagram = arrange(input, true, nodeWidth);
+    if (diagram.width > input.width) {
+      // A busy turn can need more lanes than the usual fork and return.
+      const remaining = nodeWidth - Math.ceil(diagram.width - input.width);
+      if (remaining >= 112) diagram = arrange(input, true, remaining);
+    }
+    return diagram.width <= input.width ? diagram : null;
+  }
   const available = input.width - (input.width < 600 ? 32 : 64);
   const horizontal =
     input.layout === "horizontal" ||

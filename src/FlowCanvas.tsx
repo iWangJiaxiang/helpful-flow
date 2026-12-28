@@ -66,7 +66,7 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
     close,
   } = props;
   const marker = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [width, setWidth] = useState(0);
+  const [{ width, height }, setBounds] = useState({ width: 0, height: 0 });
   const [sizes, setSizes] = useState(() => new Map<string, { width: number; height: number }>());
   const diagram = useMemo(
     () =>
@@ -75,12 +75,13 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
         edges: flow.edges,
         sizes,
         width,
+        height,
         layout,
         edgeStyle,
         compact: density === "compact",
         spacious: Boolean(props.appearance?.skin) && width >= 920 && density !== "compact",
       }),
-    [flow, sizes, width, layout, edgeStyle, density, props.appearance?.skin],
+    [flow, sizes, width, height, layout, edgeStyle, density, props.appearance?.skin],
   );
   const view = diagram ? "diagram" : "list";
   const byId = useMemo(() => new Map(flow.nodes.map((node) => [node.id, node])), [flow]);
@@ -88,12 +89,30 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
   useBrowserLayoutEffect(() => {
     const frame = viewport.current;
     if (!frame) return;
-    const resize = () => setWidth(frame.clientWidth);
+    const inline = frame.closest<HTMLElement>("[data-helpful-flow=inline]");
+    const resize = () => {
+      let width = frame.clientWidth;
+      let height = 0;
+      if (layout === "wrap") {
+        // Account for host padding, title, search and footer in the inline height budget.
+        const style = getComputedStyle(frame);
+        const siblings = inline ? inline.offsetHeight - frame.clientHeight : 0;
+        width -= Math.ceil(parseFloat(style.paddingLeft) + parseFloat(style.paddingRight));
+        height =
+          (props.maxHeight ?? 360) -
+          siblings -
+          Math.ceil(parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+      }
+      setBounds((previous) =>
+        previous.width === width && previous.height === height ? previous : { width, height },
+      );
+    };
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(frame);
+    if (layout === "wrap" && inline) observer.observe(inline);
     return () => observer.disconnect();
-  }, [viewport]);
+  }, [viewport, layout, props.maxHeight]);
 
   // Measure the real content, including custom renderers, wrapped text and late-loading fonts.
   useBrowserLayoutEffect(() => {
@@ -188,6 +207,8 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
       ...part("node"),
       "data-active": active,
       "data-current": current,
+      "data-single-row":
+        layout === "wrap" && diagram && !description && !current && !renderNode ? true : undefined,
       "data-tone": node.tone,
       "data-status": state,
       "data-id": node.id,
@@ -239,7 +260,7 @@ export function FlowCanvas<Data>(props: CanvasProps<Data>) {
       ref={viewport}
       id={viewportId}
       data-view={view}
-      data-fallback={layout === "auto" && !diagram ? true : undefined}
+      data-fallback={(layout === "auto" || layout === "wrap") && !diagram ? true : undefined}
       aria-label={close ? props.title : undefined}
       onPointerUp={(event) => {
         if (event.button !== 0) return;

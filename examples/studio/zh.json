@@ -77,6 +77,8 @@
   "mode": "明暗模式",
   "layout": "布局方向",
   "auto": "自动",
+  "wrap": "自动折行",
+  "maxHeight": "目标高度 (px)",
   "horizontal": "横向",
   "vertical": "纵向",
   "radius": "节点圆角",

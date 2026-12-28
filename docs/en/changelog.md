@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Use `layout="wrap"` to reflow a map when its container changes width. Branches, joins, return paths and self-loops keep their arrows and full conditions. Other layouts keep their existing behavior.
+- `maxHeight` sets a target of 360 CSS pixels by default. Wrapping adjusts row breaks and spacing. Content that needs more room keeps its font size and uses more height.
+- DSL v1, the schema, the CLI and Studio all support both settings. Try [File delivery](../../examples/dsl/delivery.flow.json) or see the [React example](API.md#fit-a-long-map-into-a-fixed-width).
+
 ## 0.4.0
 
 - DSL v1 accepts self-loops. Set `from` and `to` to the same step or write `"execution -> execution"`. In Studio, choose **Return to this step** under **Next steps** or open [Retry a request](../../examples/dsl/retry.flow.json).
